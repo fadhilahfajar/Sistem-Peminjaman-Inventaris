@@ -97,18 +97,18 @@ onUnmounted(() => {
   <Teleport to="body">
     <div
       v-if="terbuka"
-      class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs"
+      class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#151815]/70 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       :aria-labelledby="`${dialogId}-judul`"
       :aria-describedby="`${dialogId}-keterangan`"
     >
-      <div class="w-full max-w-2xl max-h-[92vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
-        <div class="px-5 pt-5 pb-4 border-b border-slate-100">
-          <h2 :id="`${dialogId}-judul`" class="text-xl md:text-2xl font-bold text-slate-900">
+      <div class="w-full max-w-2xl max-h-[92vh] bg-white rounded-2xl shadow-2xl border border-[#E2E4DD] flex flex-col overflow-hidden">
+        <div class="px-5 pt-5 pb-4 border-b border-[#E2E4DD]">
+          <h2 :id="`${dialogId}-judul`" class="text-xl md:text-2xl font-bold text-[#151815]">
             Pilih Barang Inventaris
           </h2>
-          <p class="text-sm text-slate-600 mt-1">
+          <p class="text-sm text-[#5C6159] mt-1">
             Pilih beberapa barang sekaligus. Jumlah tiap barang diatur di formulir.
           </p>
         </div>
@@ -121,7 +121,7 @@ onUnmounted(() => {
             v-model="cari"
             type="text"
             placeholder="Ketik nama barang..."
-            class="w-full min-h-[44px] px-3.5 bg-slate-50 border border-slate-300 rounded-xl text-sm md:text-base text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)] focus:border-transparent"
+            class="w-full min-h-[44px] px-3.5 bg-[#F3F4F0] border border-[#E2E4DD] rounded-xl text-sm md:text-base text-[#151815] placeholder:text-[#8E938A] focus:bg-white focus:outline-none focus:border-[#151815] transition-all"
           >
         </div>
 
@@ -130,16 +130,16 @@ onUnmounted(() => {
             v-for="b in daftarTampil"
             :key="b.id"
             :class="[
-              'rounded-xl border border-slate-200 border-l-4 p-3 flex items-center justify-between gap-3 min-h-[64px]',
+              'rounded-xl border border-[#E2E4DD] border-l-4 p-3 flex items-center justify-between gap-3 min-h-[64px] transition-colors',
               apakahDipilih(b)
-                ? 'border-l-[var(--color-aksen,#1d4ed8)] bg-blue-50'
+                ? 'border-l-[#151815] bg-[#F3F4F0]'
                 : 'border-l-transparent bg-white',
-              status(b) !== 'tersedia' && 'bg-slate-50',
+              status(b) !== 'tersedia' && 'bg-[#F3F4F0]/60 opacity-80',
             ]"
           >
             <div class="flex items-center gap-3 min-w-0">
               <!-- Thumbnail Foto Barang -->
-              <div class="w-12 h-12 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shrink-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-lg overflow-hidden bg-[#F3F4F0] border border-[#E2E4DD] shrink-0 flex items-center justify-center">
                 <img
                   v-if="b.foto_url"
                   :src="b.foto_url"
@@ -149,18 +149,18 @@ onUnmounted(() => {
                   class="w-full h-full object-cover"
                   loading="lazy"
                 />
-                <svg v-else class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg v-else class="w-5 h-5 text-[#8E938A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </div>
 
               <div class="min-w-0">
-                <p class="font-bold text-slate-900 text-sm md:text-base truncate">
+                <p class="font-bold text-[#151815] text-sm md:text-base truncate">
                   {{ b.nama }}
                 </p>
                 <p
                   class="text-xs font-semibold"
-                  :class="status(b) === 'habis' ? 'text-red-600' : 'text-emerald-600'"
+                  :class="status(b) === 'habis' ? 'text-rose-600' : 'text-[#3E4A08]'"
                 >
                   {{ status(b) === 'habis' ? 'Stok habis' : `Tersedia ${b.tersedia} unit` }}
                 </p>
@@ -172,16 +172,16 @@ onUnmounted(() => {
               type="button"
               :aria-pressed="apakahDipilih(b) ? 'true' : 'false'"
               :class="[
-                'shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl border-2 text-sm font-bold cursor-pointer select-none transition-colors focus-visible:outline-3 focus-visible:outline-offset-2',
+                'shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl border text-sm font-bold cursor-pointer select-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2',
                 apakahDipilih(b)
-                  ? 'border-[var(--color-aksen,#1d4ed8)] bg-[var(--color-aksen,#1d4ed8)] text-white focus-visible:outline-[var(--color-aksen,#1d4ed8)]'
-                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 focus-visible:outline-slate-500',
+                  ? 'border-[#151815] bg-[#151815] text-[#D8EA5E] focus-visible:outline-[#151815]'
+                  : 'border-[#E2E4DD] bg-white text-[#151815] hover:bg-[#F3F4F0] focus-visible:outline-[#151815]',
               ]"
               @click="pilih(b)"
             >
               <svg
                 v-if="apakahDipilih(b)"
-                class="w-4 h-4 shrink-0"
+                class="w-4 h-4 shrink-0 text-[#D8EA5E]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -195,7 +195,7 @@ onUnmounted(() => {
             <span
               v-else
               class="shrink-0 inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm font-bold"
-              :class="status(b) === 'form' ? 'text-slate-600' : 'text-slate-400'"
+              :class="status(b) === 'form' ? 'text-[#5C6159]' : 'text-[#8E938A]'"
             >
               <svg
                 v-if="status(b) === 'form'"
@@ -213,7 +213,7 @@ onUnmounted(() => {
 
           <p
             v-if="daftarTampil.length === 0"
-            class="text-sm text-slate-500 text-center py-6"
+            class="text-sm text-[#5C6159] text-center py-6"
           >
             Tidak ada barang yang cocok dengan pencarian.
           </p>
@@ -223,13 +223,13 @@ onUnmounted(() => {
           <p
             :id="`${dialogId}-keterangan`"
             aria-live="polite"
-            class="text-sm md:text-base text-slate-600 min-h-[40px]"
+            class="text-sm md:text-base text-[#5C6159] min-h-[40px]"
           >
             {{ keterangan }}
           </p>
         </div>
 
-        <div class="sticky bottom-0 px-5 py-4 border-t border-slate-200 bg-white flex flex-col-reverse sm:flex-row gap-3 sm:justify-end">
+        <div class="sticky bottom-0 px-5 py-4 border-t border-[#E2E4DD] bg-white flex flex-col-reverse sm:flex-row gap-3 sm:justify-end">
           <TombolBesar
             varian="sekunder"
             ukuran="sedang"

@@ -6,9 +6,19 @@
   --text-admin: 0.9375rem;
   --spacing-sentuh: 2.75rem;
 
-  --color-aksen: #18181b;
-  --color-aksen-hover: #09090b;
-  --color-aksen-lembut: #f4f4f5;
+  --color-aksen: #151815;
+  --color-aksen-hover: #0d100d;
+  --color-aksen-lembut: #f3f4f0;
+
+  --color-lime-verdantora: #d8ea5e;
+  --color-lime-verdantora-hover: #c9dc4f;
+  --color-forest-dark: #151815;
+  --color-forest-card: #1c211c;
+  --color-forest-border: #283028;
+  --color-sage-light: #f3f4f0;
+  --color-sage-muted: #e9eae4;
+  --color-sage-border: #e2e4dd;
+  --color-sage-text: #5c6159;
 
   --color-status-dipesan: #f3e8ff;
   --color-status-dipesan-teks: #6b21a8;

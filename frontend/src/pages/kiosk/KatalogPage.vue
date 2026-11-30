@@ -145,20 +145,20 @@ onUnmounted(() => {
 <template>
   <div class="space-y-6">
     <!-- Header Halaman Katalog (Kiosk Mandiri Peminjam) -->
-    <div class="pb-3 border-b border-zinc-200/80">
-      <h1 class="text-xl md:text-2xl font-bold text-zinc-950 tracking-tight">
+    <div class="pb-3 border-b border-[#E2E4DD]">
+      <h1 class="text-xl md:text-2xl font-bold text-[#151815] tracking-tight">
         Katalog Barang
       </h1>
-      <p class="text-xs text-zinc-600 mt-1">
+      <p class="text-xs text-[#5C6159] mt-1">
         Daftar perangkat inventaris IT dan ketersediaan stok unit aktif untuk dipinjam.
       </p>
     </div>
 
     <!-- Bilah Pencarian & Kategori Filter -->
-    <div class="space-y-4 bg-white p-4 sm:p-5 rounded-2xl border border-zinc-200/90 shadow-2xs">
+    <div class="space-y-4 bg-white p-4 sm:p-5 rounded-2xl border border-[#E2E4DD] shadow-2xs">
       <!-- Kolom Pencarian -->
       <div class="relative w-full">
-        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#8E938A]">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
@@ -169,14 +169,14 @@ onUnmounted(() => {
           type="text"
           placeholder="Cari nama barang inventaris (misal: Laptop, HDMI, Proyektor)..."
           maxlength="100"
-          class="w-full min-h-[44px] pl-10 pr-10 bg-zinc-50/70 hover:bg-zinc-50 focus:bg-white border border-zinc-200 rounded-xl text-xs md:text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-800 focus:ring-2 focus:ring-zinc-900/10 transition-all font-sans"
+          class="w-full min-h-[44px] pl-10 pr-10 bg-[#F3F4F0] hover:bg-[#ECEEE8] focus:bg-white border border-[#E2E4DD] rounded-xl text-xs md:text-sm text-[#151815] placeholder:text-[#8E938A] focus:outline-none focus:border-[#151815] focus:ring-1 focus:ring-[#151815] transition-all font-sans"
           @input="onInputPencarian"
         />
 
         <button
           v-if="kataKunci"
           type="button"
-          class="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-400 hover:text-zinc-700 cursor-pointer"
+          class="absolute inset-y-0 right-0 pr-3 flex items-center text-[#8E938A] hover:text-[#151815] cursor-pointer"
           aria-label="Hapus kata kunci"
           @click="bersihkanPencarian"
         >
@@ -190,24 +190,24 @@ onUnmounted(() => {
       <div v-if="kategoriList.length > 0" class="flex flex-wrap items-center gap-2 pt-0.5 text-xs">
         <div ref="refDropdownKategori" class="relative">
           <div
-            class="inline-flex items-center rounded-xl bg-zinc-100 text-zinc-900 border border-zinc-200/90 shadow-2xs min-h-[44px] text-xs font-semibold transition-all"
-            :class="{ 'border-zinc-300 bg-zinc-100/90': kategoriTerpilih !== null }"
+            class="inline-flex items-center rounded-xl bg-[#F3F4F0] text-[#151815] border border-[#E2E4DD] shadow-2xs min-h-[44px] text-xs font-semibold transition-all"
+            :class="{ 'border-[#8E938A] bg-white': kategoriTerpilih !== null }"
           >
             <button
               type="button"
-              class="inline-flex items-center gap-2 pl-3.5 py-2 hover:bg-zinc-200/80 active:bg-zinc-200 transition-colors cursor-pointer select-none rounded-l-xl min-h-[44px]"
+              class="inline-flex items-center gap-2 pl-3.5 py-2 hover:bg-[#E2E4DD]/60 active:bg-[#E2E4DD] transition-colors cursor-pointer select-none rounded-l-xl min-h-[44px]"
               :class="kategoriTerpilih !== null ? 'pr-2' : 'pr-3.5 rounded-r-xl'"
               aria-haspopup="listbox"
               :aria-expanded="dropdownKategoriTerbuka"
               @click.stop="toggleDropdownKategori"
             >
-              <svg class="w-4 h-4 text-zinc-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="w-4 h-4 text-[#5C6159] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
               </svg>
               <span>{{ kategoriTerpilih !== null ? `Kategori: ${namaKategori(kategoriTerpilih)}` : 'Kategori' }}</span>
               <svg
                 v-if="kategoriTerpilih === null"
-                class="w-3.5 h-3.5 text-zinc-400 shrink-0 transition-transform duration-150"
+                class="w-3.5 h-3.5 text-[#8E938A] shrink-0 transition-transform duration-150"
                 :class="{ 'rotate-180': dropdownKategoriTerbuka }"
                 fill="none"
                 stroke="currentColor"
@@ -222,7 +222,7 @@ onUnmounted(() => {
             <button
               v-if="kategoriTerpilih !== null"
               type="button"
-              class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 hover:bg-zinc-200 active:bg-zinc-300 text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer rounded-r-xl border-l border-zinc-200/80"
+              class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 hover:bg-[#E2E4DD] active:bg-[#D5D8D0] text-[#5C6159] hover:text-[#151815] transition-colors cursor-pointer rounded-r-xl border-l border-[#E2E4DD]"
               title="Hapus filter kategori"
               aria-label="Hapus filter kategori"
               @click.stop="pilihKategori(null)"
@@ -236,13 +236,13 @@ onUnmounted(() => {
           <!-- Dropdown Popover Mengambang (Tanpa Backdrop Hitam, Tidak Mengganggu Tampilan Halaman) -->
           <div
             v-if="dropdownKategoriTerbuka"
-            class="absolute left-0 top-full mt-1.5 w-72 sm:w-80 max-h-72 overflow-y-auto rounded-2xl bg-white border border-zinc-200/90 shadow-xl p-2 z-30 space-y-1 animate-in fade-in duration-100"
+            class="absolute left-0 top-full mt-1.5 w-72 sm:w-80 max-h-72 overflow-y-auto rounded-2xl bg-white border border-[#E2E4DD] shadow-xl p-2 z-30 space-y-1 animate-in fade-in duration-100"
             role="listbox"
             aria-label="Pilihan Kategori"
           >
-            <div class="px-2.5 py-1 text-[11px] font-semibold text-zinc-400 uppercase tracking-wider flex items-center justify-between">
+            <div class="px-2.5 py-1 text-[11px] font-semibold text-[#8E938A] uppercase tracking-wider flex items-center justify-between">
               <span>Daftar Kategori</span>
-              <span class="text-[10px] text-zinc-400 font-mono">{{ kategoriList.length }} kategori</span>
+              <span class="text-[10px] text-[#8E938A] font-mono">{{ kategoriList.length }} kategori</span>
             </div>
 
             <!-- Opsi Semua Kategori -->
@@ -251,23 +251,23 @@ onUnmounted(() => {
               :class="[
                 'w-full text-left px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer select-none active:scale-[0.98]',
                 kategoriTerpilih === null
-                  ? 'bg-zinc-900 text-white'
-                  : 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950',
+                  ? 'bg-[#151815] text-[#D8EA5E]'
+                  : 'text-[#5C6159] hover:bg-[#F3F4F0] hover:text-[#151815]',
               ]"
               role="option"
               :aria-selected="kategoriTerpilih === null"
               @click="pilihKategori(null)"
             >
               <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full" :class="kategoriTerpilih === null ? 'bg-white' : 'bg-zinc-400'"></span>
+                <span class="w-1.5 h-1.5 rounded-full" :class="kategoriTerpilih === null ? 'bg-[#D8EA5E]' : 'bg-[#8E938A]'"></span>
                 <span>Semua Kategori (Semua Unit)</span>
               </div>
-              <svg v-if="kategoriTerpilih === null" class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg v-if="kategoriTerpilih === null" class="w-4 h-4 text-[#D8EA5E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
               </svg>
             </button>
 
-            <div class="h-px bg-zinc-100 my-1" />
+            <div class="h-px bg-[#E2E4DD] my-1" />
 
             <!-- Daftar Semua Kategori dari Database -->
             <button
@@ -277,18 +277,18 @@ onUnmounted(() => {
               :class="[
                 'w-full text-left px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer select-none capitalize active:scale-[0.98]',
                 kategoriTerpilih === kat.id
-                  ? 'bg-zinc-900 text-white'
-                  : 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950',
+                  ? 'bg-[#151815] text-[#D8EA5E]'
+                  : 'text-[#5C6159] hover:bg-[#F3F4F0] hover:text-[#151815]',
               ]"
               role="option"
               :aria-selected="kategoriTerpilih === kat.id"
               @click="pilihKategori(kat.id)"
             >
               <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full" :class="kategoriTerpilih === kat.id ? 'bg-white' : 'bg-zinc-400'"></span>
+                <span class="w-1.5 h-1.5 rounded-full" :class="kategoriTerpilih === kat.id ? 'bg-[#D8EA5E]' : 'bg-[#8E938A]'"></span>
                 <span>{{ kat.nama }}</span>
               </div>
-              <svg v-if="kategoriTerpilih === kat.id" class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg v-if="kategoriTerpilih === kat.id" class="w-4 h-4 text-[#D8EA5E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
               </svg>
             </button>
@@ -332,8 +332,8 @@ onUnmounted(() => {
 
     <!-- Grid Kartu Barang -->
     <div v-else class="space-y-4">
-      <div class="flex items-center justify-between text-xs text-zinc-500 px-1">
-        <span>Menampilkan <strong class="text-zinc-900 font-semibold">{{ items.length }}</strong> barang</span>
+      <div class="flex items-center justify-between text-xs text-[#5C6159] px-1">
+        <span>Menampilkan <strong class="text-[#151815] font-semibold">{{ items.length }}</strong> barang</span>
         <span>Stok 0 ditandai habis dan dinonaktifkan</span>
       </div>
 

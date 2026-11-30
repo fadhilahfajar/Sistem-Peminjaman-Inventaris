@@ -48,28 +48,28 @@ function bukaDetail(baris) {
 <template>
   <section class="space-y-6">
     <!-- Header Dasbor Operasional Eksekutif dengan Sambutan Personal -->
-    <div class="rounded-2xl bg-white border border-zinc-200/90 p-5 sm:p-6 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="rounded-2xl bg-white border border-[#E2E4DD] p-5 sm:p-6 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80 text-[11px] font-mono font-medium">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D8EA5E]/20 text-[#2C3600] border border-[#D8EA5E]/50 text-[11px] font-mono font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#859815] animate-pulse" aria-hidden="true"></span>
             PORTAL ADMINISTRASI IT
           </span>
-          <span class="text-zinc-300">•</span>
-          <span class="text-xs text-zinc-500 font-mono">{{ tanggalHariIni }}</span>
+          <span class="text-[#8E938A]">•</span>
+          <span class="text-xs text-[#5C6159] font-mono">{{ tanggalHariIni }}</span>
         </div>
-        <h1 class="text-xl sm:text-2xl font-bold text-zinc-950 tracking-tight">
+        <h1 class="text-xl sm:text-2xl font-bold text-[#151815] tracking-tight">
           {{ salamWaktu }}, {{ namaAdmin }}
         </h1>
-        <p class="text-xs text-zinc-600 max-w-2xl leading-relaxed">
+        <p class="text-xs text-[#5C6159] max-w-2xl leading-relaxed">
           Selamat datang di Dasbor Operasional. Pantau sirkulasi inventaris aktif, mutasi stok barang, dan pengembalian unit IT hari ini.
         </p>
       </div>
 
       <!-- Indikator Sinkronisasi Sesi -->
       <div class="flex items-center gap-2 self-start md:self-auto shrink-0">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">
-          <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F3F4F0] border border-[#E2E4DD] text-xs text-[#5C6159]">
+          <span class="w-2 h-2 rounded-full bg-[#859815]" aria-hidden="true"></span>
           <span>Pembaruan data setiap 30 detik</span>
         </div>
       </div>
@@ -110,7 +110,7 @@ function bukaDetail(baris) {
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <button
           type="button"
-          class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-zinc-200/90 shadow-2xs hover:border-zinc-300 hover:bg-zinc-50/50 transition-all text-left cursor-pointer group"
+          class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-[#E2E4DD] shadow-2xs hover:border-[#8E938A] hover:bg-[#F3F4F0]/60 transition-all text-left cursor-pointer group"
           @click="router.push('/admin/verifikasi')"
         >
           <div class="flex items-center gap-3">
@@ -120,16 +120,16 @@ function bukaDetail(baris) {
               </svg>
             </div>
             <div>
-              <p class="text-xs font-semibold text-zinc-900 group-hover:text-zinc-950">Antrean Verifikasi</p>
-              <p class="text-[11px] text-zinc-500">Periksa klaim fisik peminjam</p>
+              <p class="text-xs font-semibold text-[#151815] group-hover:text-black">Antrean Verifikasi</p>
+              <p class="text-[11px] text-[#5C6159]">Periksa klaim fisik peminjam</p>
             </div>
           </div>
-          <span class="text-zinc-400 group-hover:text-zinc-700 text-xs transition-transform group-hover:translate-x-0.5">&rarr;</span>
+          <span class="text-[#8E938A] group-hover:text-[#151815] text-xs transition-transform group-hover:translate-x-0.5">&rarr;</span>
         </button>
 
         <button
           type="button"
-          class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-zinc-200/90 shadow-2xs hover:border-zinc-300 hover:bg-zinc-50/50 transition-all text-left cursor-pointer group"
+          class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-[#E2E4DD] shadow-2xs hover:border-[#8E938A] hover:bg-[#F3F4F0]/60 transition-all text-left cursor-pointer group"
           @click="router.push('/admin/peminjaman')"
         >
           <div class="flex items-center gap-3">
@@ -139,30 +139,30 @@ function bukaDetail(baris) {
               </svg>
             </div>
             <div>
-              <p class="text-xs font-semibold text-zinc-900 group-hover:text-zinc-950">Semua Peminjaman</p>
-              <p class="text-[11px] text-zinc-500">Filter transaksi dan status unit</p>
+              <p class="text-xs font-semibold text-[#151815] group-hover:text-black">Semua Peminjaman</p>
+              <p class="text-[11px] text-[#5C6159]">Filter transaksi dan status unit</p>
             </div>
           </div>
-          <span class="text-zinc-400 group-hover:text-zinc-700 text-xs transition-transform group-hover:translate-x-0.5">&rarr;</span>
+          <span class="text-[#8E938A] group-hover:text-[#151815] text-xs transition-transform group-hover:translate-x-0.5">&rarr;</span>
         </button>
 
         <button
           type="button"
-          class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-zinc-200/90 shadow-2xs hover:border-zinc-300 hover:bg-zinc-50/50 transition-all text-left cursor-pointer group"
+          class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-[#E2E4DD] shadow-2xs hover:border-[#8E938A] hover:bg-[#F3F4F0]/60 transition-all text-left cursor-pointer group"
           @click="router.push('/admin/barang')"
         >
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/70 flex items-center justify-center shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-[#D8EA5E]/20 text-[#3E4A08] border border-[#D8EA5E]/40 flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
               </svg>
             </div>
             <div>
-              <p class="text-xs font-semibold text-zinc-900 group-hover:text-zinc-950">Daftar Barang IT</p>
-              <p class="text-[11px] text-zinc-500">Kelola stok dan barang rusak</p>
+              <p class="text-xs font-semibold text-[#151815] group-hover:text-black">Daftar Barang IT</p>
+              <p class="text-[11px] text-[#5C6159]">Kelola stok dan barang rusak</p>
             </div>
           </div>
-          <span class="text-zinc-400 group-hover:text-zinc-700 text-xs transition-transform group-hover:translate-x-0.5">&rarr;</span>
+          <span class="text-[#8E938A] group-hover:text-[#151815] text-xs transition-transform group-hover:translate-x-0.5">&rarr;</span>
         </button>
       </div>
 
@@ -170,7 +170,7 @@ function bukaDetail(baris) {
       <section class="space-y-3 pt-1">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <h2 class="text-sm font-bold text-zinc-900 tracking-tight">
+            <h2 class="text-sm font-bold text-[#151815] tracking-tight">
               Peminjaman Terlambat
             </h2>
             <span
@@ -180,10 +180,10 @@ function bukaDetail(baris) {
               {{ terlambat.length }} unit
             </span>
           </div>
-          <span class="text-xs text-zinc-500">Klik baris untuk membuka detail transaksi</span>
+          <span class="text-xs text-[#5C6159]">Klik baris untuk membuka detail transaksi</span>
         </div>
 
-        <div class="rounded-2xl border border-zinc-200/90 bg-white shadow-2xs overflow-hidden">
+        <div class="rounded-2xl border border-[#E2E4DD] bg-white shadow-2xs overflow-hidden">
           <TabelData
             :kolom="kolom"
             :baris="terlambat"
@@ -192,18 +192,18 @@ function bukaDetail(baris) {
             @klik-baris="bukaDetail"
           >
             <template #cell-kode_pinjam="{ baris }">
-              <span class="font-mono text-xs font-bold text-zinc-900 bg-zinc-100 px-2 py-1 rounded-md border border-zinc-200/80">
+              <span class="font-mono text-xs font-bold text-[#151815] bg-[#F3F4F0] px-2 py-1 rounded-md border border-[#E2E4DD]">
                 {{ baris.kode_pinjam }}
               </span>
             </template>
             <template #cell-nama_peminjam="{ baris }">
-              <span class="text-xs font-semibold text-zinc-900">{{ baris.nama_peminjam }}</span>
+              <span class="text-xs font-semibold text-[#151815]">{{ baris.nama_peminjam }}</span>
             </template>
             <template #cell-divisi="{ baris }">
-              <span class="text-xs text-zinc-700">{{ baris.divisi?.nama || 'Tanpa Divisi' }}</span>
+              <span class="text-xs text-[#5C6159]">{{ baris.divisi?.nama || 'Tanpa Divisi' }}</span>
             </template>
             <template #cell-batas_kembali="{ nilai }">
-              <span class="text-xs text-zinc-800">{{ formatTanggalIndo(nilai) }}</span>
+              <span class="text-xs text-[#151815]">{{ formatTanggalIndo(nilai) }}</span>
             </template>
             <template #cell-status="{ baris }">
               <!-- Badge dipakai ulang agar identik dengan layar lain (UI-04) -->

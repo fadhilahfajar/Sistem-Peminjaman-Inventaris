@@ -22,47 +22,47 @@ defineProps({
 
 const konfigurasiVarian = {
   netral: {
-    bgIkon: 'bg-slate-100',
-    teksIkon: 'text-slate-700',
-    border: 'border-slate-100 hover:border-slate-200',
-    badge: 'bg-slate-100 text-slate-700 border-slate-200',
+    bgIkon: 'bg-[#F3F4F0]',
+    teksIkon: 'text-[#5C6159]',
+    border: 'border-[#E2E4DD] hover:border-[#8E938A]',
+    badge: 'bg-[#F3F4F0] text-[#5C6159] border-[#E2E4DD]',
   },
   biru: {
-    bgIkon: 'bg-[#E0F2FE]',
-    teksIkon: 'text-[#0284C7]',
-    border: 'border-slate-100 hover:border-sky-200',
+    bgIkon: 'bg-sky-50',
+    teksIkon: 'text-sky-700',
+    border: 'border-[#E2E4DD] hover:border-sky-300',
     badge: 'bg-sky-50 text-sky-800 border-sky-200',
   },
   merah: {
-    bgIkon: 'bg-[#FFE4E6]',
-    teksIkon: 'text-[#E11D48]',
-    border: 'border-slate-100 hover:border-rose-200',
+    bgIkon: 'bg-rose-50',
+    teksIkon: 'text-rose-700',
+    border: 'border-[#E2E4DD] hover:border-rose-300',
     badge: 'bg-rose-50 text-rose-800 border-rose-200',
   },
   kuning: {
-    bgIkon: 'bg-[#FEF3C7]',
-    teksIkon: 'text-[#D97706]',
-    border: 'border-slate-100 hover:border-amber-200',
+    bgIkon: 'bg-amber-50',
+    teksIkon: 'text-amber-700',
+    border: 'border-[#E2E4DD] hover:border-amber-300',
     badge: 'bg-amber-50 text-amber-800 border-amber-200',
   },
   hijau: {
-    bgIkon: 'bg-[#DCFCE7]',
-    teksIkon: 'text-[#16A34A]',
-    border: 'border-slate-100 hover:border-emerald-200',
-    badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    bgIkon: 'bg-[#D8EA5E]/20',
+    teksIkon: 'text-[#3E4A08]',
+    border: 'border-[#E2E4DD] hover:border-[#D8EA5E]',
+    badge: 'bg-[#D8EA5E]/20 text-[#3E4A08] border-[#D8EA5E]/40',
   },
   ungu: {
-    bgIkon: 'bg-[#EEF2FF]',
-    teksIkon: 'text-[#4F46E5]',
-    border: 'border-slate-100 hover:border-indigo-200',
-    badge: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+    bgIkon: 'bg-violet-50',
+    teksIkon: 'text-violet-700',
+    border: 'border-[#E2E4DD] hover:border-violet-300',
+    badge: 'bg-violet-50 text-violet-800 border-violet-200',
   },
 }
 </script>
 
 <template>
   <div
-    class="bg-white rounded-2xl p-6 border shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-md transition-all duration-200 flex flex-col items-center justify-center text-center select-none group hover:-translate-y-0.5"
+    class="bg-white rounded-2xl p-6 border shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col items-center justify-center text-center select-none group hover:-translate-y-0.5"
     :class="konfigurasiVarian[varian]?.border || konfigurasiVarian.netral.border"
   >
     <!-- Ikon Badge di Tengah Atas (Model Screenshot) -->
@@ -151,12 +151,12 @@ const konfigurasiVarian = {
     </div>
 
     <!-- Angka Besar di Tengah -->
-    <div class="text-3xl md:text-4xl font-extrabold text-[#0F172A] tabular-nums">
+    <div class="text-3xl md:text-4xl font-extrabold text-[#151815] tabular-nums tracking-tight">
       {{ nilai }}
     </div>
 
     <!-- Label Subtitle di Bawah Angka -->
-    <div class="text-sm font-semibold text-[#64748B] mt-1">
+    <div class="text-sm font-semibold text-[#5C6159] mt-1">
       {{ label }}
     </div>
 

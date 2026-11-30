@@ -61,11 +61,11 @@ async function keluar() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#fafafa] font-sans text-admin text-zinc-900 flex">
+  <div class="min-h-screen bg-[#F3F4F0] font-sans text-admin text-[#151815] flex">
     <!-- Overlay menu geser di layar kecil -->
     <div
       v-if="ui.sidebarTerbuka"
-      class="fixed inset-0 z-30 bg-zinc-950/60 backdrop-blur-xs md:hidden"
+      class="fixed inset-0 z-30 bg-[#151815]/70 backdrop-blur-xs md:hidden"
       aria-hidden="true"
       @click="ui.sidebarTerbuka = false"
     ></div>
@@ -73,20 +73,20 @@ async function keluar() {
     <!-- Sidebar kiri (layar lebar) / menu geser (layar sempit) -->
     <aside
       id="sidebar-admin"
-      class="fixed inset-y-0 left-0 z-40 w-64 bg-[#09090b] text-white p-4 overflow-y-auto transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0 border-r border-zinc-800/80 flex flex-col justify-between shrink-0"
+      class="fixed inset-y-0 left-0 z-40 w-64 bg-[#151815] text-[#F3F4F0] p-4 overflow-y-auto transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0 border-r border-[#283028] flex flex-col justify-between shrink-0"
       :class="ui.sidebarTerbuka ? 'translate-x-0' : '-translate-x-full'"
     >
       <div>
         <!-- Brand Header Sidebar (Model admin_dasbor_verified) -->
-        <div class="flex items-center gap-3 px-3 py-3 mb-4 border-b border-zinc-800/60">
-          <div class="w-9 h-9 rounded-full bg-white text-zinc-950 font-bold flex items-center justify-center text-sm shadow-sm shrink-0">
+        <div class="flex items-center gap-3 px-3 py-3 mb-4 border-b border-[#283028]">
+          <div class="w-9 h-9 rounded-xl bg-[#1C211C] border border-[#283028] text-[#D8EA5E] font-bold flex items-center justify-center text-sm shadow-xs shrink-0 font-mono">
             IT
           </div>
           <div>
-            <div class="text-sm font-bold text-white tracking-tight leading-tight">
+            <div class="text-sm font-bold text-[#F3F4F0] tracking-tight leading-tight">
               Inventaris IT
             </div>
-            <div class="text-[11px] font-mono text-zinc-400">
+            <div class="text-[11px] font-mono text-[#8E938A]">
               Panel Pengelola
             </div>
           </div>
@@ -96,7 +96,7 @@ async function keluar() {
       </div>
 
       <!-- Footer Info Versi Mini -->
-      <div class="px-3 pt-4 border-t border-zinc-800/60 text-[11px] font-mono text-zinc-500">
+      <div class="px-3 pt-4 border-t border-[#283028] text-[11px] font-mono text-[#8E938A]">
         Solopos IT &bull; v1.0
       </div>
     </aside>

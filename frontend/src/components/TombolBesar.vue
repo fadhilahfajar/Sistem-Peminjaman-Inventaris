@@ -3,7 +3,7 @@ defineProps({
   varian: {
     type: String,
     default: 'primer',
-    validator: (v) => ['primer', 'sekunder', 'bahaya', 'sukses'].includes(v),
+    validator: (v) => ['primer', 'sekunder', 'bahaya', 'sukses', 'aksen'].includes(v),
   },
   tipe: {
     type: String,
@@ -44,8 +44,9 @@ defineEmits(['click'])
           ? 'min-h-[32px] px-2.5 py-1 text-xs gap-1.5 shadow-2xs'
           : 'min-h-[38px] px-3.5 py-1.5 text-xs md:text-sm gap-2 shadow-2xs',
       lebarPenuh ? 'w-full' : '',
-      varian === 'primer' && 'bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white border-zinc-900 shadow-xs focus-visible:outline-zinc-900',
-      varian === 'sekunder' && 'bg-white hover:bg-zinc-50 active:bg-zinc-100 text-zinc-800 border-zinc-200 hover:border-zinc-300 focus-visible:outline-zinc-600',
+      varian === 'aksen' && 'bg-[#D8EA5E] hover:bg-[#C9DC4F] active:bg-[#B8CB40] text-[#151815] font-semibold border-[#D8EA5E] shadow-sm shadow-[#D8EA5E]/20 focus-visible:outline-[#151815]',
+      varian === 'primer' && 'bg-[#151815] hover:bg-[#222922] active:bg-[#0D100D] text-white border-[#151815] shadow-xs focus-visible:outline-[#151815]',
+      varian === 'sekunder' && 'bg-white hover:bg-[#F3F4F0] active:bg-[#E9EAE4] text-[#151815] border-[#E2E4DD] hover:border-[#CCD0C7] focus-visible:outline-[#151815]',
       varian === 'bahaya' && 'bg-rose-600 hover:bg-rose-700 text-white border-rose-600 hover:shadow-xs focus-visible:outline-rose-600',
       varian === 'sukses' && 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 hover:shadow-xs focus-visible:outline-emerald-600',
       (dinonaktifkan || memuat) && '!opacity-50 !cursor-not-allowed !pointer-events-none !transform-none !shadow-none',
