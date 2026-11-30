@@ -28,7 +28,7 @@ defineProps({
     <label
       v-if="label"
       :for="id || undefined"
-      class="text-xs font-mono font-medium text-zinc-700 flex items-center justify-between uppercase tracking-wider"
+      class="text-xs font-medium text-[#151815] flex items-center justify-between"
     >
       <span>
         {{ label }}

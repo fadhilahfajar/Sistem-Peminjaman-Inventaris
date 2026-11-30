@@ -92,12 +92,12 @@ async function kirimPerpanjangan() {
 <template>
   <div v-if="kartu" class="space-y-6 max-w-2xl mx-auto py-2">
     <!-- Header -->
-    <div class="flex items-center justify-between gap-4 pb-2 border-b border-slate-200">
+    <div class="flex items-center justify-between gap-4 pb-2 border-b border-[#E2E4DD]">
       <div>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#151815] tracking-tight">
           Perpanjangan Batas Kembali
         </h2>
-        <p class="text-xs md:text-sm text-slate-600 mt-0.5">
+        <p class="text-xs md:text-sm text-[#5C6159] mt-0.5">
           Kode {{ kartu.kode_pinjam }} &middot; Kuota terpakai {{ kartu.perpanjangan?.terpakai || 0 }} dari {{ kartu.perpanjangan?.maks || 0 }}
         </p>
       </div>
@@ -113,17 +113,17 @@ async function kirimPerpanjangan() {
     <!-- Aksi tidak berlaku (BR-11: tombol nonaktif dengan alasan) -->
     <div
       v-if="!bolehPerpanjang"
-      class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm"
+      class="p-4 rounded-2xl bg-amber-50 border border-amber-200/90 text-amber-950 text-sm shadow-2xs"
     >
       <strong>Perpanjangan tidak dapat diajukan:</strong> {{ alasanTidakBoleh }}
     </div>
 
     <form v-else class="space-y-6" @submit.prevent="bukaKonfirmasi">
       <!-- Formulir tambahan hari -->
-      <section class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
-        <div class="pb-3 border-b border-slate-100">
-          <h3 class="text-lg md:text-xl font-bold text-slate-900">Pilih Tambahan Hari</h3>
-          <p class="text-xs md:text-sm text-slate-500">
+      <section class="bg-white p-5 md:p-6 rounded-3xl border border-[#E2E4DD] shadow-2xs space-y-5">
+        <div class="pb-3 border-b border-[#E2E4DD]">
+          <h3 class="text-lg md:text-xl font-bold text-[#151815]">Pilih Tambahan Hari</h3>
+          <p class="text-xs md:text-sm text-[#5C6159]">
             Batas kembali baru dihitung dari batas saat ini. Maksimal {{ maksHari }} hari per perpanjangan.
           </p>
         </div>
@@ -158,20 +158,20 @@ async function kirimPerpanjangan() {
               maxlength="500"
               placeholder="Contoh: Proyek tunda satu minggu."
               :disabled="sedangKirim"
-              class="w-full min-h-[48px] px-3.5 bg-slate-50 border border-slate-300 rounded-xl text-base text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)] focus:border-transparent transition-colors"
+              class="w-full min-h-[48px] px-3.5 bg-[#F3F4F0] focus:bg-white border border-[#E2E4DD] rounded-xl text-base text-[#151815] placeholder:text-[#8E938A] focus:outline-none focus:border-[#151815] transition-colors font-sans"
             >
           </FormField>
         </div>
 
         <!-- Ringkasan batas lama dan baru (FR-K-07) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-            <span class="text-[11px] font-semibold text-slate-500 uppercase block mb-1">Batas Lama</span>
-            <span class="font-bold text-slate-900 text-base">{{ formatTanggalIndo(batasLama) }}</span>
+          <div class="p-4 bg-[#F3F4F0] rounded-2xl border border-[#E2E4DD]">
+            <span class="text-[11px] font-semibold text-[#5C6159] uppercase block mb-1 font-mono">Batas Lama</span>
+            <span class="font-bold text-[#151815] text-base">{{ formatTanggalIndo(batasLama) }}</span>
           </div>
-          <div class="p-4 bg-blue-50 rounded-xl border border-blue-200">
-            <span class="text-[11px] font-semibold text-blue-500 uppercase block mb-1">Batas Baru</span>
-            <span class="font-bold text-blue-950 text-base">{{ formatTanggalIndo(batasBaru) }}</span>
+          <div class="p-4 bg-[#D8EA5E]/15 rounded-2xl border border-[#D8EA5E]/40">
+            <span class="text-[11px] font-semibold text-[#3E4A08] uppercase block mb-1 font-mono">Batas Baru</span>
+            <span class="font-bold text-[#151815] text-base">{{ formatTanggalIndo(batasBaru) }}</span>
           </div>
         </div>
       </section>
@@ -190,7 +190,7 @@ async function kirimPerpanjangan() {
 
         <TombolBesar
           tipe="submit"
-          varian="primer"
+          varian="aksen"
           ukuran="besar"
           class="w-full sm:w-auto sm:min-w-[260px]"
           :memuat="sedangKirim"

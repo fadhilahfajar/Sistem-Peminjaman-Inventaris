@@ -327,11 +327,11 @@ onMounted(() => {
 <template>
   <div class="space-y-6 max-w-4xl mx-auto py-2 md:py-4">
     <!-- Header Halaman -->
-    <div class="pb-3 border-b border-zinc-200/80">
-      <h1 class="text-2xl md:text-3xl font-extrabold text-zinc-950 tracking-tight">
+    <div class="pb-3 border-b border-[#E2E4DD]">
+      <h1 class="text-2xl md:text-3xl font-extrabold text-[#151815] tracking-tight">
         Formulir Peminjaman Barang
       </h1>
-      <p class="text-xs md:text-sm text-zinc-600 mt-1">
+      <p class="text-xs md:text-sm text-[#5C6159] mt-1">
         Isi keranjang barang dan identitas peminjam secara mandiri.
       </p>
     </div>
@@ -360,20 +360,20 @@ onMounted(() => {
       </p>
 
       <!-- Bagian 1: Keranjang Barang -->
-      <section class="bg-white p-6 md:p-8 rounded-2xl border border-zinc-200/90 shadow-2xs space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-100">
+      <section class="bg-white p-6 md:p-8 rounded-3xl border border-[#E2E4DD] shadow-2xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E2E4DD]">
           <div>
-            <h2 class="text-lg md:text-xl font-bold text-zinc-950">
+            <h2 class="text-lg md:text-xl font-bold text-[#151815]">
               1. Keranjang Barang Inventaris
             </h2>
-            <p class="text-xs text-zinc-500 mt-0.5">
+            <p class="text-xs text-[#5C6159] mt-0.5">
               Pilih perangkat dan tentukan jumlah unit yang dibutuhkan.
             </p>
           </div>
 
           <TombolBesar
             id="tambah-barang"
-            varian="primer"
+            varian="aksen"
             ukuran="sedang"
             class="self-start sm:self-auto"
             :dinonaktifkan="sedangKirim"
@@ -384,7 +384,7 @@ onMounted(() => {
         </div>
 
         <!-- Daftar Barang di Keranjang -->
-        <div v-if="keranjang.length > 0" class="divide-y divide-zinc-100">
+        <div v-if="keranjang.length > 0" class="divide-y divide-[#E2E4DD]">
           <div
             v-for="(item, idx) in keranjang"
             :key="item.item_id"
@@ -392,7 +392,7 @@ onMounted(() => {
           >
             <div class="flex items-center gap-3.5 min-w-0">
               <!-- Thumbnail Foto Barang -->
-              <div class="w-14 h-14 rounded-xl overflow-hidden bg-zinc-100 border border-zinc-200/80 shrink-0 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-2xl overflow-hidden bg-[#F3F4F0] border border-[#E2E4DD] shrink-0 flex items-center justify-center">
                 <img
                   v-if="fotoBarang(item.item_id)"
                   :src="fotoBarang(item.item_id)"
@@ -402,17 +402,17 @@ onMounted(() => {
                   class="w-full h-full object-cover"
                   loading="lazy"
                 />
-                <svg v-else class="w-6 h-6 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg v-else class="w-6 h-6 text-[#8E938A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </div>
 
               <div class="space-y-1 min-w-0">
-                <h3 class="font-bold text-zinc-950 text-base md:text-lg truncate">
+                <h3 class="font-bold text-[#151815] text-base md:text-lg truncate">
                   {{ item.nama }}
                 </h3>
-                <p class="text-xs text-zinc-500 font-mono">
-                  Stok tersedia: <strong class="text-zinc-800">{{ item.tersedia }}</strong> unit
+                <p class="text-xs text-[#5C6159] font-mono">
+                  Stok tersedia: <strong class="text-[#151815]">{{ item.tersedia }}</strong> unit
                 </p>
                 <p
                   v-if="errors[`items.${idx}.qty`]"
@@ -436,7 +436,7 @@ onMounted(() => {
               <button
                 type="button"
                 :disabled="sedangKirim"
-                class="min-h-[44px] min-w-[44px] flex items-center justify-center text-zinc-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                class="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#8E938A] hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
                 aria-label="Hapus barang dari keranjang"
                 @click="hapusDariKeranjang(item.item_id)"
               >
@@ -447,9 +447,9 @@ onMounted(() => {
             </div>
           </div>
 
-          <div class="pt-4 flex justify-between items-center text-xs font-mono font-semibold text-zinc-600">
+          <div class="pt-4 flex justify-between items-center text-xs font-mono font-semibold text-[#5C6159]">
             <span>Total Barang: {{ keranjang.length }} jenis</span>
-            <span class="text-sm text-zinc-950 font-bold">Total: {{ totalUnitKeranjang }} unit</span>
+            <span class="text-sm text-[#151815] font-bold">Total: {{ totalUnitKeranjang }} unit</span>
           </div>
         </div>
 
@@ -460,7 +460,7 @@ onMounted(() => {
             pesan="Belum ada barang inventaris yang dipilih. Klik tombol Tambah Barang di bawah untuk memilih."
           >
             <TombolBesar
-              varian="primer"
+              varian="aksen"
               ukuran="sedang"
               :dinonaktifkan="sedangKirim"
               @click="bukaPemilihBarang"
@@ -475,12 +475,12 @@ onMounted(() => {
       </section>
 
       <!-- Bagian 2: Data Diri Peminjam -->
-      <section class="bg-white p-6 md:p-8 rounded-2xl border border-zinc-200/90 shadow-2xs space-y-6">
-        <div class="pb-4 border-b border-zinc-100">
-          <h2 class="text-lg md:text-xl font-bold text-zinc-950">
+      <section class="bg-white p-6 md:p-8 rounded-3xl border border-[#E2E4DD] shadow-2xs space-y-6">
+        <div class="pb-4 border-b border-[#E2E4DD]">
+          <h2 class="text-lg md:text-xl font-bold text-[#151815]">
             2. Identitas Peminjam
           </h2>
-          <p class="text-xs text-zinc-500 mt-0.5">
+          <p class="text-xs text-[#5C6159] mt-0.5">
             Data peminjam yang bertanggung jawab atas perangkat inventaris.
           </p>
         </div>
@@ -500,7 +500,7 @@ onMounted(() => {
               maxlength="100"
               placeholder="Contoh: Budi Santoso"
               :disabled="sedangKirim"
-              class="w-full min-h-[44px] px-3.5 bg-white border border-zinc-200 rounded-xl text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 transition-all font-sans"
+              class="w-full min-h-[44px] px-3.5 bg-[#F3F4F0] focus:bg-white border border-[#E2E4DD] rounded-xl text-sm text-[#151815] placeholder:text-[#8E938A] focus:outline-none focus:border-[#151815] transition-all font-sans"
             >
           </FormField>
 
@@ -515,7 +515,7 @@ onMounted(() => {
               id="division_id"
               v-model="form.division_id"
               :disabled="sedangKirim"
-              class="w-full min-h-[44px] px-3.5 bg-white border border-zinc-200 rounded-xl text-sm text-zinc-900 focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer font-sans"
+              class="w-full min-h-[44px] px-3.5 bg-[#F3F4F0] focus:bg-white border border-[#E2E4DD] rounded-xl text-sm text-[#151815] focus:outline-none focus:border-[#151815] transition-all cursor-pointer font-sans"
             >
               <option value="" disabled>
                 -- Pilih Divisi --
@@ -541,8 +541,8 @@ onMounted(() => {
                 :class="[
                   'min-h-[44px] px-4 py-2 flex items-center justify-center gap-2 rounded-xl border font-semibold text-xs md:text-sm cursor-pointer select-none transition-all shadow-2xs',
                   form.tipe_peminjam === 'karyawan'
-                    ? 'border-zinc-950 bg-zinc-950 text-white'
-                    : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50',
+                    ? 'border-[#151815] bg-[#151815] text-[#D8EA5E]'
+                    : 'border-[#E2E4DD] bg-white text-[#5C6159] hover:bg-[#F3F4F0] hover:text-[#151815]',
                   sedangKirim && 'opacity-50 cursor-not-allowed',
                 ]"
               >
@@ -561,8 +561,8 @@ onMounted(() => {
                 :class="[
                   'min-h-[44px] px-4 py-2 flex items-center justify-center gap-2 rounded-xl border font-semibold text-xs md:text-sm cursor-pointer select-none transition-all shadow-2xs',
                   form.tipe_peminjam === 'magang'
-                    ? 'border-zinc-950 bg-zinc-950 text-white'
-                    : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50',
+                    ? 'border-[#151815] bg-[#151815] text-[#D8EA5E]'
+                    : 'border-[#E2E4DD] bg-white text-[#5C6159] hover:bg-[#F3F4F0] hover:text-[#151815]',
                   sedangKirim && 'opacity-50 cursor-not-allowed',
                 ]"
               >
@@ -595,7 +595,7 @@ onMounted(() => {
               maxlength="24"
               placeholder="081234567890 atau +62 812-3456-7890"
               :disabled="sedangKirim"
-              class="w-full min-h-[44px] px-3.5 bg-white border border-zinc-200 rounded-xl text-sm md:text-base text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 transition-all font-sans"
+              class="w-full min-h-[44px] px-3.5 bg-[#F3F4F0] focus:bg-white border border-[#E2E4DD] rounded-xl text-sm md:text-base text-[#151815] placeholder:text-[#8E938A] focus:outline-none focus:border-[#151815] transition-all font-sans"
             >
           </FormField>
 
@@ -615,9 +615,9 @@ onMounted(() => {
                 maxlength="255"
                 placeholder="Contoh: Membawa laptop ke rapat tim"
                 :disabled="sedangKirim"
-                class="w-full min-h-[80px] px-3.5 py-2.5 bg-white border border-zinc-200 rounded-xl text-sm md:text-base text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 transition-all resize-y font-sans"
+                class="w-full min-h-[80px] px-3.5 py-2.5 bg-[#F3F4F0] focus:bg-white border border-[#E2E4DD] rounded-xl text-sm md:text-base text-[#151815] placeholder:text-[#8E938A] focus:outline-none focus:border-[#151815] transition-all resize-y font-sans"
               />
-              <p class="text-xs text-zinc-400 text-right tabular-nums font-mono mt-1" aria-hidden="true">
+              <p class="text-xs text-[#8E938A] text-right tabular-nums font-mono mt-1" aria-hidden="true">
                 {{ panjangKeperluan }}/255
               </p>
             </FormField>
@@ -626,12 +626,12 @@ onMounted(() => {
       </section>
 
       <!-- Bagian 3: Jadwal Peminjaman / Pemesanan -->
-      <section class="bg-white p-6 md:p-8 rounded-2xl border border-zinc-200/90 shadow-2xs space-y-6">
-        <div class="pb-4 border-b border-zinc-100">
-          <h2 class="text-lg md:text-xl font-bold text-zinc-950">
+      <section class="bg-white p-6 md:p-8 rounded-3xl border border-[#E2E4DD] shadow-2xs space-y-6">
+        <div class="pb-4 border-b border-[#E2E4DD]">
+          <h2 class="text-lg md:text-xl font-bold text-[#151815]">
             3. Jadwal Waktu
           </h2>
-          <p class="text-xs text-zinc-500 mt-0.5">
+          <p class="text-xs text-[#5C6159] mt-0.5">
             Tentukan tanggal mulai dan batas waktu pengembalian barang.
           </p>
         </div>
@@ -639,15 +639,17 @@ onMounted(() => {
         <!-- Banner Pemberitahuan Pemesanan (Booking) -->
         <div
           v-if="apakahPemesanan"
-          class="p-4 rounded-xl bg-zinc-100 border border-zinc-200/90 text-zinc-900 text-xs md:text-sm flex items-start gap-3"
+          class="p-4 rounded-2xl bg-[#F3F4F0] border border-[#E2E4DD] text-[#151815] text-xs md:text-sm flex items-start gap-3 shadow-2xs"
         >
-          <svg class="w-5 h-5 text-zinc-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
+          <div class="w-8 h-8 rounded-xl bg-[#D8EA5E]/20 text-[#3E4A08] border border-[#D8EA5E]/40 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
           <div>
-            <strong class="font-bold">Mode Pemesanan (Booking) Terdeteksi:</strong>
-            <p class="mt-0.5 text-zinc-600">
-              Tanggal pinjam di masa depan (<span class="font-mono font-semibold">{{ form.tanggal_pinjam }}</span>). Stok barang akan langsung ditahan untuk Anda sejak permohonan ini dibuat.
+            <strong class="font-bold text-[#151815]">Mode Pemesanan (Booking) Terdeteksi:</strong>
+            <p class="mt-0.5 text-[#5C6159] leading-relaxed">
+              Tanggal pinjam di masa depan (<span class="font-mono font-semibold text-[#151815]">{{ form.tanggal_pinjam }}</span>). Stok barang akan langsung ditahan untuk Anda sejak permohonan ini dibuat.
             </p>
           </div>
         </div>
@@ -668,7 +670,7 @@ onMounted(() => {
               :min="hariIni"
               :max="tanggalPinjamMaks"
               :disabled="sedangKirim"
-              class="w-full min-h-[44px] px-3.5 bg-white border border-zinc-200 rounded-xl text-sm md:text-base text-zinc-900 focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer font-sans"
+              class="w-full min-h-[44px] px-3.5 bg-[#F3F4F0] focus:bg-white border border-[#E2E4DD] rounded-xl text-sm md:text-base text-[#151815] focus:outline-none focus:border-[#151815] transition-all cursor-pointer font-sans"
             >
           </FormField>
 
@@ -687,7 +689,7 @@ onMounted(() => {
               :min="form.tanggal_pinjam || hariIni"
               :max="batasKembaliMaks"
               :disabled="sedangKirim"
-              class="w-full min-h-[44px] px-3.5 bg-white border border-zinc-200 rounded-xl text-sm md:text-base text-zinc-900 focus:outline-none focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950 transition-all cursor-pointer font-sans"
+              class="w-full min-h-[44px] px-3.5 bg-[#F3F4F0] focus:bg-white border border-[#E2E4DD] rounded-xl text-sm md:text-base text-[#151815] focus:outline-none focus:border-[#151815] transition-all cursor-pointer font-sans"
             >
           </FormField>
         </div>
@@ -707,7 +709,7 @@ onMounted(() => {
 
         <TombolBesar
           tipe="submit"
-          varian="primer"
+          varian="aksen"
           ukuran="besar"
           class="w-full sm:w-auto sm:min-w-[280px]"
           :class="formValid ? '' : '!opacity-50 !cursor-not-allowed !grayscale'"

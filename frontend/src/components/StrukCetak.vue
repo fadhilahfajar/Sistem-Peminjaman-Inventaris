@@ -92,15 +92,15 @@ function cetak() {
 </script>
 
 <template>
-  <div class="struk-cetak-wrapper w-full max-w-lg mx-auto bg-white border border-slate-200 rounded-2xl p-6 shadow-sm print:border-none print:shadow-none print:p-0 print:max-w-none">
+  <div class="struk-cetak-wrapper w-full max-w-lg mx-auto bg-white border border-[#E2E4DD] rounded-3xl p-6 shadow-2xs print:border-none print:shadow-none print:p-0 print:max-w-none">
     <!-- Tombol Aksi di Layar (Sembunyi saat cetak) -->
     <div class="print:hidden flex items-center justify-end gap-2 mb-4">
       <button
         type="button"
-        class="min-h-[44px] px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs md:text-sm font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer transition-colors active:scale-95"
+        class="min-h-[44px] px-3.5 py-2 bg-[#F3F4F0] hover:bg-[#E2E4DD] text-[#151815] text-xs md:text-sm font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer transition-colors active:scale-95 border border-[#E2E4DD]"
         @click="salinKode"
       >
-        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-[#5C6159]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
         </svg>
         <span>{{ baruMenyalin ? 'Kode Tersalin!' : 'Salin Kode' }}</span>
@@ -108,7 +108,7 @@ function cetak() {
 
       <button
         type="button"
-        class="min-h-[44px] px-4 py-2 bg-slate-900 hover:bg-black text-white text-xs md:text-sm font-semibold rounded-xl flex items-center gap-2 cursor-pointer transition-colors shadow-xs active:scale-95 focus-visible:outline-2 focus-visible:outline-slate-900"
+        class="min-h-[44px] px-4 py-2 bg-[#151815] hover:bg-black text-[#D8EA5E] text-xs md:text-sm font-semibold rounded-xl flex items-center gap-2 cursor-pointer transition-colors shadow-2xs active:scale-95 focus-visible:outline-2 focus-visible:outline-[#151815]"
         @click="cetak"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -119,55 +119,55 @@ function cetak() {
     </div>
 
     <!-- Area Struk Cetak Fisik -->
-    <div class="struk-kertas border-t-4 border-slate-900 pt-4 font-mono text-slate-900 print:text-black">
+    <div class="struk-kertas border-t-4 border-[#151815] pt-4 font-mono text-[#151815] print:text-black">
       <!-- Kop Struk -->
-      <div class="text-center pb-4 border-b border-dashed border-slate-300 print:border-black">
+      <div class="text-center pb-4 border-b border-dashed border-[#E2E4DD] print:border-black">
         <h2 class="text-base font-extrabold tracking-wider uppercase">
           {{ judul }}
         </h2>
-        <p class="text-xs text-slate-500 print:text-black mt-0.5">
+        <p class="text-xs text-[#5C6159] print:text-black mt-0.5">
           TIM IT INVENTARIS
         </p>
-        <p class="text-[10px] text-slate-400 print:text-black mt-0.5">
+        <p class="text-[10px] text-[#8E938A] print:text-black mt-0.5">
           Sistem Peminjaman Mandiri (Kiosk)
         </p>
       </div>
 
       <!-- Kode Transaksi Utama (Besar & Tegas) -->
-      <div class="py-4 text-center border-b border-dashed border-slate-300 print:border-black bg-slate-50 print:bg-transparent rounded-lg my-3">
-        <span class="text-[11px] text-slate-500 print:text-black font-semibold uppercase tracking-widest block">
+      <div class="py-4 text-center border-b border-dashed border-[#E2E4DD] print:border-black bg-[#F3F4F0] print:bg-transparent rounded-2xl my-3">
+        <span class="text-[11px] text-[#5C6159] print:text-black font-semibold uppercase tracking-widest block font-mono">
           {{ labelKode || (pemesanan ? 'KODE PEMESANAN' : 'KODE PEMINJAMAN') }}
         </span>
-        <span class="text-3xl md:text-4xl font-extrabold tracking-widest text-slate-900 print:text-black block my-1">
+        <span class="text-3xl md:text-4xl font-extrabold tracking-widest text-[#151815] print:text-black block my-1">
           {{ kode }}
         </span>
-        <span class="text-[10px] text-slate-500 print:text-black block">
+        <span class="text-[10px] text-[#5C6159] print:text-black block">
           Simpan & foto kode ini untuk pengambilan / pengembalian
         </span>
       </div>
 
       <!-- Detail Peminjam -->
-      <div class="text-xs space-y-1.5 py-3 border-b border-dashed border-slate-300 print:border-black">
+      <div class="text-xs space-y-1.5 py-3 border-b border-dashed border-[#E2E4DD] print:border-black">
         <div v-if="namaPeminjam" class="flex justify-between items-start gap-2">
-          <span class="text-slate-500 print:text-black shrink-0">Peminjam:</span>
+          <span class="text-[#5C6159] print:text-black shrink-0">Peminjam:</span>
           <span class="font-bold text-right break-words">{{ namaPeminjam }}</span>
         </div>
         <div v-if="divisi" class="flex justify-between items-start gap-2">
-          <span class="text-slate-500 print:text-black shrink-0">Divisi:</span>
+          <span class="text-[#5C6159] print:text-black shrink-0">Divisi:</span>
           <span class="font-bold text-right">{{ divisi }}</span>
         </div>
         <div v-if="tipePeminjam" class="flex justify-between items-start gap-2">
-          <span class="text-slate-500 print:text-black shrink-0">Tipe:</span>
+          <span class="text-[#5C6159] print:text-black shrink-0">Tipe:</span>
           <span class="font-bold text-right capitalize">{{ tipePeminjam }}</span>
         </div>
         <div v-if="keperluan" class="flex justify-between items-start gap-2">
-          <span class="text-slate-500 print:text-black shrink-0">Keperluan:</span>
+          <span class="text-[#5C6159] print:text-black shrink-0">Keperluan:</span>
           <span class="font-bold text-right break-words">{{ keperluan }}</span>
         </div>
 
         <!-- Tanggal Pinjam dengan Penanda PEMESANAN bila masa depan (FR-K-03) -->
         <div v-if="tanggalPinjam" class="flex justify-between items-start gap-2">
-          <span class="text-slate-500 print:text-black shrink-0">Tgl Mulai:</span>
+          <span class="text-[#5C6159] print:text-black shrink-0">Tgl Mulai:</span>
           <span class="font-bold text-right">
             {{ tanggalPinjam }}
             <span
@@ -180,7 +180,7 @@ function cetak() {
         </div>
 
         <div v-if="batasKembali" class="flex justify-between items-start gap-2">
-          <span class="text-slate-500 print:text-black shrink-0">Batas Kembali:</span>
+          <span class="text-[#5C6159] print:text-black shrink-0">Batas Kembali:</span>
           <span class="font-bold text-right">{{ batasKembali }}</span>
         </div>
         <div
@@ -188,14 +188,14 @@ function cetak() {
           :key="b.label"
           class="flex justify-between items-start gap-2"
         >
-          <span class="text-slate-500 print:text-black shrink-0">{{ b.label }}:</span>
+          <span class="text-[#5C6159] print:text-black shrink-0">{{ b.label }}:</span>
           <span class="font-bold text-right">{{ b.nilai }}</span>
         </div>
       </div>
 
       <!-- Daftar Barang -->
-      <div v-if="items && items.length > 0" class="py-3 border-b border-dashed border-slate-300 print:border-black">
-        <div class="text-xs font-bold uppercase tracking-wider mb-2 text-slate-700 print:text-black flex justify-between">
+      <div v-if="items && items.length > 0" class="py-3 border-b border-dashed border-[#E2E4DD] print:border-black">
+        <div class="text-xs font-bold uppercase tracking-wider mb-2 text-[#5C6159] print:text-black flex justify-between">
           <span>Barang</span>
           <span>Jumlah</span>
         </div>
@@ -212,23 +212,23 @@ function cetak() {
       </div>
 
       <!-- Catatan bila ada -->
-      <div v-if="catatan" class="py-2.5 text-xs border-b border-dashed border-slate-300 print:border-black">
-        <span class="text-slate-500 print:text-black block mb-0.5 font-semibold">Catatan:</span>
-        <p class="italic text-slate-800 print:text-black whitespace-pre-line">{{ catatan }}</p>
+      <div v-if="catatan" class="py-2.5 text-xs border-b border-dashed border-[#E2E4DD] print:border-black">
+        <span class="text-[#5C6159] print:text-black block mb-0.5 font-semibold">Catatan:</span>
+        <p class="italic text-[#151815] print:text-black whitespace-pre-line">{{ catatan }}</p>
       </div>
 
       <!-- Petunjuk Mengembalikan (FR-K-03) -->
-      <div class="py-3 border-b border-dashed border-slate-300 print:border-black text-xs space-y-1">
-        <span class="font-bold uppercase tracking-wider text-slate-700 print:text-black block">
+      <div class="py-3 border-b border-dashed border-[#E2E4DD] print:border-black text-xs space-y-1">
+        <span class="font-bold uppercase tracking-wider text-[#151815] print:text-black block">
           Petunjuk Pengembalian:
         </span>
-        <p class="text-slate-600 print:text-black text-[11px] leading-relaxed whitespace-pre-line">
+        <p class="text-[#5C6159] print:text-black text-[11px] leading-relaxed whitespace-pre-line">
           {{ teksPetunjuk }}
         </p>
       </div>
 
       <!-- Footer Struk & Waktu Cetak -->
-      <div class="pt-3 text-center text-[10px] text-slate-500 print:text-black space-y-1">
+      <div class="pt-3 text-center text-[10px] text-[#5C6159] print:text-black space-y-1">
         <p class="font-semibold">Simpan bukti ini sebagai tanda terima sah.</p>
         <p v-if="waktuCetak">Dicetak: {{ waktuCetak }}</p>
       </div>

@@ -31,16 +31,16 @@ function selesai() {
   <div v-if="dataPerpanjang" class="space-y-6 max-w-2xl mx-auto py-4">
     <!-- Header Sukses (sembunyi saat cetak) -->
     <div class="print:hidden text-center space-y-2">
-      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3">
-        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="w-16 h-16 bg-[#D8EA5E]/20 text-[#151815] border border-[#D8EA5E]/40 rounded-full flex items-center justify-center mx-auto mb-3 shadow-2xs">
+        <svg class="w-8 h-8 text-[#151815]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
         </svg>
       </div>
 
-      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-[#151815] tracking-tight">
         Perpanjangan Berhasil!
       </h2>
-      <p class="text-slate-600 text-base">
+      <p class="text-[#5C6159] text-base">
         Batas kembali bergeser {{ dataPerpanjang.tambahan_hari }} hari lebih lama.
       </p>
     </div>
@@ -62,7 +62,7 @@ function selesai() {
     <!-- Aksi -->
     <div class="print:hidden pt-2 flex justify-center">
       <TombolBesar
-        varian="primer"
+        varian="aksen"
         ukuran="besar"
         class="w-full sm:w-auto sm:min-w-[240px]"
         @click="selesai"

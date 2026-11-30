@@ -54,27 +54,27 @@ function selesai() {
   <div v-if="dataKlaim" class="space-y-6 max-w-2xl mx-auto py-4">
     <!-- Header Sukses (sembunyi saat cetak) -->
     <div class="print:hidden text-center space-y-2">
-      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3">
-        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="w-16 h-16 bg-[#D8EA5E]/20 text-[#151815] border border-[#D8EA5E]/40 rounded-full flex items-center justify-center mx-auto mb-3 shadow-2xs">
+        <svg class="w-8 h-8 text-[#151815]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
         </svg>
       </div>
 
-      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-[#151815] tracking-tight">
         Klaim Pengembalian Diajukan!
       </h2>
-      <p class="text-slate-600 text-base">
-        Ajukan pada {{ formatWaktuIndo(dataKlaim.diklaim_pada) }}.
+      <p class="text-[#5C6159] text-base">
+        Diajukan pada {{ formatWaktuIndo(dataKlaim.diklaim_pada) }}.
       </p>
-      <p class="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">
+      <p class="inline-flex items-center px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200/90 text-amber-950 text-xs md:text-sm font-bold font-mono">
         Menunggu Verifikasi
       </p>
     </div>
 
     <!-- Pengingat Menyerahkan Barang Fisik (FR-K-06) -->
-    <div class="print:hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm text-center">
+    <div class="print:hidden p-4 rounded-2xl bg-amber-50 border border-amber-200/90 text-amber-950 text-xs md:text-sm text-center leading-relaxed shadow-2xs">
       <strong>PENTING:</strong> Serahkan barang fisik ke petugas IT untuk diverifikasi.
-      Status klaim masih <strong>Menunggu Verifikasi</strong> sampai petugas memeriksa barang.
+      Status klaim masih <strong class="text-[#151815]">Menunggu Verifikasi</strong> sampai petugas memeriksa barang.
     </div>
 
     <!-- Bukti Klaim (FR-K-06, tata letak cetak) -->
@@ -94,7 +94,7 @@ function selesai() {
     <!-- Aksi: hanya Selesai, tanpa kembali ke form / kartu -->
     <div class="print:hidden pt-2 flex justify-center">
       <TombolBesar
-        varian="primer"
+        varian="aksen"
         ukuran="besar"
         class="w-full sm:w-auto sm:min-w-[240px]"
         @click="selesai"
