@@ -64,4 +64,26 @@ class KategoriService
             return $kategori;
         }, 3);
     }
+
+    /** Hapus kategori bila belum pernah digunakan oleh barang inventaris (termasuk yang soft-delete). */
+    public function hapus(Category $kategori, int $userId): void
+    {
+        DB::transaction(function () use ($kategori, $userId) {
+            $terpakai = $kategori->items()->withTrashed()->exists();
+            if ($terpakai) {
+                throw GalatBisnis::konflik(
+                    'Kategori ini masih digunakan oleh barang inventaris dan tidak dapat dihapus. Silakan nonaktifkan saja.',
+                    'kategori_masih_dipakai'
+                );
+            }
+
+            $id = $kategori->id;
+            $nama = $kategori->nama;
+            $kategori->delete();
+
+            Audit::catat('kategori.dihapus', 'categories', $id, $userId, [
+                'nama' => $nama,
+            ]);
+        }, 3);
+    }
 }

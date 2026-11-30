@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Peminjaman & Inventaris IT - Presentasi Eksekutif</title>
+    <style>
+        :root {
+            --bg-base: #f8fafc;
+            --surface-card: #ffffff;
+            --surface-subtle: #f1f5f9;
+            --border-light: #e2e8f0;
+            --border-focus: #0f172a;
+            --text-heading: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --accent-primary: #1e3a8a; /* Deep Corporate Navy */
+            --accent-hover: #172554;
+            --accent-subtle: #e0e7ff;
+            --status-success: #15803d;
+            --status-warning: #b45309;
+            --status-danger: #b91c1c;
+            --status-info: #0369a1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-body);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Progress Indicator */
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--border-light);
+            z-index: 100;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-primary);
+            width: 11.11%;
+            transition: width 0.25s ease-out;
+        }
+
+        /* Header Navigation */
+        header {
+            height: 56px;
+            padding: 0 32px;
+            background: var(--surface-card);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 50;
+        }
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            background: var(--surface-subtle);
+            color: var(--text-muted);
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+        }
+        .header-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            appearance: none;
+            border: 1px solid var(--border-light);
+            background: var(--surface-card);
+            color: var(--text-heading);
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .btn:hover {
+            background: var(--surface-subtle);
+            border-color: #cbd5e1;
+        }
+        .btn-primary {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: #ffffff;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+        .btn-active {
+            background: var(--surface-subtle);
+            border-color: var(--text-heading);
+        }
+
+        /* Main Canvas */
+        main {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 48px;
+            overflow: hidden;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            max-width: 1120px;
+            height: 100%;
+            max-height: 600px;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.25s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        .slide-category {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+        }
+        .slide-heading {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-heading);
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 24px;
+        }
+        .slide-subheading {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 32px;
+            max-width: 780px;
+        }
+
+        /* Structured Layouts */
+        .split-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+        .split-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+        .split-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        /* Solid Semantic Cards */
+        .panel {
+            background: var(--surface-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        .panel-contrast {
+            background: #0f172a;
+            color: #f8fafc;
+            border-color: #1e293b;
+        }
+        .panel-contrast .panel-title {
+            color: #f8fafc;
+        }
+        .panel-contrast .panel-desc {
+            color: #94a3b8;
+        }
+        .panel-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin-bottom: 12px;
+        }
+        .panel-desc {
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+
+        /* Numbered Step List */
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .step-number {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-heading);
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-body {
+            flex: 1;
+        }
+        .step-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin-bottom: 4px;
+        }
+        .step-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Inspection Outcome Matrix */
+        .matrix-card {
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            background: var(--surface-card);
+        }
+        .matrix-card.baik { border-top: 4px solid var(--status-success); }
+        .matrix-card.rusak { border-top: 4px solid var(--status-warning); }
+        .matrix-card.hilang { border-top: 4px solid var(--status-danger); }
+        .matrix-card.ditolak { border-top: 4px solid var(--text-muted); }
+
+        .matrix-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        .matrix-card.baik .matrix-badge { background: #dcfce7; color: #166534; }
+        .matrix-card.rusak .matrix-badge { background: #fef3c7; color: #92400e; }
+        .matrix-card.hilang .matrix-badge { background: #fee2e2; color: #991b1b; }
+        .matrix-card.ditolak .matrix-badge { background: #f1f5f9; color: #475569; }
+
+        .matrix-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+        }
+        .matrix-effect {
+            font-size: 13px;
+            color: var(--text-body);
+            line-height: 1.5;
+        }
+
+        /* Mathematical Ledger Statement */
+        .ledger-box {
+            background: #ffffff;
+            border: 2px solid var(--accent-primary);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .ledger-formula {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+        }
+        .ledger-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Comparison Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+        .data-table th {
+            background: var(--surface-subtle);
+            color: var(--text-heading);
+            font-weight: 600;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .data-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-body);
+        }
+
+        /* Speaker Notes Panel (Accessible & Clean) */
+        .notes-tray {
+            background: var(--surface-card);
+            border-top: 1px solid var(--border-light);
+            padding: 14px 32px;
+            max-height: 130px;
+            overflow-y: auto;
+            transition: max-height 0.2s ease, padding 0.2s ease;
+        }
+        .notes-tray.hidden {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            overflow: hidden;
+            border-top-color: transparent;
+        }
+        .notes-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 4px;
+        }
+        .notes-text {
+            font-size: 13.5px;
+            color: var(--text-body);
+            line-height: 1.5;
+        }
+
+        /* Bottom Status Bar */
+        footer {
+            height: 52px;
+            padding: 0 32px;
+            background: var(--surface-card);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .slide-counter {
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+        .key-legend {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+        .key-badge {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-light);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+
+        /* Modal: Slide Index Drawer */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal-box {
+            background: var(--surface-card);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 720px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+        }
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+        .modal-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .slide-jump-btn {
+            text-align: left;
+            padding: 10px 14px;
+            border: 1px solid var(--border-light);
+            background: var(--surface-card);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-heading);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .slide-jump-btn:hover {
+            border-color: var(--accent-primary);
+            background: var(--surface-subtle);
+        }
+        .slide-jump-btn .num {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        /* Print Mode: Multipage PDF */
+        @media print {
+            body { overflow: visible !important; background: #fff !important; }
+            header, footer, .notes-tray, .progress-track, .modal-overlay { display: none !important; }
+            main { padding: 0 !important; display: block !important; }
+            .slide {
+                display: flex !important;
+                page-break-after: always;
+                height: 100vh !important;
+                max-height: none !important;
+                padding: 40px !important;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 820px) {
+            header, footer, main { padding-left: 20px; padding-right: 20px; }
+            .split-2, .split-3, .split-4 { grid-template-columns: 1fr; }
+            .slide-heading { font-size: 24px; }
+            .key-legend { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <header>
+        <div class="header-meta">
+            <span class="header-tag">Executive Brief</span>
+            <span class="header-title">Sistem Peminjaman & Inventaris IT</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn" onclick="openIndexModal()">Daftar Slide (O)</button>
+            <button class="btn" id="notesToggleBtn" onclick="toggleNotes()">Catatan Presenter (N)</button>
+            <button class="btn" onclick="toggleFullscreen()">Layar Penuh (F)</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Slide 1: Judul Eksekutif -->
+        <div class="slide active" data-notes="Selamat pagi Bapak/Ibu. Hari ini saya mempresentasikan sistem baru yang kami kembangkan untuk menjawab persoalan inventaris dan peminjaman alat di lingkungan kerja kita, yaitu Sistem Peminjaman & Inventaris Barang Tim IT. Sistem ini dirancang untuk mempermudah operasional rekan kerja di lapangan sekaligus memberi tim IT kendali penuh atas pencatatan, kondisi fisik, dan keberadaan setiap aset perusahaan.">
+            <div class="slide-category">Pengantar Proyek</div>
+            <h1 class="slide-heading">Sistem Peminjaman & Inventaris Barang Tim IT</h1>
+            <p class="slide-subheading">Otomasi alur peminjaman mandiri, ketatnya kendali verifikasi fisik, dan pencegahan selisih aset berbasis pembukuan buku besar mutasi.</p>
+            
+            <div class="split-2">
+                <div class="panel">
+                    <div class="panel-title">Tujuan Utama</div>
+                    <p class="panel-desc">Menyatukan kemudahan rekan kerja lintas divisi saat meminjam alat kerja secara mandiri, dengan standar pertanggungjawaban fisik yang wajib diverifikasi oleh staf IT sebelum peminjaman ditutup.</p>
+                </div>
+                <div class="panel">
+                    <div class="panel-title">Karakteristik Operasional</div>
+                    <ul class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-body">
+                                <div class="step-label">Kiosk Mandiri</div>
+                                <div class="step-text">Peminjam tidak memerlukan registrasi akun, identifikasi dilakukan lewat kode transaksi unik.</div>
+                            </div>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-body">
+                                <div class="step-label">Verifikasi Timbal-Balik</div>
+                                <div class="step-text">Status pengembalian hanya sah setelah fisik barang diperiksa oleh staf IT di meja layanan.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Masalah Operasional -->
+        <div class="slide" data-notes="Selama ini, peminjaman perangkat IT masih menghadapi kendala operasional harian. Rekan-rekan sering meminjam lewat chat pribadi atau form kertas yang rentan hilang. Ketika barang kembali dalam keadaan rusak atau kelengkapan berkurang, tim IT kesulitan melacak siapa yang terakhir bertanggung jawab. Akibatnya, ada selisih antara angka di pembukuan dengan fisik barang yang ada di lemari inventaris.">
+            <div class="slide-category">Evaluasi Masalah Lapangan</div>
+            <h2 class="slide-heading">Tantangan Pengelolaan Aset Operasional</h2>
+            <div class="split-2">
+                <div class="panel">
+                    <div class="panel-title">Kondisi yang Terjadi Sebelumnya</div>
+                    <ul class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">A</span>
+                            <div class="step-body">
+                                <div class="step-label">Pencatatan Tercecer di Chat & Kertas</div>
+                                <div class="step-text">Permintaan lewat pesan instan sering terlewat dan tidak tersinkronisasi ke pencatatan stok.</div>
+                            </div>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">B</span>
+                            <div class="step-body">
+                                <div class="step-label">Ketersediaan Barang Tidak Transparan</div>
+                                <div class="step-text">Peminjam harus datang dan menanyakan langsung apakah proyektor atau kabel konverter siap pakai.</div>
+                            </div>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">C</span>
+                            <div class="step-body">
+                                <div class="step-label">Mata Rantai Tanggung Jawab Terputus</div>
+                                <div class="step-text">Saat barang ditemukan rusak atau hilang asesorisnya, sulit memastikan pemakai terakhir.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="panel panel-contrast">
+                    <div class="panel-title">Dampak bagi Tim & Perusahaan</div>
+                    <ul class="step-list">
+                        <li class="step-item">
+                            <span class="step-number" style="background:#1e293b; color:#fff; border-color:#334155;">1</span>
+                            <div class="step-body">
+                                <div class="step-label" style="color:#f8fafc;">Selisih Stok Fisik vs Pembukuan</div>
+                                <div class="step-text" style="color:#94a3b8;">Data inventaris di spreadsheet tidak mencerminkan unit riil yang masih utuh di lemari penyimpanan.</div>
+                            </div>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number" style="background:#1e293b; color:#fff; border-color:#334155;">2</span>
+                            <div class="step-body">
+                                <div class="step-label" style="color:#f8fafc;">Waktu Tim IT Tersita Administrasi</div>
+                                <div class="step-text" style="color:#94a3b8;">Staf teknis menghabiskan waktu kerja untuk mencatat manual dan mencari keberadaan alat.</div>
+                            </div>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number" style="background:#1e293b; color:#fff; border-color:#334155;">3</span>
+                            <div class="step-body">
+                                <div class="step-label" style="color:#f8fafc;">Gangguan Kelancaran Kerja Tim Lain</div>
+                                <div class="step-text" style="color:#94a3b8;">Agenda meeting atau liputan liputan tertunda akibat perangkat yang mendadak tidak siap pakai.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Konsep Solusi Dua Sisi -->
+        <div class="slide" data-notes="Solusi yang kami bangun menggunakan pendekatan dua sisi. Sisi pertama adalah Mode Kiosk untuk peminjam. Mereka tidak perlu membuat akun atau menghafal kata sandi baru. Cukup datang ke meja IT, pilih barang, masukkan nama, divisi, dan keperluan, lalu sistem menerbitkan kode transaksi. Sisi kedua adalah Panel Admin, tempat staf IT memegang kendali verifikasi, memeriksa kondisi alat saat kembali, dan melihat riwayat aset.">
+            <div class="slide-category">Arsitektur Solusi</div>
+            <h2 class="slide-heading">Pemisahan Ranah: Kiosk Peminjam & Panel Admin</h2>
+            <div class="split-2">
+                <div class="panel" style="border-top: 4px solid var(--accent-primary);">
+                    <div class="panel-title">1. Kiosk Peminjam (Self-Service)</div>
+                    <p class="panel-desc" style="margin-bottom: 16px;">Ditujukan untuk rekan kerja di luar tim IT. Beroperasi pada perangkat terminal sentuh di ruang IT.</p>
+                    <ul class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">✓</span>
+                            <div class="step-body">
+                                <div class="step-label">Tanpa Registrasi Akun</div>
+                                <div class="step-text">Peminjam tidak dibebani akun atau kata sandi baru; peminjaman terikat nama dan nomor kontak aktif.</div>
+                            </div>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">✓</span>
+                            <div class="step-body">
+                                <div class="step-label">Katalog Ketersediaan Riil</div>
+                                <div class="step-text">Stok yang habis langsung terkunci otomatis dari sistem sehingga tidak bisa dipilih.</div>
+                            </div>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">✓</span>
+                            <div class="step-body">
+                                <div class="step-label">Opsi Pemesanan (Booking)</div>
+                                <div class="step-text">Memungkinkan pemesanan unit untuk agenda kegiatan di tanggal mendatang.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="panel" style="border-top: 4px solid #0f172a;">
+                    <div class="panel-title">2. Panel Kontrol Admin</div>
+                    <p class="panel-desc" style="margin-bottom: 16px;">Khusus staf IT dan pimpinan divisi untuk verifikasi fisik, pengawasan stok, dan pelaporan.</p>
+                    <ul class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">✓</span>
+                            <div class="step-body">
+                                <div class="step-label">Verifikasi Kondisi Fisik</div>
+                                <div class="step-text">Pemeriksaan fisik setiap unit saat kembali sebelum status pinjam dinyatakan selesai.</div>
+                            </div>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">✓</span>
+                            <div class="step-body">
+                                <div class="step-label">Pengelolaan Master Data</div>
+                                <div class="step-text">Pengaturan barang, kategori, batas waktu peminjaman, dan penyesuaian kuota stok.</div>
+                            </div>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">✓</span>
+                            <div class="step-body">
+                                <div class="step-label">Pusat Laporan & Audit</div>
+                                <div class="step-text">Penerbitan rekapitulasi berkala, daftar barang belum kembali, dan jejak rekam audit.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Alur Kiosk Peminjam -->
+        <div class="slide" data-notes="Dari sisi rekan kerja yang meminjam, prosesnya dibuat sangat ringkas di bawah dua menit. Peminjam membuka katalog, melihat alat yang ready, memilih jumlah, dan mengisi keperluan pemakaian. Sistem langsung mengunci stok agar tidak diambil orang lain, menerbitkan bukti kode unik, dan mencatat nomor kontak mereka. Jika tugas lapangan mereka butuh waktu tambahan, mereka bisa mengajukan perpanjangan langsung di sistem tanpa negosiasi manual yang tidak tercatat.">
+            <div class="slide-category">Alur Pengguna Mandiri</div>
+            <h2 class="slide-heading">Alur Kerja Peminjaman di Terminal Kiosk</h2>
+            <div class="split-4">
+                <div class="panel">
+                    <div class="step-number" style="margin-bottom:12px;">1</div>
+                    <div class="panel-title">Pilih Barang</div>
+                    <p class="panel-desc">Melihat daftar barang yang berstatus tersedia. Jumlah permintaan dibatasi stok yang ada.</p>
+                </div>
+                <div class="panel">
+                    <div class="step-number" style="margin-bottom:12px;">2</div>
+                    <div class="panel-title">Isi Keperluan</div>
+                    <p class="panel-desc">Memilih divisi, memasukkan nama peminjam, nomor kontak aktif, dan uraian kebutuhan pemakaian.</p>
+                </div>
+                <div class="panel">
+                    <div class="step-number" style="margin-bottom:12px;">3</div>
+                    <div class="panel-title">Terbit Kode Unik</div>
+                    <p class="panel-desc">Sistem menerbitkan kode transaksi (misal: PJM-ABCDEF) dan struk rangkuman pengembalian.</p>
+                </div>
+                <div class="panel">
+                    <div class="step-number" style="margin-bottom:12px;">4</div>
+                    <div class="panel-title">Perpanjangan</div>
+                    <p class="panel-desc">Bila tugas membutuhkan waktu tambahan, peminjam dapat memperpanjang jadwal maksimal 2 kali secara sistem.</p>
+                </div>
+            </div>
+            <div style="margin-top: 20px;" class="panel" style="background:var(--surface-subtle);">
+                <p class="panel-desc" style="font-size: 13px;"><strong>Catatan Privasi:</strong> Nomor kontak yang diinput di terminal Kiosk hanya dapat dilihat di panel internal staf IT, dan tidak pernah ditampilkan ke layar umum Kiosk.</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Verifikasi Fisik Tim IT -->
+        <div class="slide" data-notes="Poin terpenting dalam keamanan aset ada di tahap verifikasi. Sistem tidak langsung menyelesaikan peminjaman hanya karena peminjam mengklik tombol kembali. Peminjam menyerahkan fisik barang ke staf IT, lalu staf IT memverifikasi kondisinya. Jika kabel proyektor putus atau ada bagian yang hilang, staf IT menandai status rusak atau hilang. Angka stok di sistem langsung disesuaikan secara otomatis, dan peminjam tidak bisa mengklaim barang sudah kembali sebelum verifikasi fisik tuntas.">
+            <div class="slide-category">Pengawasan Fisik Aset</div>
+            <h2 class="slide-heading">Matriks Verifikasi Pengembalian oleh Tim IT</h2>
+            <div class="split-4" style="margin-bottom: 20px;">
+                <div class="matrix-card baik">
+                    <span class="matrix-badge">Hasil: Baik</span>
+                    <div class="matrix-title">Fisik Utuh & Berfungsi</div>
+                    <div class="matrix-effect">Unit otomatis kembali ke stok siap pakai di katalog. Peminjaman dinyatakan tuntas.</div>
+                </div>
+                <div class="matrix-card rusak">
+                    <span class="matrix-badge">Hasil: Rusak</span>
+                    <div class="matrix-title">Ada Kerusakan Fisik</div>
+                    <div class="matrix-effect">Unit dialihkan ke daftar antrean perbaikan. Stok siap pinjam tidak bertambah.</div>
+                </div>
+                <div class="matrix-card hilang">
+                    <span class="matrix-badge">Hasil: Hilang</span>
+                    <div class="matrix-title">Perangkat Tidak Ada</div>
+                    <div class="matrix-effect">Total aset buku besar berkurang otomatis dan tercatat pada berita acara kehilangan.</div>
+                </div>
+                <div class="matrix-card ditolak">
+                    <span class="matrix-badge">Hasil: Ditolak</span>
+                    <div class="matrix-title">Bukan Milik IT / Salah</div>
+                    <div class="matrix-effect">Barang dikembalikan ke peminjam. Status peminjaman peminjam tetap aktif belum kembali.</div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-title">Standar Wajib: Catatan Perbedaan Kondisi</div>
+                <p class="panel-desc">Jika peminjam melaporkan unit dalam keadaan baik di Kiosk namun staf IT menemukan ada cacat atau unit ditolak, sistem mewajibkan staf IT mengisi catatan resmi sebelum verifikasi dapat disimpan.</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Model Buku Besar Stok -->
+        <div class="slide" data-notes="Di belakang layar, kami menerapkan prinsip pencatatan seperti pembukuan finansial. Tidak ada staf yang bisa mengubah angka stok secara manual melalui database. Setiap penambahan, pengurangan, unit rusak, atau barang kembali tercatat sebagai satu baris mutasi stok di buku besar. Rumus keseimbangan aset terjaga secara matematis: total barang selalu sama dengan jumlah barang tersedia, sedang dipinjam, dan sedang rusak. Ini menjamin data laporan kita selalu bersih saat diaudit.">
+            <div class="slide-category">Keandalan Data Finansial & Aset</div>
+            <h2 class="slide-heading">Keseimbangan Aset Berbasis Buku Besar Mutasi</h2>
+            
+            <div class="ledger-box">
+                <div class="ledger-formula">Total Aset = Tersedia + Dipinjam + Rusak / Perbaikan</div>
+                <div class="ledger-desc">Invarian Matematis Mutlak: Rumus wajib seimbang pada setiap detik transaksi</div>
+            </div>
+
+            <div class="split-3">
+                <div class="panel">
+                    <div class="panel-title">Jalur Tunggal Mutasi</div>
+                    <p class="panel-desc">Angka stok tidak dapat diubah manual. Setiap unit yang masuk atau keluar wajib melalui baris mutasi resmi.</p>
+                </div>
+                <div class="panel">
+                    <div class="panel-title">Riwayat Tanpa Hapus</div>
+                    <p class="panel-desc">Semua pergerakan barang bersifat append-only, tidak ada fitur edit atau hapus baris riwayat yang telah dicatat.</p>
+                </div>
+                <div class="panel">
+                    <div class="panel-title">Deteksi Anomali Otomatis</div>
+                    <p class="panel-desc">Sistem dilengkapi perintah audit otomatis yang memverifikasi kecocokan stok fisik terhadap seluruh mutasi historis.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Keamanan & Kepatuhan -->
+        <div class="slide" data-notes="Kami juga menempatkan aspek keamanan sebagai prioritas. Nomor telepon rekan kerja yang meminjam dirahasiakan dari layar publik kiosk agar privasi tetap terjaga. Bila peminjam meninggalkan layar di tengah pengisian form, sistem otomatis melakukan reset dalam hitungan detik agar data tidak terbaca orang berikutnya. Di sisi admin, sesi login otomatis ditutup jika ditinggalkan tanpa aktivitas.">
+            <div class="slide-category">Tata Kelola & Keamanan</div>
+            <h2 class="slide-heading">Standar Keamanan dan Kepatuhan Data</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Area Perlindungan</th>
+                        <th style="width: 35%;">Standar yang Diterapkan</th>
+                        <th>Manfaat Operasional</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Kredensial Akses</strong></td>
+                        <td>Tanpa kata sandi bawaan di kode sumber; enkripsi Bcrypt industri.</td>
+                        <td>Mencegah penyusupan lewat akun uji coba atau konfigurasi default.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Privasi Kontak (PII)</strong></td>
+                        <td>Nomor telepon peminjam hanya dapat dilihat di panel admin internal.</td>
+                        <td>Data kontak karyawan terlindungi dari pihak luar di layar Kiosk publik.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pencegahan Manipulasi</strong></td>
+                        <td>Pembatasan laju percobaan saat pencarian kode transaksi di Kiosk.</td>
+                        <td>Mencegah upaya tebak kode transaksi secara acak (brute-force).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Batas Sesi Otomatis</strong></td>
+                        <td>Auto-reset pada layar Kiosk dan auto-logout sesi admin bila idle.</td>
+                        <td>Menghilangkan risiko penyalahgunaan terminal saat ditinggal tanpa pengawasan.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Slide 8: Dampak & Nilai Bisnis -->
+        <div class="slide" data-notes="Bagi manajemen, sistem ini memberikan tiga manfaat utama. Pertama, risiko kehilangan perangkat kerja berkurang drastis karena mata rantai pertanggungjawabannya tidak terputus. Kedua, efisiensi kerja tim meningkat karena koordinasi ketersediaan barang berjalan otomatis. Ketiga, data pemakaian alat dan kerusakan terekam rapi, sehingga ketika manajemen menyusun anggaran pengadaan alat baru, kita punya data riil tentang alat apa yang paling dibutuhkan dan alat mana yang sering bermasalah.">
+            <div class="slide-category">Nilai Tambah Organisasi</div>
+            <h2 class="slide-heading">Manfaat Langsung bagi Operasional Perusahaan</h2>
+            <div class="split-2">
+                <div class="panel">
+                    <div class="panel-title">1. Akuntabilitas Penuh Setiap Perangkat</div>
+                    <p class="panel-desc">Mata rantai penanggung jawab tidak terputus sejak unit diambil hingga verifikasi fisik selesai. Menekan risiko kehilangan perangkat tanpa kejelasan pertanggungjawaban.</p>
+                </div>
+                <div class="panel">
+                    <div class="panel-title">2. Efisiensi Jam Kerja Staf IT</div>
+                    <p class="panel-desc">Mengeliminasi waktu yang terbuang untuk melayani pertanyaan stok dan rekap manual di buku, sehingga staf IT dapat fokus pada pemeliharaan infrastruktur utama.</p>
+                </div>
+                <div class="panel">
+                    <div class="panel-title">3. Dasar Pengadaan Berbasis Data Riil</div>
+                    <p class="panel-desc">Manajemen memiliki data valid mengenai tingkat pemakaian setiap tipe alat dan frekuensi kerusakan, menjadi landasan akurat dalam pengajuan anggaran alat baru.</p>
+                </div>
+                <div class="panel">
+                    <div class="panel-title">4. Dokumen Laporan Siap Audit Kapan Saja</div>
+                    <p class="panel-desc">Penerbitan rekap peminjaman, daftar unit belum kembali, dan status stok terkini dapat diunduh langsung dalam format PDF resmi tanpa perlu kompilasi manual.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Rencana Penerapan -->
+        <div class="slide" data-notes="Saat ini seluruh modul inti sistem, mulai dari alur peminjam mandiri hingga panel audit admin, sudah selesai dibangun dan diuji keandalannya. Database master divisi dan akun pengelola juga sudah siap digunakan. Langkah kami selanjutnya adalah menempatkan terminal fisik di depan meja IT dan melakukan sosialisasi singkat kepada rekan-rekan divisi lain. Kami siap menjawab pertanyaan dan menerima masukan dari Bapak/Ibu sekalian. Terima kasih.">
+            <div class="slide-category">Rencana Tindak Lanjut</div>
+            <h2 class="slide-heading">Status Kesiapan & Langkah Implementasi</h2>
+            <div class="split-2" style="margin-bottom: 24px;">
+                <div class="panel">
+                    <div class="panel-title">Pencapaian Saat Ini</div>
+                    <ul class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">✓</span>
+                            <div class="step-body">
+                                <div class="step-label">Perangkat Lunak Tuntas & Teruji</div>
+                                <div class="step-text">Seluruh modul Kiosk dan Panel Admin selesai dibangun dan melalui pengujian otomatis.</div>
+                            </div>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">✓</span>
+                            <div class="step-body">
+                                <div class="step-label">Master Data Siap Pakai</div>
+                                <div class="step-text">Pengaturan divisi kerja, kategori awal, dan akun admin pengelola telah aktif.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-title">Tahapan Berikutnya</div>
+                    <ul class="step-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-body">
+                                <div class="step-label">Penempatan Terminal Fisik</div>
+                                <div class="step-text">Pemasangan perangkat layar Kiosk di meja layanan tim IT kantor.</div>
+                            </div>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-body">
+                                <div class="step-label">Sosialisasi Ringkas Divisi</div>
+                                <div class="step-text">Pemberitahuan panduan peminjaman mandiri ke divisi kerja terkait.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="panel panel-contrast" style="text-align: center; padding: 20px;">
+                <p style="font-size: 15px; color: #f8fafc; font-weight: 600;">Sistem siap memasuki tahap operasional penuh. Kami mengundang pertanyaan dan masukan dari Bapak/Ibu sekalian.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Speaker Notes Drawer -->
+    <div class="notes-tray" id="notesTray">
+        <div class="notes-label">Panduan Pembicara (Script Presentasi):</div>
+        <div class="notes-text" id="notesText"></div>
+    </div>
+
+    <!-- Status Bar -->
+    <footer>
+        <div class="header-actions">
+            <button class="btn" onclick="prevSlide()">◀ Sebelumnya</button>
+            <button class="btn btn-primary" onclick="nextSlide()">Berikutnya ▶</button>
+            <span class="slide-counter" id="slideCounter">Slide 1 dari 9</span>
+        </div>
+        <div class="key-legend">
+            Navigasi: <span class="key-badge">Panah Kiri/Kanan</span> | Layar Penuh: <span class="key-badge">F</span> | Catatan: <span class="key-badge">N</span> | Indeks: <span class="key-badge">O</span>
+        </div>
+    </footer>
+
+    <!-- Slide Index Modal -->
+    <div class="modal-overlay" id="indexModal" onclick="closeIndexModalOnOutside(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>Daftar Slide Presentasi</span>
+                <button class="btn" onclick="closeIndexModal()">Tutup (Esc)</button>
+            </div>
+            <div class="modal-body" id="modalSlideList"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressFill = document.getElementById('progressFill');
+        const slideCounter = document.getElementById('slideCounter');
+        const notesText = document.getElementById('notesText');
+        const notesTray = document.getElementById('notesTray');
+        const notesToggleBtn = document.getElementById('notesToggleBtn');
+        const indexModal = document.getElementById('indexModal');
+        const modalSlideList = document.getElementById('modalSlideList');
+
+        // Populate Slide Index Modal
+        slides.forEach((slide, idx) => {
+            const heading = slide.querySelector('.slide-heading')?.textContent || `Slide ${idx + 1}`;
+            const category = slide.querySelector('.slide-category')?.textContent || '';
+            const btn = document.createElement('button');
+            btn.className = 'slide-jump-btn';
+            btn.innerHTML = `<span class="num">SLIDE ${idx + 1} • ${category}</span><span>${heading}</span>`;
+            btn.onclick = () => {
+                goToSlide(idx);
+                closeIndexModal();
+            };
+            modalSlideList.appendChild(btn);
+        });
+
+        function updateSlide() {
+            slides.forEach((s, idx) => {
+                s.classList.toggle('active', idx === currentSlide);
+            });
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressFill.style.width = progress + '%';
+            slideCounter.textContent = `Slide ${currentSlide + 1} dari ${totalSlides}`;
+            notesText.textContent = slides[currentSlide].getAttribute('data-notes') || 'Tidak ada catatan untuk slide ini.';
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateSlide();
+            }
+        }
+
+        function toggleNotes() {
+            const isHidden = notesTray.classList.toggle('hidden');
+            notesToggleBtn.classList.toggle('btn-active', !isHidden);
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        function openIndexModal() {
+            indexModal.classList.add('open');
+        }
+
+        function closeIndexModal() {
+            indexModal.classList.remove('open');
+        }
+
+        function closeIndexModalOnOutside(e) {
+            if (e.target === indexModal) closeIndexModal();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (indexModal.classList.contains('open')) {
+                if (e.key === 'Escape') closeIndexModal();
+                return;
+            }
+
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                goToSlide(0);
+            } else if (e.key === 'End') {
+                goToSlide(totalSlides - 1);
+            } else if (e.key === 'n' || e.key === 'N') {
+                toggleNotes();
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            } else if (e.key === 'o' || e.key === 'O') {
+                openIndexModal();
+            }
+        });
+
+        // Initialize view
+        updateSlide();
+    </script>
+</body>
+</html>

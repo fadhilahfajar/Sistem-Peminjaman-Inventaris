@@ -86,7 +86,7 @@ function bukaDetail(baris) {
     <div class="pb-2 border-b border-slate-200">
       <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Jejak Audit</h2>
       <p class="text-sm text-slate-500 mt-0.5">
-        Catatan aktivitas administratif sistem. Riwayat append-only hanya baca (FR-A-13).
+        Catatan riwayat seluruh aktivitas administratif dan keamanan sistem inventaris.
       </p>
     </div>
 
@@ -169,7 +169,7 @@ function bukaDetail(baris) {
         >
           Rincian
         </TombolBesar>
-        <span v-else class="text-xs text-slate-400">—</span>
+        <span v-else class="text-xs text-slate-400">-</span>
       </template>
     </TabelData>
 

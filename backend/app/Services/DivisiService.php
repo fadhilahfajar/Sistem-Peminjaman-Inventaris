@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\GalatBisnis;
 use App\Models\Division;
 use App\Support\Audit;
 use Illuminate\Support\Collection;
@@ -49,6 +50,28 @@ class DivisiService
             ]);
 
             return $divisi;
+        }, 3);
+    }
+
+    /** Hapus divisi bila belum pernah memiliki riwayat transaksi peminjaman. */
+    public function hapus(Division $divisi, int $userId): void
+    {
+        DB::transaction(function () use ($divisi, $userId) {
+            $terpakai = $divisi->loans()->exists();
+            if ($terpakai) {
+                throw GalatBisnis::konflik(
+                    'Divisi ini sudah memiliki riwayat peminjaman dan tidak dapat dihapus. Silakan nonaktifkan saja.',
+                    'divisi_masih_dipakai'
+                );
+            }
+
+            $id = $divisi->id;
+            $nama = $divisi->nama;
+            $divisi->delete();
+
+            Audit::catat('divisi.dihapus', 'divisions', $id, $userId, [
+                'nama' => $nama,
+            ]);
         }, 3);
     }
 }

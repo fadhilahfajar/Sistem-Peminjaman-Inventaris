@@ -14,6 +14,8 @@ class AdminItemResource extends JsonResource
             'id' => $this->id,
             'nama' => $this->nama,
             'deskripsi' => $this->deskripsi,
+            'foto' => $this->foto,
+            'foto_url' => $this->foto_url,
             'kategori' => $this->kategori ? [
                 'id' => $this->kategori->id,
                 'nama' => $this->kategori->nama,

@@ -24,6 +24,7 @@ class SimpanBarangRequest extends FormRequest
                 Rule::unique('items', 'nama')->whereNull('dihapus_pada'),
             ],
             'deskripsi' => ['nullable', 'string'],
+            'foto' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
             'kategori_id' => [
                 'required',
                 'integer',

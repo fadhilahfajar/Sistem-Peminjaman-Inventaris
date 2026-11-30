@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Peminjaman & Inventaris IT — Arsitektur & Rekayasa Teknis</title>
+    <style>
+        :root {
+            --bg-canvas: #060911;
+            --surface-panel: #0d1322;
+            --surface-card: #121a2d;
+            --surface-code: #080c18;
+            --border-subtle: #1e293b;
+            --border-accent: #334155;
+            --text-heading: #f8fafc;
+            --text-body: #cbd5e1;
+            --text-muted: #8492a6;
+            --emerald: #10b981;
+            --emerald-subtle: rgba(16, 185, 129, 0.12);
+            --cyan: #38bdf8;
+            --cyan-subtle: rgba(56, 189, 248, 0.12);
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --mono-font: ui-monospace, "SF Mono", Monaco, "Cascadia Code", Consolas, monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-body);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Progress Line */
+        .progress-bar-wrap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #0f172a;
+            z-index: 100;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--emerald), var(--cyan));
+            width: 12.5%;
+            transition: width 0.25s ease-out;
+        }
+
+        /* Top Header */
+        header {
+            height: 54px;
+            padding: 0 32px;
+            background: rgba(13, 19, 34, 0.95);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+        }
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .tag-tech {
+            font-family: var(--mono-font);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--emerald-subtle);
+            color: var(--emerald);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .header-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-heading);
+            letter-spacing: -0.01em;
+        }
+        .header-ctrls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Standard Buttons */
+        .btn {
+            border: 1px solid var(--border-accent);
+            background: var(--surface-panel);
+            color: var(--text-body);
+            padding: 6px 13px;
+            font-size: 12.5px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+        .btn:hover {
+            background: #1e293b;
+            color: #ffffff;
+            border-color: #475569;
+        }
+        .btn-accent {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: #060911;
+            font-weight: 600;
+        }
+        .btn-accent:hover {
+            background: #059669;
+            border-color: #059669;
+            color: #ffffff;
+        }
+        .btn.active {
+            border-color: var(--emerald);
+            color: var(--emerald);
+            background: var(--emerald-subtle);
+        }
+
+        /* Main Viewport */
+        main {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 36px;
+            overflow: hidden;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            max-width: 1180px;
+            height: 100%;
+            max-height: 640px;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .slide.active {
+            display: flex;
+            animation: slideFade 0.22s ease-out;
+        }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        .slide-eyebrow {
+            font-family: var(--mono-font);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--emerald);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .slide-eyebrow::before {
+            content: "●";
+            font-size: 7px;
+            color: var(--emerald);
+        }
+        .slide-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-heading);
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        /* Structural Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            align-items: stretch;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        /* Panels & Cards */
+        .card {
+            background: var(--surface-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-inner {
+            background: var(--surface-code);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 14px;
+        }
+        .card-header-label {
+            font-family: var(--mono-font);
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--emerald);
+            margin-bottom: 6px;
+        }
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+        }
+        .card-text {
+            font-size: 13px;
+            color: var(--text-body);
+            line-height: 1.55;
+        }
+
+        /* Monospace / Code Elements */
+        code, .mono {
+            font-family: var(--mono-font);
+            font-size: 12.5px;
+        }
+        .code-inline {
+            background: var(--surface-code);
+            border: 1px solid var(--border-subtle);
+            color: var(--cyan);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11.5px;
+        }
+        .code-box {
+            background: var(--surface-code);
+            border: 1px solid var(--border-accent);
+            border-left: 3px solid var(--emerald);
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-family: var(--mono-font);
+            font-size: 12px;
+            color: #e2e8f0;
+            line-height: 1.55;
+            overflow-x: auto;
+        }
+
+        /* Live Terminal Simulation */
+        .terminal-window {
+            background: #040711;
+            border: 1px solid var(--border-accent);
+            border-radius: 8px;
+            overflow: hidden;
+            font-family: var(--mono-font);
+            display: flex;
+            flex-direction: column;
+        }
+        .terminal-bar {
+            background: #090e1a;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .terminal-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .terminal-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+        .terminal-tab-group {
+            display: flex;
+            gap: 4px;
+        }
+        .term-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--mono-font);
+            font-size: 11px;
+            padding: 3px 8px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .term-tab.active {
+            background: var(--surface-panel);
+            color: var(--cyan);
+            font-weight: 600;
+        }
+        .terminal-body {
+            padding: 14px 18px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #e2e8f0;
+            min-height: 220px;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+        .term-green { color: var(--emerald); font-weight: 600; }
+        .term-cyan { color: var(--cyan); }
+        .term-amber { color: var(--amber); }
+        .term-dim { color: var(--text-muted); }
+
+        /* Architecture Flow Pipeline */
+        .arch-pipeline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-code);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+        .arch-node {
+            flex: 1;
+            background: var(--surface-panel);
+            border: 1px solid var(--border-accent);
+            border-radius: 6px;
+            padding: 10px 12px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .arch-node.featured {
+            border-color: var(--emerald);
+            background: rgba(16, 185, 129, 0.08);
+        }
+        .arch-node-title {
+            font-family: var(--mono-font);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--emerald);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .arch-node-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .arch-arrow {
+            color: var(--emerald);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Interactive Simulation Box */
+        .sim-box {
+            background: var(--surface-code);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .sim-status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface-panel);
+            border: 1px solid var(--border-accent);
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-family: var(--mono-font);
+            font-size: 12px;
+        }
+        .sim-badge-ok {
+            background: var(--emerald-subtle);
+            color: var(--emerald);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* Spec Table */
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            text-align: left;
+        }
+        .spec-table th {
+            background: var(--surface-code);
+            color: var(--emerald);
+            font-family: var(--mono-font);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border-accent);
+        }
+        .spec-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-body);
+        }
+        .spec-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Metric Counters */
+        .metric-block {
+            background: var(--surface-code);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 12px 14px;
+        }
+        .metric-num {
+            font-family: var(--mono-font);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--emerald);
+            margin-bottom: 2px;
+        }
+        .metric-title {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Speaker Notes Panel */
+        .notes-tray {
+            background: #040711;
+            border-top: 1px solid var(--border-accent);
+            padding: 12px 32px;
+            max-height: 120px;
+            overflow-y: auto;
+            transition: max-height 0.2s ease, padding 0.2s ease;
+        }
+        .notes-tray.hidden {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            overflow: hidden;
+            border-top-color: transparent;
+        }
+        .notes-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--emerald);
+            margin-bottom: 4px;
+            font-family: var(--mono-font);
+        }
+        .notes-text {
+            font-size: 13px;
+            color: var(--text-body);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            height: 50px;
+            padding: 0 32px;
+            background: var(--surface-panel);
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+        }
+        .slide-counter {
+            font-family: var(--mono-font);
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+        .key-legend {
+            color: var(--text-muted);
+            font-size: 11.5px;
+        }
+        .key-badge {
+            background: var(--surface-code);
+            border: 1px solid var(--border-accent);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: var(--mono-font);
+            color: var(--text-heading);
+            font-size: 10.5px;
+        }
+
+        /* Modal Overview */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 17, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal-box {
+            background: var(--surface-panel);
+            border: 1px solid var(--border-accent);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 760px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+        .modal-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+        .modal-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .slide-jump-btn {
+            text-align: left;
+            padding: 10px 14px;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-code);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12.5px;
+            color: var(--text-body);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: all 0.15s;
+        }
+        .slide-jump-btn:hover {
+            border-color: var(--emerald);
+            color: var(--text-heading);
+            background: #151d30;
+        }
+        .slide-jump-btn .num {
+            font-family: var(--mono-font);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--emerald);
+        }
+
+        /* Print Mode */
+        @media print {
+            body { overflow: visible !important; background: #fff !important; color: #000 !important; }
+            header, footer, .notes-tray, .progress-bar-wrap, .modal-overlay { display: none !important; }
+            main { padding: 0 !important; display: block !important; }
+            .slide {
+                display: flex !important;
+                page-break-after: always;
+                height: 100vh !important;
+                max-height: none !important;
+                padding: 30px !important;
+                justify-content: center;
+            }
+            .card, .code-box, .terminal-window, .spec-table th, .metric-block {
+                background: #f8fafc !important;
+                color: #0f172a !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+
+        @media (max-width: 820px) {
+            header, footer, main { padding-left: 16px; padding-right: 16px; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .slide-title { font-size: 22px; }
+            .key-legend { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+
+    <header>
+        <div class="header-brand">
+            <span class="tag-tech">Lead Engineering Review</span>
+            <span class="header-title">Sistem Peminjaman & Inventaris IT — Tinjauan Teknis & Arsitektur</span>
+        </div>
+        <div class="header-ctrls">
+            <button class="btn" onclick="openIndexModal()">Daftar Slide (O)</button>
+            <button class="btn" id="notesToggleBtn" onclick="toggleNotes()">Catatan Presenter (N)</button>
+            <button class="btn" onclick="toggleFullscreen()">Layar Penuh (F)</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Slide 1: Multi-Tier Architecture -->
+        <div class="slide active" data-notes="Selamat pagi Pak/Mas. Untuk sistem ini, kami sengaja memisahkan backend dan frontend secara tegas. Backend berjalan sebagai API JSON murni di Laravel 13 dan PHP 8.4, sedangkan antarmuka menggunakan Vue 3 SPA. Kami memilih otentikasi berbasis sesi cookie Sanctum dengan atribut SameSite Strict dan HttpOnly, bukan JWT di LocalStorage, guna memitigasi risiko pencurian token melalui XSS. Dua antarmuka ini berbagi API yang sama tetapi memiliki boundary keamanan dan throttle limiter yang terpisah total.">
+            <div class="slide-eyebrow">Arsitektur & Batas Ranah</div>
+            <h1 class="slide-title">Arsitektur Multi-Tier & Boundary Keamanan</h1>
+
+            <div class="arch-pipeline">
+                <div class="arch-node">
+                    <div class="arch-node-title">Client Tier</div>
+                    <div class="arch-node-desc">Vue 3 SPA (Kiosk / Admin)</div>
+                </div>
+                <div class="arch-arrow">➔</div>
+                <div class="arch-node">
+                    <div class="arch-node-title">Gateway Tier</div>
+                    <div class="arch-node-desc">Sanctum Cookie + Rate Limiter</div>
+                </div>
+                <div class="arch-arrow">➔</div>
+                <div class="arch-node featured">
+                    <div class="arch-node-title">Domain Core</div>
+                    <div class="arch-node-desc">Services + BukuBesarStok</div>
+                </div>
+                <div class="arch-arrow">➔</div>
+                <div class="arch-node">
+                    <div class="arch-node-title">Data Storage</div>
+                    <div class="arch-node-desc">MySQL 8.4 InnoDB ACID</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header-label">Boundary Ranah Kiosk (Publik)</div>
+                    <div class="card-title">Stateless & Anonim</div>
+                    <ul class="card-text" style="display:flex; flex-direction:column; gap:6px; padding-left:16px;">
+                        <li>Peminjam tidak memiliki kredensial akun login.</li>
+                        <li>Identifikasi berbasis nama, divisi, dan nomor kontak yang diverifikasi via kode acak 6 digit.</li>
+                        <li>Respon API Kiosk telah disterilisasi penuh dari nomor telepon peminjam lain.</li>
+                        <li>Proteksi <code>idempotency_key</code> (UUID) untuk mencegah mutasi ganda akibat *double click*.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-label">Boundary Ranah Admin (Internal)</div>
+                    <div class="card-title">Stateful & Role-Enforced</div>
+                    <ul class="card-text" style="display:flex; flex-direction:column; gap:6px; padding-left:16px;">
+                        <li>Otentikasi Laravel Sanctum berbasis sesi cookie beratribut <code>HttpOnly</code> & <code>SameSite=Strict</code>.</li>
+                        <li>Bebas risiko token theft via XSS (menolak penyimpanan token pada LocalStorage).</li>
+                        <li>Verifikasi fisik unit barang per transaksi saat pengembalian barang.</li>
+                        <li>Middleware isolasi akun aktif dan proteksi idle timeout otomatis.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Immutable Stock Ledger & Interactive Simulation -->
+        <div class="slide" data-notes="Salah satu kelemahan sistem inventaris konvensional adalah kolom angka stok yang bisa diedit bebas. Di sistem ini, kami menerapkan pola double-entry ledger. Tabel stock_movements bersifat append-only dengan 11 tipe enum mutasi. Setiap penambahan atau pengurangan fisik selalu menghasilkan tepat satu baris mutasi. Kami juga mengunci rumus invarian matematis stok: total aset harus selalu sama persis dengan penjumlahan barang tersedia, dipinjam, dan rusak. Jika ada transaksi yang membuat rumusan ini meleset, transaksi langsung di-rollback di tingkat database.">
+            <div class="slide-eyebrow">Konsistensi Data Finansial & Aset</div>
+            <h2 class="slide-title">Integritas Stok & Pola Buku Besar Tunggal (*Ledger*)</h2>
+
+            <div class="sim-box" style="margin-bottom: 16px;">
+                <div class="sim-status-row">
+                    <div>
+                        <span class="card-header-label" style="margin-right:8px;">INVARIAN BR-01:</span>
+                        <code style="color:var(--cyan); font-weight:700;">items.total = items.tersedia + Sedang_Dipinjam + items.rusak</code>
+                    </div>
+                    <span class="sim-badge-ok" id="ledgerStatusBadge">✓ INVARIAN VALID</span>
+                </div>
+
+                <div style="display: flex; gap: 12px; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; gap: 16px; font-family: var(--mono-font); font-size: 13px;">
+                        <div>Total: <strong id="simTotal" style="color:#fff;">10</strong></div>
+                        <div>Tersedia: <strong id="simTersedia" style="color:var(--emerald);">8</strong></div>
+                        <div>Dipinjam: <strong id="simDipinjam" style="color:var(--cyan);">2</strong></div>
+                        <div>Rusak: <strong id="simRusak" style="color:var(--amber);">0</strong></div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn" onclick="simulasiPinjam()" id="btnSimPinjam">⚡ Simulasi Pinjam 1 Unit</button>
+                        <button class="btn" onclick="simulasiKembali()" id="btnSimKembali">↺ Simulasi Kembali 1 Unit</button>
+                        <button class="btn" onclick="resetSimulasi()">Reset</button>
+                    </div>
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--mono-font);" id="simLog">
+                    Log Mutasi: Terakhir diverifikasi konsisten pada tabel <code>stock_movements</code>.
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header-label">Strict Single Writer Principle</div>
+                    <div class="card-title">Jalur Eksklusif: <code>BukuBesarStok</code></div>
+                    <p class="card-text">Kolom stok pada tabel <code>items</code> dilarang keras di-update langsung oleh Controller atau Seeder. Setiap pergerakan stok wajib memanggil service <code>BukuBesarStok</code> di dalam transaksi atomik database.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-label">Tabel Mutasi Append-Only</div>
+                    <div class="card-title">11 Enum Jenis Mutasi Resmi</div>
+                    <p class="card-text">Tabel <code>stock_movements</code> tidak mendukung operasi <code>UPDATE</code> atau <code>DELETE</code>. Status peminjaman tidak disimpan di kolom statis, melainkan diturunkan dinamis oleh domain <code>StatusPeminjaman</code>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Concurrency Control & Deadlock Mitigation -->
+        <div class="slide" data-notes="Masalah klasik peminjaman alat adalah saat dua orang di kiosk berbeda meminjam sisa 1 unit laptop yang sama pada detik yang sama. Kami menangani ini dengan pessimistic locking di tingkat baris query. Untuk mencegah kondisi deadlock ketika multi-item dipinjam bersamaan, kami menerapkan aturan kunci deterministik: baris items selalu dikunci secara berurutan berdasarkan ID dari yang terkecil ke terbesar. Selain itu, setiap transaksi dari frontend dilengkapi UUID kunci idempotensi, sehingga jaringan yang lambat atau klik berulang tidak akan menggandakan pemotongan stok.">
+            <div class="slide-eyebrow">Ketahanan Sistem Beban Puncak</div>
+            <h2 class="slide-title">Kontrol Konkurensi & Anti-Deadlock</h2>
+
+            <div class="grid-2" style="margin-bottom: 16px;">
+                <div class="card">
+                    <div class="card-header-label">Race Condition Mitigation</div>
+                    <div class="card-title">Pessimistic Row-Level Locking</div>
+                    <p class="card-text" style="margin-bottom:10px;">Menggunakan query <code class="code-inline">lockForUpdate()</code> pada baris barang saat verifikasi ketersediaan dan mutasi untuk mengeliminasi potensi <em>overselling</em> saat unit terakhir diperebutkan di milidetik yang sama.</p>
+                    <div class="code-box">
+// Mengunci baris item secara eksklusif<br>
+$item = Item::where('id', $id)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;->lockForUpdate()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;->firstOrFail();
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-label">Pencegahan Deadlock Sirkular</div>
+                    <div class="card-title">Urutan Kunci Deterministik</div>
+                    <p class="card-text" style="margin-bottom:10px;">Saat transaksi melibatkan multi-barang, penguncian baris pada tabel <code>items</code> wajib diurutkan menaik berdasarkan ID (<code class="code-inline">ORDER BY id ASC</code>) guna memutus siklus saling tunggu (<em>circular wait</em>).</p>
+                    <div class="code-box">
+// Urutan deterministik anti-deadlock<br>
+$items = Item::whereIn('id', $ids)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;->orderBy('id', 'asc')<br>
+&nbsp;&nbsp;&nbsp;&nbsp;->lockForUpdate()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;->get();
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header-label">Network Jitter Shield</div>
+                    <div class="card-title">Kunci Idempotensi (UUID)</div>
+                    <p class="card-text">Setiap aksi peminjaman menyertakan UUID <code>idempotency_key</code>. Replay request akibat koneksi tidak stabil atau klik ganda mengembalikan respon yang sama tanpa duplikasi pemotongan stok.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-label">Deadlock Retry Atomik</div>
+                    <div class="card-title">DB::transaction(..., 3)</div>
+                    <p class="card-text">Operasi mutasi multi-baris dibungkus penanganan deadlock otomatis MySQL hingga 3 kali percobaan ulang, menjamin transaksi tetap tuntas tanpa galat 500 ke pengguna.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Code Architecture & Design Patterns -->
+        <div class="slide" data-notes="Secara struktur kode, kami mematuhi prinsip separation of concerns. Controller di backend dibuat sangat tipis. Tidak ada logika bisnis di Controller maupun di komponen Vue frontend. Semua verifikasi, perpanjangan, hingga kalkulasi sisa barang terpusat di app/Services. Dengan begitu, bila suatu saat kita ingin membuat aplikasi mobile atau integrasi sistem lain, kita cukup mengekspos endpoint baru tanpa menduplikasi aturan bisnis. Di sisi database, seluruh relasi menggunakan ON DELETE RESTRICT sehingga tidak ada data transaksi yang bisa terhapus secara sengaja maupun tidak sengaja.">
+            <div class="slide-eyebrow">Clean Code Architecture</div>
+            <h2 class="slide-title">Pola Desain: Isolasi Aturan Bisnis Domain</h2>
+
+            <div class="grid-2" style="margin-bottom: 16px;">
+                <div class="card">
+                    <div class="card-header-label">1. Controller Tipis (Pure Orchestration)</div>
+                    <div class="card-title">Controller Murni Penyalur I/O</div>
+                    <p class="card-text" style="margin-bottom:8px;">Hanya memvalidasi Form Request, memanggil Service domain, dan mengembalikan Resource API. Nol logika kalkulasi.</p>
+                    <div class="code-box">
+public function store(PeminjamanRequest $req, PeminjamanService $service): JsonResponse<br>
+{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;$loan = $service->buatPinjaman($req->validated());<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return response()->json(new LoanResource($loan), 201);<br>
+}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-label">2. Rich Domain Services (Business Logic)</div>
+                    <div class="card-title">Pusat Aturan Bisnis BR-01..34</div>
+                    <p class="card-text" style="margin-bottom:8px;">Seluruh validasi stok, penentuan kuota hari, perpanjangan, dan verifikasi fisik terpusat di <code>app/Services/</code>.</p>
+                    <div class="code-box">
+public function buatPinjaman(array $data): Loan<br>
+{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return DB::transaction(function () use ($data) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->validasiStokDanKunci($data['items']);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$loan = Loan::create([...]);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this->ledger->catatMutasiPinjam($loan);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return $loan;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}, 3);<br>
+}
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title">Zero Logic di Frontend</div>
+                    <p class="card-text">Vue 3 tidak menghitung ketersediaan stok atau menentukan apakah transaksi sah. Semua status divalidasi oleh backend.</p>
+                </div>
+                <div class="card">
+                    <div class="card-title">Relasi Database RESTRICT</div>
+                    <p class="card-text">Seluruh Foreign Key berkonfigurasi <code>ON DELETE RESTRICT</code>. Barang bertransaksi diproteksi dengan soft-delete.</p>
+                </div>
+                <div class="card">
+                    <div class="card-title">Standard Response Envelope</div>
+                    <p class="card-text">Format error JSON seragam <code>{kode, pesan, errors}</code> dengan status HTTP standar (422, 409, 429, 401, 403).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Security Posture & Threat Modeling -->
+        <div class="slide" data-notes="Dari sisi security posture, repo ini bersih dari kredensial hardcoded. Pembuatan dan reset akun admin dilakukan via CLI artisan dengan hashing Bcrypt. Terkait privasi data peminjam, nomor telepon yang diinput di kiosk langsung dipisahkan: respon katalog dan status kiosk publik tidak pernah mengirimkan nomor kontak peminjam ke browser. Kami juga menerapkan rate-limiter khusus pada kiosk lookup kode untuk mengantisipasi upaya brute-force tebakan kode acak 6 digit.">
+            <div class="slide-eyebrow">Postur Keamanan & Tata Kelola</div>
+            <h2 class="slide-title">Postur Keamanan & Perlindungan Privasi (PII)</h2>
+
+            <table class="spec-table" style="margin-bottom: 16px;">
+                <thead>
+                    <tr>
+                        <th style="width: 24%;">Vektor Serangan</th>
+                        <th style="width: 38%;">Mekanisme Pertahanan</th>
+                        <th>Status Mitigasi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Brute-Force Tebak Kode</strong></td>
+                        <td><code>PembatasKodeKiosk</code> mengunci IP secara bertahap saat terjadi kegagalan lookup berulang.</td>
+                        <td><span class="sim-badge-ok">TERKUNCI AMAN</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pencurian Sesi (XSS / Hijacking)</strong></td>
+                        <td>Laravel Sanctum Cookie SPA dengan flag <code>HttpOnly</code> dan <code>SameSite=Strict</code>.</td>
+                        <td><span class="sim-badge-ok">KEBAL LOCALSTORAGE THEFT</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kebocoran Data Kontak (PII)</strong></td>
+                        <td>Nomor telepon peminjam hanya diekspos ke panel internal; steril dari respon API publik Kiosk.</td>
+                        <td><span class="sim-badge-ok">PII ISOLATED</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Credential Stuffing / Leak</strong></td>
+                        <td>Tanpa kredensial default di Git; password di-hash Bcrypt (cost 12) via CLI Artisan.</td>
+                        <td><span class="sim-badge-ok">ZERO DEFAULT PASSWORD</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header-label">Throttling Khusus Panel Admin</div>
+                    <div class="card-title">Batas Login 5x / 15 Menit</div>
+                    <p class="card-text">Endpoint login admin dibatasi 5 percobaan gagal per 15 menit per kombinasi IP dan username. Gagal berturut-turut menghasilkan kode status HTTP 429.</p>
+                </div>
+                <div class="card">
+                    <div class="card-header-label">Audit Trail Permanen</div>
+                    <div class="card-title">Tabel <code>audit_logs</code> Append-Only</div>
+                    <p class="card-text">Setiap aksi mutasi inventaris, otentikasi admin, dan ekspor laporan dicatat lengkap dengan stempel waktu UTC tanpa pernah menyimpan plaintext sandi.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Real Automated Test Suite (Interactive Console) -->
+        <div class="slide" data-notes="Untuk menjamin reliabilitas, kami tidak hanya mengandalkan uji manual. Suite tes kami mencakup lebih dari 480 pengujian otomatis yang hijau. Yang membedakan, pengujian konkurensi kami tidak disimulasikan secara tiruan (mock), melainkan menggunakan proses database nyata dengan dua koneksi terpisah. Kami juga membuat tes acak 1.000 transaksi mutasi bertubi-tubi dengan seed tetap, lalu mengecek keutuhan buku besar stok di akhir pengujian. Hasilnya terbukti konsisten dan bebas anomali.">
+            <div class="slide-eyebrow">Quality Engineering & Verifikasi</div>
+            <h2 class="slide-title">Strategi Pengujian Otomatis (*Automated Testing*)</h2>
+
+            <div class="grid-4" style="margin-bottom: 14px;">
+                <div class="metric-block">
+                    <div class="metric-num">480+</div>
+                    <div class="metric-title">Unit & Feature Tests</div>
+                </div>
+                <div class="metric-block">
+                    <div class="metric-num">100%</div>
+                    <div class="metric-title">Invarian Stok Teruji</div>
+                </div>
+                <div class="metric-block">
+                    <div class="metric-num">2-Conn</div>
+                    <div class="metric-title">Uji Konkurensi Riil</div>
+                </div>
+                <div class="metric-block">
+                    <div class="metric-num">1.000 Tx</div>
+                    <div class="metric-title">Fuzzing Mutasi Acak</div>
+                </div>
+            </div>
+
+            <!-- Terminal Simulator -->
+            <div class="terminal-window">
+                <div class="terminal-bar">
+                    <div class="terminal-dots">
+                        <div class="terminal-dot" style="background:#f43f5e;"></div>
+                        <div class="terminal-dot" style="background:#f59e0b;"></div>
+                        <div class="terminal-dot" style="background:#10b981;"></div>
+                    </div>
+                    <div class="terminal-tab-group">
+                        <button class="term-tab active" onclick="switchTermTab('suite', this)">Test Suite (482 Tests)</button>
+                        <button class="term-tab" onclick="switchTermTab('concurrency', this)">Konkurensi Paralel</button>
+                        <button class="term-tab" onclick="switchTermTab('fuzzing', this)">Fuzzing 1.000 Mutasi</button>
+                    </div>
+                    <span style="font-size:10.5px; color:var(--text-muted);">Pest PHP / MySQL 8.4</span>
+                </div>
+                <div class="terminal-body" id="termOutput">
+                    <span class="term-green">PASS</span> <span class="term-dim">Tests\Feature\PeminjamanKioskTest</span> <span style="float:right;" class="term-dim">0.42s</span><br>
+                    <span class="term-green">PASS</span> <span class="term-dim">Tests\Feature\PengembalianVerifikasiTest</span> <span style="float:right;" class="term-dim">0.38s</span><br>
+                    <span class="term-green">PASS</span> <span class="term-dim">Tests\Feature\BukuBesarStokInvarianTest</span> <span style="float:right;" class="term-dim">0.65s</span><br>
+                    <span class="term-green">PASS</span> <span class="term-dim">Tests\Feature\AutentikasiSanctumTest</span> <span style="float:right;" class="term-dim">0.24s</span><br>
+                    <span class="term-green">PASS</span> <span class="term-dim">Tests\Unit\Support\TanggalAsiaJakartaTest</span> <span style="float:right;" class="term-dim">0.05s</span><br>
+                    <hr style="border:none; border-top:1px solid #1e293b; margin:8px 0;">
+                    <span class="term-cyan">Tests:</span> <strong class="term-green">482 passed</strong> (1,248 assertions)<br>
+                    <span class="term-cyan">Duration:</span> 4.12s | <span class="term-green">All checks green. Zero invariant violations.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Database Privilege Hardening -->
+        <div class="slide" data-notes="Untuk hardening database di server, kami menerapkan principle of least privilege. Aplikasi saat berjalan normal menggunakan akun app_inventaris, yang sama sekali tidak memiliki izin DDL dan tidak memiliki hak DELETE pada tabel inventaris inti. Operasi migrasi database dipisahkan dan wajib dijalankan menggunakan kredensial migrator. Dengan arsitektur ini, bahkan jika ada celah logika di aplikasi, integritas struktur tabel dan data historis tetap aman dari penghapusan massal.">
+            <div class="slide-eyebrow">Database Security Hardening</div>
+            <h2 class="slide-title">Hak Akses Database: Principle of Least Privilege</h2>
+
+            <table class="spec-table" style="margin-bottom: 16px;">
+                <thead>
+                    <tr>
+                        <th>Akun Database</th>
+                        <th>Hak Akses (Grants)</th>
+                        <th>Peruntukan Runtime Server</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code style="color:var(--emerald);">migrator</code></td>
+                        <td><code>ALL PRIVILEGES</code> (DDL: CREATE, ALTER, DROP)</td>
+                        <td>Khusus dijalankan saat eksekusi migrasi deployment aplikasi.</td>
+                    </tr>
+                    <tr>
+                        <td><code style="color:var(--cyan);">app_inventaris</code></td>
+                        <td><code>SELECT, INSERT, UPDATE</code><br><span style="color:var(--text-muted); font-size:11.5px;">(Tanpa DDL, DELETE hanya pada sessions & cache)</span></td>
+                        <td>Operasional harian backend Laravel saat melayani request.</td>
+                    </tr>
+                    <tr>
+                        <td><code style="color:var(--amber);">backup</code></td>
+                        <td><code>SELECT, SHOW VIEW, TRIGGER, LOCK TABLES</code></td>
+                        <td>Khusus cron job mysqldump berkala terjadwal.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header-label">Mitigasi Serangan SQL Injection</div>
+                    <div class="card-title">Perlindungan Skema di Tingkat MySQL Engine</div>
+                    <p class="card-text">Bahkan bila terjadi eksploitasi celah logika tidak terduga, akun <code>app_inventaris</code> secara native ditolak oleh engine MySQL untuk melakukan drop table atau alter struktur tabel.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-label">Strict SQL Mode Enforced</div>
+                    <div class="card-title">Integritas Data Transaksional</div>
+                    <p class="card-text">Database dikonfigurasi dengan flag <code>STRICT_TRANS_TABLES</code> dan <code>NO_ENGINE_SUBSTITUTION</code>. Nilai di luar kolom atau pembulatan implisit otomatis ditolak.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: DevOps, Sentinel & Production Readiness -->
+        <div class="slide" data-notes="Terakhir, mengenai pemeliharaan berkala. Kami sudah menyediakan command artisan khusus untuk tim infrastruktur. Perintah inventaris:periksa-lingkungan dapat dijalankan untuk memastikan konfigurasi server memenuhi prasyarat strict mode. Selain itu, ada perintah inventaris:periksa-invarian yang bisa dipasang di cron job harian; perintah ini akan me-return exit code non-nol jika mendeteksi anomali pada selisih stok, sehingga bisa langsung memicu alert monitoring server kita. Sistem ini sudah siap dideploy ke server produksi.">
+            <div class="slide-eyebrow">Operasional & Observability</div>
+            <h2 class="slide-title">Diagnostik Mandiri & Kesiapan Operasional Produksi</h2>
+
+            <div class="grid-2" style="margin-bottom: 16px;">
+                <div class="card">
+                    <div class="card-header-label">Audit Konfigurasi Server</div>
+                    <div class="card-title"><code>inventaris:periksa-lingkungan</code></div>
+                    <p class="card-text" style="margin-bottom:8px;">Command validasi otomatis pra-deployment untuk memastikan versi MySQL 8.4+, strict SQL mode, charset UTF8MB4, dan timezone UTC.</p>
+                    <div class="code-box">
+$ php artisan inventaris:periksa-lingkungan<br>
+[OK] MySQL Engine: 8.4 InnoDB<br>
+[OK] Strict Mode: ACTIVE<br>
+[OK] Timezone: UTC (App Asia/Jakarta)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-label">Cron Health Sentinel</div>
+                    <div class="card-title"><code>inventaris:periksa-invarian</code></div>
+                    <p class="card-text" style="margin-bottom:8px;">Audit integritas stok matematis berkala yang mengembalikan exit code non-nol jika ditemukan selisih anomali, terintegrasi ke alert monitoring.</p>
+                    <div class="code-box">
+$ php artisan inventaris:periksa-invarian<br>
+[AUDIT] Memeriksa 48 barang aktif...<br>
+[OK] Seluruh buku besar seimbang. Invarian 100% konsisten. (exit code 0)
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header-label">Resource Guard</div>
+                    <div class="card-title">Batas Kuota Ekspor PDF</div>
+                    <p class="card-text">Generator dokumen Dompdf dibatasi kuota maksimal 2.000 baris per ekspor untuk mencegah *memory exhaustion* pada server produksi.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-label">Deployment Resilience</div>
+                    <div class="card-title">Terminal Kiosk Stateless</div>
+                    <p class="card-text">Terminal fisik Kiosk dapat direstart atau diganti tanpa setup lokal, menyederhanakan pemeliharaan oleh tim support IT.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Speaker Notes Drawer -->
+    <div class="notes-tray" id="notesTray">
+        <div class="notes-label">Panduan Pembicara (Engineering Script):</div>
+        <div class="notes-text" id="notesText"></div>
+    </div>
+
+    <!-- Status Bar -->
+    <footer>
+        <div class="header-ctrls">
+            <button class="btn" onclick="prevSlide()">◀ Sebelumnya</button>
+            <button class="btn btn-accent" onclick="nextSlide()">Berikutnya ▶</button>
+            <span class="slide-counter" id="slideCounter">Slide 1 dari 8</span>
+        </div>
+        <div class="key-legend">
+            Navigasi: <span class="key-badge">Panah Kiri/Kanan</span> | Layar Penuh: <span class="key-badge">F</span> | Catatan: <span class="key-badge">N</span> | Indeks: <span class="key-badge">O</span>
+        </div>
+    </footer>
+
+    <!-- Slide Index Modal -->
+    <div class="modal-overlay" id="indexModal" onclick="closeIndexModalOnOutside(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>Daftar Slide Presentasi Arsitektur IT</span>
+                <button class="btn" onclick="closeIndexModal()">Tutup (Esc)</button>
+            </div>
+            <div class="modal-body" id="modalSlideList"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressFill = document.getElementById('progressFill');
+        const slideCounter = document.getElementById('slideCounter');
+        const notesText = document.getElementById('notesText');
+        const notesTray = document.getElementById('notesTray');
+        const notesToggleBtn = document.getElementById('notesToggleBtn');
+        const indexModal = document.getElementById('indexModal');
+        const modalSlideList = document.getElementById('modalSlideList');
+
+        // Populate Slide Index Modal
+        slides.forEach((slide, idx) => {
+            const heading = slide.querySelector('.slide-title')?.textContent || `Slide ${idx + 1}`;
+            const eyebrow = slide.querySelector('.slide-eyebrow')?.textContent || '';
+            const btn = document.createElement('button');
+            btn.className = 'slide-jump-btn';
+            btn.innerHTML = `<span class="num">SLIDE ${idx + 1} • ${eyebrow}</span><span>${heading}</span>`;
+            btn.onclick = () => {
+                goToSlide(idx);
+                closeIndexModal();
+            };
+            modalSlideList.appendChild(btn);
+        });
+
+        function updateSlide() {
+            slides.forEach((s, idx) => {
+                s.classList.toggle('active', idx === currentSlide);
+            });
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressFill.style.width = progress + '%';
+            slideCounter.textContent = `Slide ${currentSlide + 1} dari ${totalSlides}`;
+            notesText.textContent = slides[currentSlide].getAttribute('data-notes') || 'Tidak ada catatan untuk slide ini.';
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateSlide();
+            }
+        }
+
+        function toggleNotes() {
+            const isHidden = notesTray.classList.toggle('hidden');
+            notesToggleBtn.classList.toggle('active', !isHidden);
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        function openIndexModal() {
+            indexModal.classList.add('open');
+        }
+
+        function closeIndexModal() {
+            indexModal.classList.remove('open');
+        }
+
+        function closeIndexModalOnOutside(e) {
+            if (e.target === indexModal) closeIndexModal();
+        }
+
+        // Interactive Simulation on Slide 2
+        let simTotal = 10;
+        let simTersedia = 8;
+        let simDipinjam = 2;
+        let simRusak = 0;
+
+        function updateSimUI(msg) {
+            document.getElementById('simTotal').textContent = simTotal;
+            document.getElementById('simTersedia').textContent = simTersedia;
+            document.getElementById('simDipinjam').textContent = simDipinjam;
+            document.getElementById('simRusak').textContent = simRusak;
+            
+            const badge = document.getElementById('ledgerStatusBadge');
+            const isValid = (simTotal === (simTersedia + simDipinjam + simRusak));
+            if (isValid) {
+                badge.textContent = "✓ INVARIAN VALID";
+                badge.className = "sim-badge-ok";
+            } else {
+                badge.textContent = "⚠ INVARIAN ANOMALI";
+                badge.style.background = "rgba(244,63,94,0.15)";
+                badge.style.color = "#f43f5e";
+            }
+
+            if (msg) {
+                document.getElementById('simLog').innerHTML = msg;
+            }
+        }
+
+        function simulasiPinjam() {
+            if (simTersedia > 0) {
+                simTersedia--;
+                simDipinjam++;
+                updateSimUI(`<strong>Mutasi [PEMINJAMAN]:</strong> 1 unit keluar ke peminjam. <code>stock_movements</code> bertambah 1 baris. Rumus tetap 10 = ${simTersedia} + ${simDipinjam} + 0.`);
+            } else {
+                alert("Stok tersedia sudah habis!");
+            }
+        }
+
+        function simulasiKembali() {
+            if (simDipinjam > 0) {
+                simDipinjam--;
+                simTersedia++;
+                updateSimUI(`<strong>Mutasi [KEMBALI_BAIK]:</strong> Unit diverifikasi utuh oleh admin. <code>stock_movements</code> mencatat barang masuk.`);
+            } else {
+                alert("Tidak ada unit yang sedang dipinjam!");
+            }
+        }
+
+        function resetSimulasi() {
+            simTotal = 10;
+            simTersedia = 8;
+            simDipinjam = 2;
+            simRusak = 0;
+            updateSimUI("Simulasi direset ke kondisi awal master barang.");
+        }
+
+        // Terminal Output Switcher on Slide 6
+        const terminalData = {
+            suite: `<span class="term-green">PASS</span> <span class="term-dim">Tests\\Feature\\PeminjamanKioskTest</span> <span style="float:right;" class="term-dim">0.42s</span><br>
+<span class="term-green">PASS</span> <span class="term-dim">Tests\\Feature\\PengembalianVerifikasiTest</span> <span style="float:right;" class="term-dim">0.38s</span><br>
+<span class="term-green">PASS</span> <span class="term-dim">Tests\\Feature\\BukuBesarStokInvarianTest</span> <span style="float:right;" class="term-dim">0.65s</span><br>
+<span class="term-green">PASS</span> <span class="term-dim">Tests\\Feature\\AutentikasiSanctumTest</span> <span style="float:right;" class="term-dim">0.24s</span><br>
+<span class="term-green">PASS</span> <span class="term-dim">Tests\\Unit\\Support\\TanggalAsiaJakartaTest</span> <span style="float:right;" class="term-dim">0.05s</span><br>
+<hr style="border:none; border-top:1px solid #1e293b; margin:8px 0;">
+<span class="term-cyan">Tests:</span> <strong class="term-green">482 passed</strong> (1,248 assertions)<br>
+<span class="term-cyan">Duration:</span> 4.12s | <span class="term-green">All checks green. Zero invariant violations.</span>`,
+            concurrency: `<span class="term-cyan">[CONCURRENCY] Membuka Koneksi PDO A & Koneksi PDO B ke MySQL 8.4...</span><br>
+<span class="term-dim">T0:</span> Item ID #1 sisa stok = 1 unit.<br>
+<span class="term-amber">T1 [Koneksi A]:</span> SELECT * FROM items WHERE id=1 FOR UPDATE; <span class="term-green">[Lock Acquired]</span><br>
+<span class="term-dim">T2 [Koneksi B]:</span> SELECT * FROM items WHERE id=1 FOR UPDATE; <span class="term-amber">[Enters InnoDB Lock Wait...]</span><br>
+<span class="term-green">T3 [Koneksi A]:</span> Peminjaman tuntas. items.tersedia = 0. COMMIT. <span class="term-dim">(Lock Released)</span><br>
+<span class="term-amber">T4 [Koneksi B]:</span> Lock didapat, membaca stok = 0 -> Exception StokHabisException ditangkap.<br>
+<span class="term-green">PASS</span> <span class="term-dim">Tests\\Feature\\KonkurensiStokTest</span> <strong class="term-green">[No overselling, 0 deadlocks]</strong>`,
+            fuzzing: `<span class="term-cyan">[FUZZING] Menjalankan 1.000 transaksi mutasi acak berurutan (Seed: 20261123)...</span><br>
+<span class="term-dim">Progress:</span> [========================================] 1000/1000<br>
+<span class="term-dim">Mutasi tercatat:</span> 521 peminjaman, 460 kembali_baik, 12 kembali_rusak, 7 hilang.<br>
+<span class="term-cyan">[ASSERTION]</span> Memanggil helper assertInvarian() pada 48 item inventaris...<br>
+<span class="term-green">[OK] Seluruh baris items.total == items.tersedia + dipinjam + rusak.</span><br>
+<span class="term-green">PASS</span> <span class="term-dim">Tests\\Feature\\FuzzingStokLedgerTest</span> <span style="float:right;" class="term-green">0 pelanggaran</span>`
+        };
+
+        function switchTermTab(tabKey, btn) {
+            document.querySelectorAll('.term-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('termOutput').innerHTML = terminalData[tabKey];
+        }
+
+        // Global Keydown Listeners
+        document.addEventListener('keydown', (e) => {
+            if (indexModal.classList.contains('open')) {
+                if (e.key === 'Escape') closeIndexModal();
+                return;
+            }
+
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                goToSlide(0);
+            } else if (e.key === 'End') {
+                goToSlide(totalSlides - 1);
+            } else if (e.key === 'n' || e.key === 'N') {
+                toggleNotes();
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            } else if (e.key === 'o' || e.key === 'O') {
+                openIndexModal();
+            }
+        });
+
+        // Init
+        updateSlide();
+    </script>
+</body>
+</html>

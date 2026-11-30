@@ -31,6 +31,8 @@ class UbahBarangRequest extends FormRequest
                     ->ignore($itemId),
             ],
             'deskripsi' => ['nullable', 'string'],
+            'foto' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'hapus_foto' => ['nullable', 'boolean'],
             'kategori_id' => [
                 'required',
                 'integer',

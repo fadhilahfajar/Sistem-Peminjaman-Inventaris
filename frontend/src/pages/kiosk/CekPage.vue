@@ -18,8 +18,12 @@ const pesanGalat = ref(route.query.perlu_kode === '1' ? 'Silakan masukkan kode p
 const terkunci = ref(false)
 
 onMounted(() => {
-  // Jika sudah ada kode di store sebelumnya, gunakan sebagai isian default
-  if (kioskStore.kode) {
+  // Jika dialihkan dari pencarian beranda dengan kode
+  if (route.query.kode) {
+    kodeInput.value = String(route.query.kode).toUpperCase()
+    periksaKode()
+  } else if (kioskStore.kode) {
+    // Jika sudah ada kode di store sebelumnya, gunakan sebagai isian default
     kodeInput.value = kioskStore.kode
   }
 })
@@ -69,30 +73,30 @@ async function periksaKode() {
 </script>
 
 <template>
-  <div class="space-y-6 max-w-2xl mx-auto py-4">
+  <div class="space-y-6 max-w-2xl mx-auto py-2 md:py-4">
     <!-- Header Halaman -->
-    <div class="pb-3 border-b border-slate-200">
-      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+    <div class="pb-3 border-b border-zinc-200/80">
+      <h1 class="text-2xl md:text-3xl font-extrabold text-zinc-950 tracking-tight">
         Cek Peminjaman & Pengembalian
-      </h2>
-      <p class="text-sm md:text-base text-slate-600 mt-0.5">
+      </h1>
+      <p class="text-xs md:text-sm text-zinc-600 mt-1">
         Periksa status peminjaman, ajukan pengembalian, perpanjang, atau batalkan pemesanan.
       </p>
     </div>
 
-    <!-- Formulir Pencarian Kode -->
-    <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+    <!-- Formulir Pencarian Kode (Model kiosk_cek Linear) -->
+    <div class="bg-white p-6 md:p-8 rounded-2xl border border-zinc-200/90 shadow-2xs space-y-6">
       <div class="text-center space-y-2 max-w-md mx-auto">
-        <div class="w-14 h-14 bg-blue-50 text-[var(--color-aksen,#1d4ed8)] rounded-2xl flex items-center justify-center mx-auto mb-2">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+        <div class="w-14 h-14 bg-zinc-100 text-zinc-900 rounded-2xl border border-zinc-200/80 flex items-center justify-center mx-auto mb-2">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
           </svg>
         </div>
-        <h3 class="text-xl font-bold text-slate-900">
+        <h2 class="text-lg md:text-xl font-bold text-zinc-950">
           Masukkan Kode Peminjaman
-        </h3>
-        <p class="text-xs md:text-sm text-slate-500">
-          Kode tercantum pada struk bukti peminjaman dengan format <strong>PJM-XXXXXX</strong>.
+        </h2>
+        <p class="text-xs text-zinc-500">
+          Kode tercantum pada struk bukti peminjaman dengan format <strong class="font-mono text-zinc-800">PJM-XXXXXX</strong>.
         </p>
       </div>
 
@@ -106,7 +110,7 @@ async function periksaKode() {
       <form class="space-y-5" @submit.prevent="periksaKode">
         <FormField
           id="kode_pinjam"
-          label="Kode Peminjaman"
+          label="KODE PEMINJAMAN"
           wajib
           bantuan="Contoh: PJM-A7B8C9 (huruf besar otomatis)"
         >
@@ -135,8 +139,8 @@ async function periksaKode() {
     </div>
 
     <!-- Bantuan / Petunjuk SOP -->
-    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs md:text-sm text-slate-600 space-y-1.5">
-      <strong class="font-bold text-slate-800 block">Lupa atau kehilangan kode peminjaman?</strong>
+    <div class="bg-white p-4 rounded-2xl border border-zinc-200/80 shadow-2xs text-xs text-zinc-600 space-y-1">
+      <strong class="font-bold text-zinc-900 block">Lupa atau kehilangan kode peminjaman?</strong>
       <p>
         Silakan hubungi petugas IT yang bertugas di ruangan untuk bantuan pencarian kartu peminjaman berdasarkan identitas Anda.
       </p>

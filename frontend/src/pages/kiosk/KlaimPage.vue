@@ -177,7 +177,7 @@ async function kirimKlaim() {
       class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-900 text-sm"
     >
       <strong>Terlambat {{ kartu.hitung_mundur.hari_terlambat }} hari.</strong>
-      Hari keterlambatan akan dicatat pada klaim ini (BR-10).
+      Jumlah hari keterlambatan akan dicatat pada pengajuan klaim pengembalian ini.
     </div>
 
     <!-- Pesan Galat -->

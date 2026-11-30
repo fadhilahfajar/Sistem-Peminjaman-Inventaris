@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\UbahKategoriRequest;
 use App\Http\Resources\AdminCategoryResource;
 use App\Models\Category;
 use App\Services\KategoriService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class CategoryController extends Controller
@@ -27,5 +28,12 @@ class CategoryController extends Controller
     public function ubah(UbahKategoriRequest $request, Category $kategori): AdminCategoryResource
     {
         return new AdminCategoryResource($this->kategori->ubah($kategori, $request->validated(), $request->user()->id));
+    }
+
+    public function hapus(Category $kategori): JsonResponse
+    {
+        $this->kategori->hapus($kategori, request()->user()->id);
+
+        return response()->json(['pesan' => 'Kategori berhasil dihapus.']);
     }
 }

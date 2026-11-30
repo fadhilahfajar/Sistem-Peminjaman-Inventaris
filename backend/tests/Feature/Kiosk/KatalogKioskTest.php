@@ -22,12 +22,12 @@ it('mengembalikan hanya field yang diizinkan pada katalog barang', function () {
     $response->assertOk()
         ->assertJsonStructure([
             'data' => [
-                '*' => ['id', 'nama', 'tersedia', 'kategori_id'],
+                '*' => ['id', 'nama', 'tersedia', 'kategori_id', 'foto', 'foto_url'],
             ],
         ]);
 
     $item = $response->json('data.0');
-    expect(array_keys($item))->toEqualCanonicalizing(['id', 'nama', 'tersedia', 'kategori_id'])
+    expect(array_keys($item))->toEqualCanonicalizing(['id', 'nama', 'tersedia', 'kategori_id', 'foto', 'foto_url'])
         ->and($response->getContent())->not->toContain('Rahasia internal')
         ->and($item)->not->toHaveKey('total')
         ->and($item)->not->toHaveKey('rusak')
@@ -121,4 +121,61 @@ it('mengurutkan barang berdasarkan nama secara alfabetis', function () {
 
     $namaList = collect($response->json('data'))->pluck('nama')->all();
     expect($namaList)->toBe(['Apple iPad', 'Monitor Samsung', 'Zebra Printer']);
+});
+
+it('mengembalikan ringkasan statistik stok barang publik untuk beranda kiosk', function () {
+    $kategori = Category::factory()->create();
+
+    Item::factory()->create([
+        'nama' => 'Laptop A',
+        'kategori_id' => $kategori->id,
+        'total' => 10,
+        'tersedia' => 6,
+        'rusak' => 1,
+    ]);
+    Item::factory()->create([
+        'nama' => 'Laptop B',
+        'kategori_id' => $kategori->id,
+        'total' => 5,
+        'tersedia' => 5,
+        'rusak' => 0,
+    ]);
+
+    $itemDihapus = Item::factory()->create([
+        'nama' => 'Laptop Terhapus',
+        'kategori_id' => $kategori->id,
+        'total' => 20,
+        'tersedia' => 20,
+        'rusak' => 0,
+    ]);
+    $itemDihapus->delete();
+
+    $response = $this->getJson('/api/kiosk/items/stats')->assertOk();
+
+    expect($response->json('data'))->toBe([
+        'total' => 15,
+        'tersedia' => 11,
+        'dipinjam' => 3,
+        'rusak' => 1,
+        'jenis_barang' => 2,
+    ]);
+
+    // Uji filter statistik per kategori
+    $kategoriLain = Category::factory()->create();
+    Item::factory()->create([
+        'nama' => 'Proyektor Mini',
+        'kategori_id' => $kategoriLain->id,
+        'total' => 4,
+        'tersedia' => 1,
+        'rusak' => 1,
+    ]);
+
+    $resKat = $this->getJson('/api/kiosk/items/stats?kategori='.$kategoriLain->id)->assertOk();
+    expect($resKat->json('data'))->toBe([
+        'total' => 4,
+        'tersedia' => 1,
+        'dipinjam' => 2,
+        'rusak' => 1,
+        'jenis_barang' => 1,
+    ]);
 });

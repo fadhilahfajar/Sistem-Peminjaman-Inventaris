@@ -56,7 +56,7 @@ async function batalkan() {
           Batalkan Pemesanan
         </h2>
         <p class="text-xs md:text-sm text-slate-600 mt-0.5">
-          Stok barang akan langsung dikembalikan setelah pembatalan berhasil (FR-K-12).
+          Stok unit barang akan langsung dikembalikan ke inventaris setelah pembatalan berhasil.
         </p>
       </div>
 

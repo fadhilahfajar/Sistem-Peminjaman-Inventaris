@@ -1,11 +1,12 @@
 <script setup>
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Navbar from '@/components/Navbar.vue'
 import Sidebar from '@/components/Sidebar.vue'
 import { useSesiStore } from '@/stores/sesi'
 import { useUiStore } from '@/stores/ui'
 import { useToast } from '@/composables/useToast'
+import NotifikasiToast from '@/components/NotifikasiToast.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -60,37 +61,57 @@ async function keluar() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-100 font-sans text-admin text-slate-900">
+  <div class="min-h-screen bg-[#fafafa] font-sans text-admin text-zinc-900 flex">
     <!-- Overlay menu geser di layar kecil -->
     <div
       v-if="ui.sidebarTerbuka"
-      class="fixed inset-0 z-30 bg-slate-900/50 md:hidden"
+      class="fixed inset-0 z-30 bg-zinc-950/60 backdrop-blur-xs md:hidden"
       aria-hidden="true"
       @click="ui.sidebarTerbuka = false"
     ></div>
 
-    <div class="md:flex min-h-screen">
-      <!-- Sidebar kiri (layar lebar) / menu geser (layar sempit) -->
-      <aside
-        id="sidebar-admin"
-        class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-800 p-4 overflow-y-auto transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0"
-        :class="ui.sidebarTerbuka ? 'translate-x-0' : '-translate-x-full'"
-      >
-        <p class="px-2 pb-4 font-extrabold text-white">Panel Admin</p>
+    <!-- Sidebar kiri (layar lebar) / menu geser (layar sempit) -->
+    <aside
+      id="sidebar-admin"
+      class="fixed inset-y-0 left-0 z-40 w-64 bg-[#09090b] text-white p-4 overflow-y-auto transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0 border-r border-zinc-800/80 flex flex-col justify-between shrink-0"
+      :class="ui.sidebarTerbuka ? 'translate-x-0' : '-translate-x-full'"
+    >
+      <div>
+        <!-- Brand Header Sidebar (Model admin_dasbor_verified) -->
+        <div class="flex items-center gap-3 px-3 py-3 mb-4 border-b border-zinc-800/60">
+          <div class="w-9 h-9 rounded-full bg-white text-zinc-950 font-bold flex items-center justify-center text-sm shadow-sm shrink-0">
+            IT
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white tracking-tight leading-tight">
+              Inventaris IT
+            </div>
+            <div class="text-[11px] font-mono text-zinc-400">
+              Panel Pengelola
+            </div>
+          </div>
+        </div>
+
         <Sidebar @navigasi="ui.sidebarTerbuka = false" />
-      </aside>
-
-      <div class="flex-1 min-w-0">
-        <Navbar
-          :sidebar-terbuka="ui.sidebarTerbuka"
-          @toggle-sidebar="ui.toggleSidebar()"
-          @keluar="keluar"
-        />
-
-        <main class="p-4 md:p-6">
-          <RouterView />
-        </main>
       </div>
+
+      <!-- Footer Info Versi Mini -->
+      <div class="px-3 pt-4 border-t border-zinc-800/60 text-[11px] font-mono text-zinc-500">
+        Solopos IT &bull; v1.0
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <Navbar
+        :sidebar-terbuka="ui.sidebarTerbuka"
+        @toggle-sidebar="ui.toggleSidebar()"
+        @keluar="keluar"
+      />
+
+      <main class="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
+        <RouterView />
+      </main>
     </div>
 
     <!-- Toast sukses/galat admin (DESAIN 10.6) -->
@@ -98,8 +119,6 @@ async function keluar() {
       :terbuka="toast.terbuka"
       :pesan="toast.pesan"
       :tipe="toast.tipe"
-      @update:terbuka="toast.terbuka = $event"
-      @tutup="toast.tutup"
     />
   </div>
 </template>

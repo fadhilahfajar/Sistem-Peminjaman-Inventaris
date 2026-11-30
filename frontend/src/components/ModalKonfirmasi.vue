@@ -78,54 +78,58 @@ onUnmounted(() => {
 
 <template>
   <Teleport to="body">
-    <div
-      v-if="terbuka"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
-      role="dialog"
-      aria-modal="true"
-      :aria-labelledby="`${modalId}-title`"
-      @click.self="tutup"
-    >
+    <Transition name="modal">
       <div
-        class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 flex flex-col gap-4 animate-in fade-in zoom-in-95 duration-150"
+        v-if="terbuka"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/70 backdrop-blur-xs"
+        role="dialog"
+        aria-modal="true"
+        :aria-labelledby="`${modalId}-title`"
+        @click.self="tutup"
       >
-        <h2
-          :id="`${modalId}-title`"
-          class="text-xl font-bold text-slate-900"
+        <div
+          class="w-full max-w-md bg-white rounded-xl shadow-xl border border-zinc-200 p-5 flex flex-col gap-3.5 transform transition-transform"
         >
-          {{ judul }}
-        </h2>
+          <div class="space-y-1">
+            <h2
+              :id="`${modalId}-title`"
+              class="text-base font-semibold text-zinc-950 tracking-tight"
+            >
+              {{ judul }}
+            </h2>
 
-        <p v-if="pesan" class="text-sm md:text-base text-slate-600">
-          {{ pesan }}
-        </p>
+            <p v-if="pesan" class="text-xs md:text-sm text-zinc-600 leading-relaxed">
+              {{ pesan }}
+            </p>
+          </div>
 
-        <slot />
+          <slot />
 
-        <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-3 border-t border-slate-100">
-          <TombolBesar
-            varian="sekunder"
-            ukuran="sedang"
-            lebar-penuh
-            class="sm:w-auto"
-            :dinonaktifkan="memuat"
-            @click="tutup"
-          >
-            {{ teksBatal }}
-          </TombolBesar>
+          <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-2 pt-3 border-t border-zinc-100">
+            <TombolBesar
+              varian="sekunder"
+              ukuran="sedang"
+              lebar-penuh
+              class="sm:w-auto"
+              :dinonaktifkan="memuat"
+              @click="tutup"
+            >
+              {{ teksBatal }}
+            </TombolBesar>
 
-          <TombolBesar
-            :varian="varianKonfirmasi"
-            ukuran="sedang"
-            lebar-penuh
-            class="sm:w-auto"
-            :memuat="memuat"
-            @click="konfirmasi"
-          >
-            {{ teksKonfirmasi }}
-          </TombolBesar>
+            <TombolBesar
+              :varian="varianKonfirmasi"
+              ukuran="sedang"
+              lebar-penuh
+              class="sm:w-auto"
+              :memuat="memuat"
+              @click="konfirmasi"
+            >
+              {{ teksKonfirmasi }}
+            </TombolBesar>
+          </div>
         </div>
       </div>
-    </div>
+    </Transition>
   </Teleport>
 </template>

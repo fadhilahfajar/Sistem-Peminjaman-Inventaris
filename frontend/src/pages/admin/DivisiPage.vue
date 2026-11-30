@@ -24,6 +24,10 @@ const targetToggle = ref(null)
 const modalKonfirmasi = ref(false)
 const modalNonaktif = ref(false)
 
+const targetHapus = ref(null)
+const modalHapus = ref(false)
+const sedangHapus = ref(false)
+
 async function muat() {
   sedangMuat.value = true
   try {
@@ -107,6 +111,30 @@ async function jalankanToggle() {
     targetToggle.value = null
   }
 }
+
+function mintaHapus(divisi) {
+  bersihkan()
+  targetHapus.value = divisi
+  modalHapus.value = true
+}
+
+async function jalankanHapus() {
+  if (!targetHapus.value) return
+  sedangHapus.value = true
+  try {
+    await adminApi.deleteDivision(targetHapus.value.id)
+    toast(`Divisi "${targetHapus.value.nama}" berhasil dihapus.`)
+    modalHapus.value = false
+    targetHapus.value = null
+    await muat()
+  } catch (err) {
+    modalHapus.value = false
+    tanganiGalat(err)
+    toast(pesanGalat.value || 'Gagal menghapus divisi.', 'galat')
+  } finally {
+    sedangHapus.value = false
+  }
+}
 </script>
 
 <template>
@@ -114,7 +142,7 @@ async function jalankanToggle() {
     <div class="flex items-center justify-between gap-4">
       <div>
         <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Divisi</h2>
-        <p class="text-sm text-slate-500 mt-0.5">Tambah, ubah nama, dan nonaktifkan (BR-27).</p>
+        <p class="text-sm text-slate-500 mt-0.5">Kelola data divisi tim: tambah baru, ubah nama, atau nonaktifkan divisi.</p>
       </div>
       <TombolBesar varian="primer" ukuran="sedang" @click="bukaTambah">+ Tambah</TombolBesar>
     </div>
@@ -153,6 +181,7 @@ async function jalankanToggle() {
           >
             {{ d.aktif ? 'Nonaktifkan' : 'Aktifkan' }}
           </TombolBesar>
+          <TombolBesar varian="bahaya" ukuran="sedang" @click="mintaHapus(d)">Hapus</TombolBesar>
         </div>
       </div>
     </div>
@@ -198,6 +227,19 @@ async function jalankanToggle() {
       :memuat="modalNonaktif"
       @update:terbuka="modalKonfirmasi = $event"
       @konfirmasi="jalankanToggle"
+    />
+
+    <!-- Konfirmasi hapus -->
+    <ModalKonfirmasi
+      :terbuka="modalHapus"
+      judul="Hapus Divisi"
+      :pesan="`Hapus divisi &quot;${targetHapus?.nama}&quot; secara permanen? Tindakan ini hanya dapat dilakukan bila divisi belum pernah memiliki riwayat peminjaman.`"
+      teks-batal="Batal"
+      teks-konfirmasi="Ya, Hapus"
+      varian-konfirmasi="bahaya"
+      :memuat="sedangHapus"
+      @update:terbuka="modalHapus = $event"
+      @konfirmasi="jalankanHapus"
     />
   </section>
 </template>

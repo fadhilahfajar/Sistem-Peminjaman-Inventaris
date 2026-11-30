@@ -52,7 +52,7 @@ function onInput(e) {
     :maxlength="maksPanjang"
     :placeholder="placeholder"
     :disabled="dinonaktifkan"
-    class="w-full min-h-[52px] px-4 text-center font-mono text-xl md:text-2xl font-bold tracking-widest text-slate-900 bg-white border-2 border-slate-300 rounded-xl uppercase transition-colors focus:border-[var(--color-aksen,#1d4ed8)] focus:outline-none focus:ring-3 focus:ring-[var(--color-aksen-lembut,#dbeafe)] disabled:bg-slate-100 disabled:opacity-60 disabled:cursor-not-allowed"
+    class="w-full min-h-[48px] px-4 text-center font-mono text-lg md:text-xl font-bold tracking-widest text-zinc-900 bg-white border border-zinc-300 rounded-lg uppercase transition-all focus:border-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900 disabled:bg-zinc-100 disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs placeholder:text-zinc-400 placeholder:font-normal"
     autocomplete="off"
     autocapitalize="characters"
     spellcheck="false"

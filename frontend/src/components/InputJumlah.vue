@@ -48,11 +48,11 @@ function onInput(e) {
 </script>
 
 <template>
-  <div class="inline-flex items-center border border-slate-300 rounded-xl overflow-hidden bg-white shadow-xs">
+  <div class="inline-flex items-center border border-zinc-300 rounded-lg overflow-hidden bg-white shadow-2xs">
     <button
       type="button"
       :disabled="dinonaktifkan || modelValue <= min"
-      class="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors text-xl font-bold select-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-[var(--color-aksen,#1d4ed8)]"
+      class="min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-700 hover:bg-zinc-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors text-lg font-bold select-none focus-visible:outline-2 focus-visible:outline-zinc-800"
       aria-label="Kurangi jumlah"
       @click="kurangi"
     >
@@ -66,7 +66,7 @@ function onInput(e) {
       :min="min"
       :max="max"
       :disabled="dinonaktifkan"
-      class="w-16 min-h-[44px] text-center font-bold text-slate-900 border-x border-slate-200 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+      class="w-16 min-h-[44px] text-center font-mono font-bold text-zinc-900 border-x border-zinc-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[var(--color-aksen)] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none text-sm"
       @input="onInput"
       @blur="ubah($event.target.value)"
     >
@@ -74,7 +74,7 @@ function onInput(e) {
     <button
       type="button"
       :disabled="dinonaktifkan || modelValue >= max"
-      class="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors text-xl font-bold select-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-[var(--color-aksen,#1d4ed8)]"
+      class="min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-700 hover:bg-zinc-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors text-lg font-bold select-none focus-visible:outline-2 focus-visible:outline-zinc-800"
       aria-label="Tambah jumlah"
       @click="tambahi"
     >

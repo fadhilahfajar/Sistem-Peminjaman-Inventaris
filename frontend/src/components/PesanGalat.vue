@@ -23,12 +23,12 @@ defineEmits(['cobaLagi'])
 
 <template>
   <div
-    class="w-full p-4 rounded-xl border border-red-200 bg-red-50 text-red-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+    class="w-full p-3.5 rounded-lg border border-rose-200 bg-rose-50/70 text-rose-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
     role="alert"
   >
-    <div class="flex items-start gap-3">
+    <div class="flex items-start gap-2.5">
       <svg
-        class="w-5 h-5 text-red-600 shrink-0 mt-0.5"
+        class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -37,10 +37,10 @@ defineEmits(['cobaLagi'])
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
       <div>
-        <h4 v-if="judul" class="text-sm font-bold text-red-950 mb-0.5">
+        <h4 v-if="judul" class="text-xs font-semibold text-rose-950 mb-0.5">
           {{ judul }}
         </h4>
-        <p class="text-sm text-red-800 leading-snug">
+        <p class="text-xs text-rose-800 leading-snug">
           {{ pesan }}
         </p>
       </div>
@@ -49,7 +49,7 @@ defineEmits(['cobaLagi'])
     <button
       v-if="bisaDicobaLagi"
       type="button"
-      class="min-h-[44px] px-4 py-2 self-start sm:self-auto text-xs md:text-sm font-semibold bg-red-600 text-white rounded-lg hover:bg-red-700 cursor-pointer focus-visible:outline-2 focus-visible:outline-red-600 shrink-0"
+      class="min-h-[36px] px-3 py-1.5 self-start sm:self-auto text-xs font-mono font-medium bg-rose-600 text-white rounded-md hover:bg-rose-700 cursor-pointer focus-visible:outline-2 focus-visible:outline-rose-600 shrink-0 shadow-2xs"
       @click="$emit('cobaLagi')"
     >
       {{ teksCobaLagi }}

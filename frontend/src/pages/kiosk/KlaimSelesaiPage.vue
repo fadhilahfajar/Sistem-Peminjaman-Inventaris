@@ -23,7 +23,7 @@ const LABEL_KONDISI = { baik: 'Baik', rusak: 'Rusak', hilang: 'Hilang' }
 const ringkasanBarang = computed(() =>
   (dataKlaim.value?.lines || []).map((line) => ({
     ...line,
-    nama: `${line.nama} — ${LABEL_KONDISI[line.kondisi_dilaporkan] || line.kondisi_dilaporkan}`,
+    nama: `${line.nama} (${LABEL_KONDISI[line.kondisi_dilaporkan] || line.kondisi_dilaporkan})`,
   })),
 )
 

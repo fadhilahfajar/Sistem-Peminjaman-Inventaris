@@ -26,6 +26,10 @@ const targetToggle = ref(null)
 const modalKonfirmasi = ref(false)
 const modalNonaktif = ref(false)
 
+const targetHapus = ref(null)
+const modalHapus = ref(false)
+const sedangHapus = ref(false)
+
 async function muat() {
   sedangMuat.value = true
   try {
@@ -109,6 +113,30 @@ async function jalankanToggle() {
     targetToggle.value = null
   }
 }
+
+function mintaHapus(kategori) {
+  bersihkan()
+  targetHapus.value = kategori
+  modalHapus.value = true
+}
+
+async function jalankanHapus() {
+  if (!targetHapus.value) return
+  sedangHapus.value = true
+  try {
+    await adminApi.deleteCategory(targetHapus.value.id)
+    toast(`Kategori "${targetHapus.value.nama}" berhasil dihapus.`)
+    modalHapus.value = false
+    targetHapus.value = null
+    await muat()
+  } catch (err) {
+    modalHapus.value = false
+    tanganiGalat(err)
+    toast(pesanGalat.value || 'Gagal menghapus kategori.', 'galat')
+  } finally {
+    sedangHapus.value = false
+  }
+}
 </script>
 
 <template>
@@ -116,7 +144,7 @@ async function jalankanToggle() {
     <div class="flex items-center justify-between gap-4">
       <div>
         <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Kategori Barang</h2>
-        <p class="text-sm text-slate-500 mt-0.5">Tambah, ubah nama, dan nonaktifkan (BR-28, BR-33).</p>
+        <p class="text-sm text-slate-500 mt-0.5">Kelola kategori inventaris: tambah baru, ubah nama, atau nonaktifkan kategori.</p>
       </div>
       <TombolBesar varian="primer" ukuran="sedang" @click="bukaTambah">+ Tambah</TombolBesar>
     </div>
@@ -155,6 +183,7 @@ async function jalankanToggle() {
           >
             {{ k.aktif ? 'Nonaktifkan' : 'Aktifkan' }}
           </TombolBesar>
+          <TombolBesar varian="bahaya" ukuran="sedang" @click="mintaHapus(k)">Hapus</TombolBesar>
         </div>
       </div>
     </div>
@@ -200,6 +229,19 @@ async function jalankanToggle() {
       :memuat="modalNonaktif"
       @update:terbuka="modalKonfirmasi = $event"
       @konfirmasi="jalankanToggle"
+    />
+
+    <!-- Konfirmasi hapus -->
+    <ModalKonfirmasi
+      :terbuka="modalHapus"
+      judul="Hapus Kategori"
+      :pesan="`Hapus kategori &quot;${targetHapus?.nama}&quot; secara permanen? Tindakan ini hanya dapat dilakukan bila kategori belum pernah digunakan oleh barang inventaris.`"
+      teks-batal="Batal"
+      teks-konfirmasi="Ya, Hapus"
+      varian-konfirmasi="bahaya"
+      :memuat="sedangHapus"
+      @update:terbuka="modalHapus = $event"
+      @konfirmasi="jalankanHapus"
     />
   </section>
 </template>

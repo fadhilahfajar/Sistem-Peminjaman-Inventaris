@@ -23,8 +23,49 @@ const kategoriId = ref('')
 const bolehDiperpanjang = ref(true)
 const jumlahAwal = ref(0)
 
+// Foto barang
+const inputBerkasRef = ref(null)
+const berkasFoto = ref(null)
+const previewFoto = ref(null)
+const fotoUrlServer = ref(null)
+const hapusFoto = ref(false)
+
 const kategoriDaftar = ref([])
 const sedangMuat = ref(false)
+
+function onPilihFoto(e) {
+  const file = e.target.files?.[0]
+  if (!file) return
+
+  // Validasi tipe file
+  const tipeValid = ['image/jpeg', 'image/png', 'image/webp']
+  if (!tipeValid.includes(file.type)) {
+    errors.value = { foto: ['Format file harus JPEG, PNG, atau WebP.'] }
+    e.target.value = ''
+    return
+  }
+
+  // Validasi ukuran maks 2MB
+  if (file.size > 2 * 1024 * 1024) {
+    errors.value = { foto: ['Ukuran file foto maksimal 2 MB.'] }
+    e.target.value = ''
+    return
+  }
+
+  berkasFoto.value = file
+  hapusFoto.value = false
+  previewFoto.value = URL.createObjectURL(file)
+}
+
+function buangFoto() {
+  berkasFoto.value = null
+  previewFoto.value = null
+  fotoUrlServer.value = null
+  hapusFoto.value = true
+  if (inputBerkasRef.value) {
+    inputBerkasRef.value.value = ''
+  }
+}
 
 async function muatKategori() {
   try {
@@ -51,6 +92,7 @@ async function muatBarang() {
     deskripsi.value = barang.deskripsi || ''
     kategoriId.value = String(barang.kategori?.id ?? '')
     bolehDiperpanjang.value = Boolean(barang.boleh_diperpanjang)
+    fotoUrlServer.value = barang.foto_url || null
   } catch (err) {
     tanganiGalat(err)
   } finally {
@@ -88,22 +130,28 @@ async function simpan() {
 
   sedangKirim.value = true
   try {
+    const formData = new FormData()
+    formData.append('nama', teks)
+    if (deskripsi.value.trim()) {
+      formData.append('deskripsi', deskripsi.value.trim())
+    }
+    formData.append('kategori_id', String(kategoriId.value))
+    formData.append('boleh_diperpanjang', bolehDiperpanjang.value ? '1' : '0')
+
     if (idUbah.value === null) {
-      await adminApi.createItem({
-        nama: teks,
-        deskripsi: deskripsi.value.trim() || null,
-        kategori_id: Number(kategoriId.value),
-        boleh_diperpanjang: bolehDiperpanjang.value,
-        jumlah_awal: Number(jumlahAwal.value) || 0,
-      })
+      formData.append('jumlah_awal', String(Number(jumlahAwal.value) || 0))
+      if (berkasFoto.value) {
+        formData.append('foto', berkasFoto.value)
+      }
+      await adminApi.createItem(formData)
       toast('Barang ditambahkan.')
     } else {
-      await adminApi.updateItem(idUbah.value, {
-        nama: teks,
-        deskripsi: deskripsi.value.trim() || null,
-        kategori_id: Number(kategoriId.value),
-        boleh_diperpanjang: bolehDiperpanjang.value,
-      })
+      if (berkasFoto.value) {
+        formData.append('foto', berkasFoto.value)
+      } else if (hapusFoto.value) {
+        formData.append('hapus_foto', '1')
+      }
+      await adminApi.updateItem(idUbah.value, formData)
       toast('Barang diubah.')
     }
     router.push('/admin/barang')
@@ -123,7 +171,7 @@ async function simpan() {
           {{ idUbah ? 'Ubah Barang' : 'Tambah Barang' }}
         </h2>
         <p class="text-sm text-slate-500 mt-0.5">
-          {{ idUbah ? 'Stok diubah lewat penyesuaian, bukan form ini (FR-A-03).' : 'Stok awal masuk lewat mutasi TAMBAH_STOK.' }}
+          {{ idUbah ? 'Perubahan angka stok dilakukan lewat menu penyesuaian stok di daftar barang.' : 'Masukkan data dasar barang baru dan stok awal yang tersedia.' }}
         </p>
       </div>
       <TombolBesar varian="sekunder" ukuran="sedang" @click="router.push('/admin/barang')">&larr; Kembali</TombolBesar>
@@ -155,7 +203,45 @@ async function simpan() {
         ></textarea>
       </FormField>
 
-      <FormField id="b-kategori" label="Kategori" wajib bantuan="Hanya kategori aktif yang tampil (BR-28)." :galat="errors.kategori_id?.[0]">
+      <!-- Foto Barang -->
+      <FormField id="b-foto" label="Foto Barang" bantuan="Format JPG, PNG, atau WebP (maks. 2 MB)." :galat="errors.foto?.[0]">
+        <div class="space-y-3">
+          <!-- Preview Foto jika ada -->
+          <div v-if="previewFoto || fotoUrlServer" class="flex items-center gap-4 p-3 bg-zinc-50 border border-zinc-200 rounded-xl">
+            <img
+              :src="previewFoto || fotoUrlServer"
+              alt="Preview Foto Barang"
+              class="w-20 h-20 object-cover rounded-lg border border-zinc-300 shadow-2xs shrink-0"
+            />
+            <div class="space-y-1">
+              <p class="text-xs font-semibold text-zinc-900">
+                {{ previewFoto ? 'Foto baru dipilih' : 'Foto barang saat ini' }}
+              </p>
+              <button
+                type="button"
+                class="text-xs text-red-600 hover:text-red-700 font-medium underline cursor-pointer"
+                :disabled="sedangKirim || sedangMuat"
+                @click="buangFoto"
+              >
+                Hapus Foto
+              </button>
+            </div>
+          </div>
+
+          <!-- Input File Unggah -->
+          <input
+            id="b-foto"
+            ref="inputBerkasRef"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            :disabled="sedangKirim || sedangMuat"
+            class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-100 file:text-zinc-700 hover:file:bg-zinc-200 cursor-pointer"
+            @change="onPilihFoto"
+          />
+        </div>
+      </FormField>
+
+      <FormField id="b-kategori" label="Kategori" wajib bantuan="Hanya kategori aktif yang dapat dipilih." :galat="errors.kategori_id?.[0]">
         <select
           id="b-kategori"
           v-model="kategoriId"

@@ -52,7 +52,7 @@ class TanggalTest extends TestCase
 
     /**
      * UTC dan Jakarta berbeda 7 jam. Jam 10 UTC masih tanggal kemarin di Jakarta
-     * hanya bila UTC sudah pindah hari tapi Jakarta belum — verifikasi sebaliknya.
+     * hanya bila UTC sudah pindah hari tapi Jakarta belum, verifikasi sebaliknya.
      * Misalnya: 2026-07-20 10:00:00 UTC = 2026-07-20 17:00:00 WIB (hari sama).
      */
     public function test_hari_ini_berbeda_dengan_utc_saat_mendekati_tengah_malam_utc(): void

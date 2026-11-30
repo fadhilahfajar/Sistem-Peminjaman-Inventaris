@@ -103,7 +103,7 @@ function mintaSimpan() {
     return
   }
   if (perluCatatan.value && !catatanAdmin.value.trim()) {
-    errors.value = { catatan_admin: ['Catatan admin wajib bila hasil berbeda dari laporan atau ada unit ditolak (BR-06).'] }
+    errors.value = { catatan_admin: ['Catatan admin wajib diisi bila hasil pemeriksaan berbeda dari laporan atau ada unit yang ditolak.'] }
     return
   }
   modalKonfirmasi.value = true
@@ -156,8 +156,8 @@ async function simpan() {
         <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
           <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Peminjam</dt><dd class="font-bold text-slate-900">{{ data.peminjaman?.nama_peminjam }}</dd></div>
           <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Kode Pinjam</dt><dd class="font-bold text-slate-900 font-mono">{{ data.peminjaman?.kode_pinjam }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Telepon</dt><dd class="font-bold text-slate-900">{{ data.peminjaman?.telepon || '—' }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Divisi</dt><dd class="font-bold text-slate-900">{{ data.peminjaman?.divisi?.nama ?? '—' }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Telepon</dt><dd class="font-bold text-slate-900">{{ data.peminjaman?.telepon || '-' }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Divisi</dt><dd class="font-bold text-slate-900">{{ data.peminjaman?.divisi?.nama ?? '-' }}</dd></div>
           <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Tanggal Pinjam</dt><dd class="font-bold text-slate-900">{{ formatTanggalIndo(data.peminjaman?.tanggal_pinjam) }}</dd></div>
           <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Batas Kembali</dt><dd class="font-bold text-slate-900">{{ formatTanggalIndo(data.peminjaman?.batas_kembali) }}</dd></div>
           <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Diklaim</dt><dd class="font-bold text-slate-900">{{ formatWaktuIndo(data.diklaim_pada) }}</dd></div>
@@ -179,7 +179,7 @@ async function simpan() {
         <div class="pb-3 border-b border-slate-100">
           <h3 class="text-base font-bold text-slate-900">Isi Klaim ({{ data.jumlah_unit }} unit)</h3>
           <p class="text-xs text-slate-500 mt-0.5">
-            <template v-if="menunggu">Bagi tiap baris ke Baik, Rusak, Hilang, Ditolak. Total harus sama dengan dilaporkan (FR-A-04).</template>
+            <template v-if="menunggu">Tentukan kondisi fisik unit (Baik, Rusak, Hilang, Ditolak). Total unit harus sesuai dengan jumlah yang dilaporkan.</template>
             <template v-else>Hasil verifikasi (baca saja).</template>
           </p>
         </div>
@@ -235,7 +235,7 @@ async function simpan() {
               <span v-else class="font-semibold text-red-700">Selisih {{ selisih(l) > 0 ? `${selisih(l)} belum dibagi` : `${-selisih(l)} kelebihan` }}.</span>
             </p>
             <p v-if="hasilBedaLaporan(l) && !catatanAdmin.trim()" class="text-xs font-semibold text-amber-700">
-              Hasil berbeda dari laporan — catatan admin wajib (BR-06).
+              Hasil berbeda dari laporan: catatan admin wajib diisi.
             </p>
           </template>
         </div>
@@ -246,7 +246,7 @@ async function simpan() {
           id="v-catatan"
           label="Catatan Admin"
           :wajib="perluCatatan"
-          bantuan="Wajib bila hasil berbeda dari laporan atau ada unit ditolak (BR-06)."
+          bantuan="Wajib diisi bila hasil pemeriksaan berbeda dari laporan atau terdapat unit yang ditolak."
           :galat="errors.catatan_admin?.[0]"
         >
           <textarea
@@ -262,7 +262,7 @@ async function simpan() {
         </p>
 
         <p v-if="!menunggu" class="text-xs text-slate-500">
-          Diverifikasi {{ formatWaktuIndo(data.diverifikasi_pada) }} oleh {{ data.verifikator?.nama ?? '—' }}
+          Diverifikasi {{ formatWaktuIndo(data.diverifikasi_pada) }} oleh {{ data.verifikator?.nama ?? '-' }}
         </p>
       </section>
 

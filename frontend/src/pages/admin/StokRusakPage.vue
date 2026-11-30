@@ -13,7 +13,7 @@ import { useGalat } from '@/composables/useGalat'
 import { useToast } from '@/composables/useToast'
 
 const router = useRouter()
-const { pesanGalat, memuat: sedangKirim, tanganiGalat, bersihkan } = useGalat()
+const { errors, pesanGalat, memuat: sedangKirim, tanganiGalat, bersihkan } = useGalat()
 const { tampil: toast } = useToast()
 
 // Daftar barang rusak > 0 (FR-A-09, GET /api/admin/repairs, tanpa pagination).
@@ -45,7 +45,7 @@ async function muat() {
 onMounted(muat)
 
 function namaKategori(b) {
-  return b.kategori?.nama ?? '—'
+  return b.kategori?.nama ?? '-'
 }
 
 // --- Modal aksi perbaikan / afkir ---
@@ -121,7 +121,7 @@ async function jalankanAksi() {
     <div>
       <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Stok Rusak</h2>
       <p class="text-sm text-slate-500 mt-0.5">
-        Barang dengan unit rusak. Aksi: selesai diperbaiki (BR-09) atau afkir. Tandai rusak dilakukan dari daftar Barang.
+        Daftar inventaris dengan unit rusak. Anda dapat mencatat unit yang selesai diperbaiki atau diafkir.
       </p>
     </div>
 
@@ -163,14 +163,14 @@ async function jalankanAksi() {
     >
       <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
         <h3 class="text-lg font-bold text-slate-900">
-          {{ jenisAksi === 'perbaikan' ? 'Selesai Diperbaiki' : 'Afkir' }} — {{ targetAksi?.nama }}
+          {{ jenisAksi === 'perbaikan' ? 'Selesai Diperbaiki' : 'Afkir' }}: {{ targetAksi?.nama }}
         </h3>
 
         <p class="text-xs text-slate-500">
           Unit rusak saat ini: {{ targetAksi?.rusak }}. {{ jenisAksi === 'perbaikan' ? 'Rusak berkurang, tersedia bertambah, total tetap.' : 'Rusak dan total berkurang sama banyak.' }}
         </p>
 
-        <FormField id="s-jumlah" label="Jumlah Unit" wajib>
+        <FormField id="s-jumlah" label="Jumlah Unit" wajib :galat="errors.jumlah?.[0]">
           <InputJumlah id="s-jumlah" v-model="jumlah" :min="1" :max="Number(targetAksi?.rusak) || 1" />
         </FormField>
 

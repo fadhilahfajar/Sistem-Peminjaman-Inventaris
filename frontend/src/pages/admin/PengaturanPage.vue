@@ -116,7 +116,7 @@ async function simpan() {
       <div>
         <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Pengaturan Sistem</h2>
         <p class="text-sm text-slate-500 mt-0.5">
-          Delapan parameter operasional kiosk dan panel admin (FR-A-12). Nilai baru langsung berlaku.
+          Konfigurasi batas waktu, durasi, dan parameter operasional sistem. Perubahan nilai akan langsung diterapkan.
         </p>
       </div>
       <TombolBesar

@@ -10,6 +10,8 @@ use App\Services\PeminjamanService;
 use App\Support\Tanggal;
 use Database\Seeders\SettingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
@@ -578,4 +580,40 @@ it('GET /api/admin/items mendukung pencarian wildcard LIKE dan filter kategori d
     expect($resKat->json('data'))->toHaveCount(1)
         ->and($resKat->json('data.0.nama'))->toBe('Mouse Wireless')
         ->and($resKat->json('meta.total'))->toBe(1);
+});
+
+it('dapat mengunggah foto barang saat simpan dan hapus foto saat ubah', function () {
+    Storage::fake('public');
+    $admin = adminUji();
+    $kategori = Category::factory()->create();
+
+    $file = UploadedFile::fake()->image('laptop.jpg', 640, 480);
+
+    $res = spa()->actingAs($admin, 'web')->post('/api/admin/items', [
+        'nama' => 'Laptop Gambar Uji',
+        'kategori_id' => $kategori->id,
+        'jumlah_awal' => 1,
+        'foto' => $file,
+    ])->assertCreated();
+
+    $fotoPath = $res->json('data.foto');
+    expect($fotoPath)->not->toBeNull()
+        ->and($res->json('data.foto_url'))->toContain('storage/'.$fotoPath);
+
+    Storage::disk('public')->assertExists($fotoPath);
+
+    $itemId = $res->json('data.id');
+
+    // Ubah barang dengan hapus_foto = true
+    $resUbah = spa()->actingAs($admin, 'web')->post("/api/admin/items/{$itemId}", [
+        'nama' => 'Laptop Gambar Uji Diubah',
+        'kategori_id' => $kategori->id,
+        'boleh_diperpanjang' => true,
+        'hapus_foto' => true,
+    ])->assertOk();
+
+    expect($resUbah->json('data.foto'))->toBeNull()
+        ->and($resUbah->json('data.foto_url'))->toBeNull();
+
+    Storage::disk('public')->assertMissing($fotoPath);
 });

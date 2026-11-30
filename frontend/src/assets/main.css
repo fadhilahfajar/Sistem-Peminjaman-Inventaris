@@ -6,9 +6,9 @@
   --text-admin: 0.9375rem;
   --spacing-sentuh: 2.75rem;
 
-  --color-aksen: #1d4ed8;
-  --color-aksen-hover: #1e40af;
-  --color-aksen-lembut: #dbeafe;
+  --color-aksen: #18181b;
+  --color-aksen-hover: #09090b;
+  --color-aksen-lembut: #f4f4f5;
 
   --color-status-dipesan: #f3e8ff;
   --color-status-dipesan-teks: #6b21a8;
@@ -32,5 +32,23 @@
   :focus-visible {
     outline: 3px solid var(--color-aksen);
     outline-offset: 2px;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
   }
 }

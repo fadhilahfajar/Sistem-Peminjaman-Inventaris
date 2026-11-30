@@ -43,7 +43,7 @@ class PeriksaLingkungan extends Command
                 ? 'sql_mode server (global)'
                 : $pemeriksaan['nama'];
             $baris = sprintf(
-                '%s: %s — %s',
+                '%s: %s: %s',
                 $nama,
                 strtoupper($pemeriksaan['status']),
                 $pemeriksaan['pesan']

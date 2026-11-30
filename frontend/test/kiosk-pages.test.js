@@ -64,6 +64,9 @@ assert.ok(strukCetakContent.includes('salinKode'), 'StrukCetak harus memiliki ak
 
 const layoutKioskContent = fs.readFileSync(path.resolve('src/layouts/LayoutKiosk.vue'), 'utf-8')
 assert.ok(layoutKioskContent.includes('print:hidden'), 'LayoutKiosk harus menyembunyikan header navigasi saat cetak (US-03, T-39, UI-06)')
+assert.ok(layoutKioskContent.includes('M4 6h16M4 12h16M4 18h16'), 'LayoutKiosk harus memakai ikon hamburger 3 garis horizontal')
+assert.ok(layoutKioskContent.includes('aria-label="Menu bantuan dan opsi layanan"'), 'LayoutKiosk harus menyediakan tombol aksesibilitas menu bantuan')
+assert.ok(!layoutKioskContent.includes('tampilTombolKembali'), 'Tombol Kembali di header navigasi telah dihapus karena sudah ada navbar lengkap')
 
 // Uji aturan FR-K-04 pada CekPage:
 const cekPageContent = fs.readFileSync(path.resolve('src/pages/kiosk/CekPage.vue'), 'utf-8')

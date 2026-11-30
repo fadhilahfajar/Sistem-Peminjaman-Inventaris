@@ -74,7 +74,7 @@ function galatKoreksi() {
     galat.nama_peminjam = ['Nama peminjam wajib diisi.']
   }
   if (!formKoreksi.value.alasan.trim()) {
-    galat.alasan = ['Alasan koreksi wajib diisi (BR-16).']
+    galat.alasan = ['Alasan koreksi wajib diisi.']
   }
   for (const i of data.value.items || []) {
     const qty = Number(qtyKoreksi.value[i.item_id])
@@ -133,7 +133,7 @@ async function simpanPerpanjang() {
     return
   }
   if (!formPerpanjang.value.alasan.trim()) {
-    errors.value = { alasan: ['Alasan perpanjangan wajib diisi (BR-13).'] }
+    errors.value = { alasan: ['Alasan perpanjangan wajib diisi.'] }
     return
   }
 
@@ -167,7 +167,7 @@ function bukaBatal() {
 async function simpanBatal() {
   bersihkan()
   if (!formBatal.value.alasan.trim()) {
-    errors.value = { alasan: ['Alasan pembatalan wajib diisi (BR-25).'] }
+    errors.value = { alasan: ['Alasan pembatalan wajib diisi.'] }
     return
   }
 
@@ -218,13 +218,13 @@ async function simpanBatal() {
           <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Nama</dt><dd class="font-bold text-slate-900">{{ data.nama_peminjam }}</dd></div>
           <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Nomor WhatsApp</dt><dd class="font-bold text-slate-900">{{ data.telepon || '-' }}</dd></div>
           <div class="flex justify-between sm:block sm:col-span-2"><dt class="text-slate-500 font-semibold">Keperluan</dt><dd class="font-bold text-slate-900 whitespace-pre-line">{{ data.keperluan || '-' }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Divisi</dt><dd class="font-bold text-slate-900">{{ data.divisi?.nama ?? '—' }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Divisi</dt><dd class="font-bold text-slate-900">{{ data.divisi?.nama ?? '-' }}</dd></div>
           <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Tipe</dt><dd class="font-bold text-slate-900 capitalize">{{ data.tipe_peminjam }}</dd></div>
           <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Tgl Pinjam</dt><dd class="font-bold text-slate-900">{{ formatTanggalIndo(data.tanggal_pinjam) }}</dd></div>
           <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Batas Kembali</dt><dd class="font-bold text-slate-900">{{ formatTanggalIndo(data.batas_kembali) }} <span class="text-xs text-slate-400">(awal {{ formatTanggalIndo(data.batas_kembali_awal) }})</span></dd></div>
           <div v-if="data.dibatalkan_pada" class="sm:col-span-2">
             <dt class="text-slate-500 font-semibold">Dibatalkan</dt>
-            <dd class="font-bold text-red-800">{{ formatWaktuIndo(data.dibatalkan_pada) }} — {{ data.alasan_batal }}</dd>
+            <dd class="font-bold text-red-800">{{ formatWaktuIndo(data.dibatalkan_pada) }} (Alasan: {{ data.alasan_batal }})</dd>
           </div>
         </dl>
       </section>
@@ -269,7 +269,7 @@ async function simpanBatal() {
           Batalkan
         </TombolBesar>
         <p v-if="sudahPunyaKlaim" class="w-full text-xs text-slate-500">
-          Pembatalan tidak tersedia karena peminjaman sudah memiliki klaim (BR-25).
+          Pembatalan tidak tersedia karena peminjaman sudah memiliki riwayat klaim pengembalian.
         </p>
       </section>
 
@@ -290,7 +290,7 @@ async function simpanBatal() {
           <p class="text-xs text-slate-500">
             Diklaim {{ formatWaktuIndo(k.diklaim_pada) }}
             <template v-if="Number(k.hari_terlambat) > 0"> &middot; terlambat {{ k.hari_terlambat }} hari saat klaim</template>
-            <template v-if="k.diverifikasi_pada"> &middot; diverifikasi {{ formatWaktuIndo(k.diverifikasi_pada) }} oleh {{ k.verifikator?.nama ?? '—' }}</template>
+            <template v-if="k.diverifikasi_pada"> &middot; diverifikasi {{ formatWaktuIndo(k.diverifikasi_pada) }} oleh {{ k.verifikator?.nama ?? '-' }}</template>
           </p>
           <p v-if="k.catatan_peminjam" class="text-xs bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 text-slate-700">
             Catatan peminjam: {{ k.catatan_peminjam }}
@@ -300,7 +300,7 @@ async function simpanBatal() {
           </p>
           <ul class="text-xs text-slate-600 list-disc pl-4">
             <li v-for="l in k.lines" :key="l.line_id">
-              {{ l.nama }} — dilaporkan {{ l.kondisi_dilaporkan }} {{ l.qty }} unit
+              {{ l.nama }}: dilaporkan {{ l.kondisi_dilaporkan }} {{ l.qty }} unit
               <template v-if="l.hasil">; hasil: baik {{ l.hasil.qty_baik }}, rusak {{ l.hasil.qty_rusak }}, hilang {{ l.hasil.qty_hilang }}, ditolak {{ l.hasil.qty_ditolak }}</template>
             </li>
           </ul>
@@ -336,7 +336,7 @@ async function simpanBatal() {
           </FormField>
         </div>
 
-        <FormField id="k-alasan" label="Alasan Koreksi" wajib bantuan="Wajib dan tercatat (BR-16)." :galat="errors.alasan?.[0]">
+        <FormField id="k-alasan" label="Alasan Koreksi" wajib bantuan="Wajib diisi dan akan dicatat pada riwayat audit." :galat="errors.alasan?.[0]">
           <input id="k-alasan" v-model="formKoreksi.alasan" type="text" maxlength="500" class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]">
         </FormField>
 
@@ -370,7 +370,7 @@ async function simpanBatal() {
       <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
         <h3 class="text-lg font-bold text-slate-900">Perpanjang Batas Kembali</h3>
 
-        <FormField id="p-hari" label="Tambahan Hari" wajib bantuan="Admin tanpa kuota, boleh untuk yang terlambat (BR-13).">
+        <FormField id="p-hari" label="Tambahan Hari" wajib bantuan="Jumlah hari perpanjangan durasi pinjam.">
           <InputJumlah id="p-hari" v-model="formPerpanjang.tambahan_hari" :min="1" :max="365" />
         </FormField>
 
@@ -389,7 +389,7 @@ async function simpanBatal() {
     <ModalKonfirmasi
       :terbuka="modalBatal"
       judul="Batalkan Peminjaman"
-      pesan="Batalkan peminjaman ini? Stok langsung dikembalikan dan tidak dapat dipulihkan (BR-25)."
+      pesan="Batalkan peminjaman ini? Stok unit akan langsung dikembalikan ke inventaris."
       teks-batal="Jangan Batalkan"
       teks-konfirmasi="Ya, Batalkan"
       varian-konfirmasi="bahaya"

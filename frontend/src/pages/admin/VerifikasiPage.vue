@@ -6,7 +6,7 @@ import PesanGalat from '@/components/PesanGalat.vue'
 import TabelData from '@/components/TabelData.vue'
 import { useGalat } from '@/composables/useGalat'
 import { useSesiStore } from '@/stores/sesi'
-import { formatWaktuIndo } from '@/utils/tanggal'
+import { formatTanggalIndo, formatWaktuIndo } from '@/utils/tanggal'
 
 const router = useRouter()
 const sesi = useSesiStore()
@@ -60,11 +60,11 @@ function bukaDetail(baris) {
 }
 
 function namaPeminjam(b) {
-  return b.peminjaman?.nama_peminjam ?? '—'
+  return b.peminjaman?.nama_peminjam ?? '-'
 }
 
 function kodePinjam(b) {
-  return b.peminjaman?.kode_pinjam ?? '—'
+  return b.peminjaman?.kode_pinjam ?? '-'
 }
 </script>
 
@@ -129,11 +129,11 @@ function kodePinjam(b) {
         <p class="text-xs text-slate-500 font-mono">{{ kodePinjam(b) }}</p>
       </template>
       <template #cell-batas_kembali="{ baris: b }">
-        {{ b.peminjaman?.batas_kembali ? formatWaktuIndo(b.peminjaman.batas_kembali) : '—' }}
+        {{ b.peminjaman?.batas_kembali ? formatTanggalIndo(b.peminjaman.batas_kembali) : '-' }}
       </template>
       <template #cell-hari_terlambat="{ nilai }">
         <span :class="Number(nilai) > 0 ? 'font-bold text-red-700' : 'text-slate-500'" class="tabular-nums">
-          {{ Number(nilai) > 0 ? `${nilai} hari` : '—' }}
+          {{ Number(nilai) > 0 ? `${nilai} hari` : '-' }}
         </span>
       </template>
       <template #cell-diklaim_pada="{ nilai }">{{ formatWaktuIndo(nilai) }}</template>

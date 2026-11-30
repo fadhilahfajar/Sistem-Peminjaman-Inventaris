@@ -109,7 +109,7 @@ function bukaDetail(baris) {
 }
 
 function namaDivisi(b) {
-  return b.divisi?.nama ?? '—'
+  return b.divisi?.nama ?? '-'
 }
 </script>
 
@@ -117,7 +117,7 @@ function namaDivisi(b) {
   <section class="space-y-6">
     <div>
       <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Daftar Peminjaman</h2>
-      <p class="text-sm text-slate-500 mt-0.5">Filter lengkap, urut terbaru. Klik baris untuk detail (FR-A-05).</p>
+      <p class="text-sm text-slate-500 mt-0.5">Pantau seluruh riwayat transaksi peminjaman. Klik baris untuk melihat detail transaksi.</p>
     </div>
 
     <!-- Ringkasan singkat dari angka dasbor (satu sumber data) -->
