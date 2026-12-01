@@ -61,7 +61,7 @@ class EksporController extends Controller
                 fputcsv($keluaran, [
                     $pinjam->kode_pinjam,
                     $this->aman($pinjam->nama_peminjam),
-                    $this->aman($pinjam->divisi?->nama ?? '—'),
+                    $this->aman($pinjam->divisi?->nama ?? '-'),
                     $pinjam->tipe_peminjam,
                     $pinjam->tanggal_pinjam->format('Y-m-d'),
                     $pinjam->batas_kembali->format('Y-m-d'),
