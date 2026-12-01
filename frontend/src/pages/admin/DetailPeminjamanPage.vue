@@ -235,7 +235,7 @@ async function simpanBatal() {
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left">
             <thead>
-              <tr class="border-b border-slate-200 text-xs font-bold uppercase tracking-wide text-slate-600">
+              <tr class="border-b border-slate-200 text-xs font-semibold text-slate-600">
                 <th class="px-2 py-2">Barang</th>
                 <th class="px-2 py-2 text-center">Dipinjam</th>
                 <th class="px-2 py-2 text-center">Menunggu</th>
@@ -341,7 +341,7 @@ async function simpanBatal() {
         </FormField>
 
         <div class="space-y-2">
-          <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Jumlah per barang</p>
+          <p class="text-xs font-semibold text-slate-700">Jumlah per barang</p>
           <div
             v-for="i in data.items"
             :key="i.item_id"

@@ -38,8 +38,8 @@ function selesai() {
         </svg>
       </div>
 
-      <h2 class="text-2xl md:text-3xl font-extrabold text-[#151815] tracking-tight">
-        {{ dataPinjam.pemesanan ? 'Pemesanan Berhasil Dibuat!' : 'Peminjaman Berhasil!' }}
+      <h2 class="text-2xl md:text-3xl font-bold text-[#151815] tracking-tight">
+        {{ dataPinjam.pemesanan ? 'Pemesanan Berhasil Dibuat' : 'Peminjaman Berhasil Dicatat' }}
       </h2>
 
       <p class="text-[#5C6159] text-sm md:text-base max-w-md mx-auto leading-relaxed">

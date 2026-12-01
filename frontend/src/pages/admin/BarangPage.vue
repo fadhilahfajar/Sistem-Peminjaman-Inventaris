@@ -471,7 +471,7 @@ watch(() => router.currentRoute.value.path, () => {
           <!-- 1. Bagian Foto & Data Pokok Barang -->
           <div class="space-y-4">
             <div class="flex items-center justify-between pb-1.5 border-b border-zinc-100">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-600">
+              <h4 class="text-xs font-semibold text-zinc-700">
                 1. Foto &amp; Data Barang
               </h4>
             </div>
@@ -583,7 +583,7 @@ watch(() => router.currentRoute.value.path, () => {
           <!-- 2. Bagian Penyesuaian Stok (Tambah / Kurang) -->
           <div class="space-y-3 pt-3 border-t border-zinc-100">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-zinc-100">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-600">
+              <h4 class="text-xs font-semibold text-zinc-700">
                 2. Penyesuaian Stok (Kurang / Tambah Stok)
               </h4>
               <div class="flex items-center gap-1.5 text-xs">
@@ -674,7 +674,7 @@ watch(() => router.currentRoute.value.path, () => {
           <!-- 3. Bagian Tandai Unit Rusak -->
           <div class="space-y-3 pt-3 border-t border-zinc-100">
             <div class="flex items-center justify-between pb-1 border-b border-zinc-100">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-600">
+              <h4 class="text-xs font-semibold text-zinc-700">
                 3. Tandai Barang Rusak
               </h4>
               <span class="text-xs text-zinc-500">

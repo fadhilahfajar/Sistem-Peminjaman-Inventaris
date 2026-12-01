@@ -110,7 +110,7 @@ async function periksaKode() {
       <form class="space-y-5" @submit.prevent="periksaKode">
         <FormField
           id="kode_pinjam"
-          label="KODE PEMINJAMAN"
+          label="Kode peminjaman"
           wajib
           bantuan="Contoh: PJM-A7B8C9 (huruf besar otomatis)"
         >

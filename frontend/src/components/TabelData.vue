@@ -114,7 +114,7 @@ function kunciBaris(baris, i) {
               :key="k.kunci"
               class="flex items-center justify-between py-1.5 gap-2"
             >
-              <dt class="text-[11px] font-mono text-[#5C6159] uppercase tracking-wider">{{ k.label }}</dt>
+              <dt class="text-xs font-medium text-[#5C6159]">{{ k.label }}</dt>
               <dd class="text-[#151815] font-medium text-right">
                 <slot
                   :name="`cell-${k.kunci}`"
@@ -138,7 +138,7 @@ function kunciBaris(baris, i) {
                 scope="col"
                 :aria-sort="teksAriaSort(k)"
                 :class="[
-                  'px-3.5 py-2.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#5C6159] whitespace-nowrap',
+                  'px-3.5 py-2.5 text-xs font-semibold text-[#5C6159] whitespace-nowrap',
                   k.urut ? 'cursor-pointer select-none transition-colors' : '',
                   kelasUrut(k),
                   k.kelasTh || '',

@@ -166,11 +166,11 @@ async function kirimPerpanjangan() {
         <!-- Ringkasan batas lama dan baru (FR-K-07) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
           <div class="p-4 bg-[#F3F4F0] rounded-2xl border border-[#E2E4DD]">
-            <span class="text-[11px] font-semibold text-[#5C6159] uppercase block mb-1 font-mono">Batas Lama</span>
+            <span class="text-xs font-medium text-[#5C6159] block mb-1">Batas saat ini</span>
             <span class="font-bold text-[#151815] text-base">{{ formatTanggalIndo(batasLama) }}</span>
           </div>
           <div class="p-4 bg-[#D8EA5E]/15 rounded-2xl border border-[#D8EA5E]/40">
-            <span class="text-[11px] font-semibold text-[#3E4A08] uppercase block mb-1 font-mono">Batas Baru</span>
+            <span class="text-xs font-medium text-[#3E4A08] block mb-1">Batas baru</span>
             <span class="font-bold text-[#151815] text-base">{{ formatTanggalIndo(batasBaru) }}</span>
           </div>
         </div>

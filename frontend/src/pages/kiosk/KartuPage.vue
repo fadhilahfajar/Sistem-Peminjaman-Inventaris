@@ -63,10 +63,10 @@ function keHalamanBatal() {
       <!-- Baris Atas: Kode Pinjam Besar & Badge Status -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E4DD]">
         <div>
-          <span class="text-xs font-semibold text-[#5C6159] uppercase tracking-widest block font-mono">
-            {{ kartu.pemesanan ? 'KODE PEMESANAN' : 'KODE PEMINJAMAN' }}
+          <span class="text-xs font-medium text-[#5C6159] block">
+            {{ kartu.pemesanan ? 'Kode pemesanan' : 'Kode peminjaman' }}
           </span>
-          <span class="text-2xl md:text-3xl font-mono font-extrabold tracking-widest text-[#151815]">
+          <span class="text-2xl md:text-3xl font-mono font-bold tracking-widest text-[#151815]">
             {{ kartu.kode_pinjam }}
           </span>
         </div>
@@ -150,27 +150,27 @@ function keHalamanBatal() {
       <!-- Detail Grid Peminjam & Tanggal -->
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs md:text-sm pt-2">
         <div class="p-3 bg-[#F3F4F0] rounded-2xl border border-[#E2E4DD] space-y-0.5">
-          <span class="text-[#5C6159] font-semibold block text-[11px] uppercase font-mono">Peminjam</span>
+          <span class="text-[#5C6159] font-medium block text-xs">Peminjam</span>
           <span class="font-bold text-[#151815] block truncate">{{ kartu.nama_peminjam }}</span>
           <span class="text-[#5C6159] text-xs capitalize block">{{ kartu.tipe_peminjam }}</span>
         </div>
 
         <div class="p-3 bg-[#F3F4F0] rounded-2xl border border-[#E2E4DD] space-y-0.5">
-          <span class="text-[#5C6159] font-semibold block text-[11px] uppercase font-mono">Divisi</span>
+          <span class="text-[#5C6159] font-medium block text-xs">Divisi</span>
           <span class="font-bold text-[#151815] block truncate">{{ kartu.division?.nama || '-' }}</span>
         </div>
 
         <div class="p-3 bg-[#F3F4F0] rounded-2xl border border-[#E2E4DD] space-y-0.5">
-          <span class="text-[#5C6159] font-semibold block text-[11px] uppercase font-mono">Tanggal Pinjam</span>
+          <span class="text-[#5C6159] font-medium block text-xs">Tanggal Pinjam</span>
           <span class="font-bold text-[#151815] block">{{ formatTanggalIndo(kartu.tanggal_pinjam) }}</span>
         </div>
 
         <div class="p-3 bg-[#F3F4F0] rounded-2xl border border-[#E2E4DD] space-y-0.5">
-          <span class="text-[#5C6159] font-semibold block text-[11px] uppercase font-mono">Batas Kembali</span>
+          <span class="text-[#5C6159] font-medium block text-xs">Batas Kembali</span>
           <span class="font-bold text-[#151815] block">{{ formatTanggalIndo(kartu.batas_kembali) }}</span>
           <span
             v-if="kartu.batas_kembali_awal && kartu.batas_kembali_awal !== kartu.batas_kembali"
-            class="text-[10px] text-[#8E938A] block font-mono"
+            class="text-[11px] text-[#8E938A] block font-mono"
           >
             Awal: {{ formatTanggalIndo(kartu.batas_kembali_awal) }}
           </span>
@@ -181,7 +181,7 @@ function keHalamanBatal() {
         v-if="kartu.keperluan"
         class="p-3.5 bg-[#F3F4F0] rounded-2xl border border-[#E2E4DD] space-y-0.5 text-xs md:text-sm"
       >
-        <span class="text-[#5C6159] font-semibold block text-[11px] uppercase font-mono">Keperluan</span>
+        <span class="text-[#5C6159] font-medium block text-xs">Keperluan</span>
         <span class="font-bold text-[#151815] block whitespace-pre-line">{{ kartu.keperluan }}</span>
       </div>
 
@@ -213,7 +213,7 @@ function keHalamanBatal() {
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs md:text-sm border-collapse min-w-[550px]">
           <thead>
-            <tr class="border-b border-[#E2E4DD] text-[#5C6159] uppercase text-[11px] font-mono tracking-wider bg-[#F3F4F0]">
+            <tr class="border-b border-[#E2E4DD] text-[#5C6159] text-xs font-semibold bg-[#F3F4F0]">
               <th class="py-3 px-3">Nama Barang</th>
               <th class="py-3 px-3 text-center">Dipinjam</th>
               <th class="py-3 px-3 text-center">Menunggu</th>
@@ -326,7 +326,7 @@ function keHalamanBatal() {
           <div v-if="c.status === 'diverifikasi'" class="space-y-3 pt-1">
             <!-- Rincian Hasil Barang -->
             <div v-if="c.hasil && c.hasil.length > 0" class="space-y-1.5">
-              <span class="text-xs font-bold text-[#151815] uppercase tracking-wide block font-mono">
+              <span class="text-xs font-semibold text-[#151815] block">
                 Hasil Pemeriksaan Fisik:
               </span>
               <div class="space-y-1.5">

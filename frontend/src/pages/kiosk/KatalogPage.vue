@@ -240,8 +240,8 @@ onUnmounted(() => {
             role="listbox"
             aria-label="Pilihan Kategori"
           >
-            <div class="px-2.5 py-1 text-[11px] font-semibold text-[#8E938A] uppercase tracking-wider flex items-center justify-between">
-              <span>Daftar Kategori</span>
+            <div class="px-2.5 py-1 text-[11px] font-semibold text-[#8E938A] flex items-center justify-between">
+              <span>Daftar kategori</span>
               <span class="text-[10px] text-[#8E938A] font-mono">{{ kategoriList.length }} kategori</span>
             </div>
 
@@ -249,7 +249,7 @@ onUnmounted(() => {
             <button
               type="button"
               :class="[
-                'w-full text-left px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer select-none active:scale-[0.98]',
+                'w-full text-left px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer select-none',
                 kategoriTerpilih === null
                   ? 'bg-[#151815] text-[#D8EA5E]'
                   : 'text-[#5C6159] hover:bg-[#F3F4F0] hover:text-[#151815]',
@@ -275,7 +275,7 @@ onUnmounted(() => {
               :key="kat.id"
               type="button"
               :class="[
-                'w-full text-left px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer select-none capitalize active:scale-[0.98]',
+                'w-full text-left px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer select-none capitalize',
                 kategoriTerpilih === kat.id
                   ? 'bg-[#151815] text-[#D8EA5E]'
                   : 'text-[#5C6159] hover:bg-[#F3F4F0] hover:text-[#151815]',

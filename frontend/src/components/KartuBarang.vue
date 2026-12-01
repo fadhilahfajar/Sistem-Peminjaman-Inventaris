@@ -29,12 +29,12 @@ function onPilih() {
     :class="[
       'group relative flex flex-col justify-between rounded-2xl border p-5 transition-all duration-200 ease-out bg-white shadow-2xs',
       habis
-        ? 'border-zinc-200 bg-zinc-50/70 opacity-80'
-        : 'border-zinc-200/90 hover:border-zinc-400 hover:shadow-md hover:-translate-y-0.5',
+        ? 'border-[#E2E4DD] bg-[#F3F4F0]/60 opacity-80'
+        : 'border-[#E2E4DD] hover:border-[#8E938A] hover:shadow-xs',
     ]"
   >
     <div class="space-y-3.5">
-      <!-- Tag Kategori & Status Ketersediaan (Tanpa animasi berkedip kasar) -->
+      <!-- Tag Kategori & Status Ketersediaan -->
       <div class="flex items-center justify-between gap-2 min-w-0">
         <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F3F4F0] text-[#5C6159] text-xs font-medium max-w-[150px] truncate border border-[#E2E4DD] min-w-0">
           <svg class="w-3.5 h-3.5 text-[#8E938A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -43,7 +43,7 @@ function onPilih() {
           <span class="truncate">{{ kategoriNama || 'Tanpa Kategori' }}</span>
         </div>
 
-        <!-- Badge Ketersediaan Tenang & Terukur -->
+        <!-- Badge Ketersediaan -->
         <span
           v-if="!habis"
           class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#D8EA5E]/20 text-[#2C3600] border border-[#D8EA5E]/40 whitespace-nowrap shrink-0 tabular-nums"
@@ -68,14 +68,14 @@ function onPilih() {
           :alt="barang.nama"
           width="280"
           height="176"
-          class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          class="w-full h-full object-cover"
           loading="lazy"
         />
         <div v-else class="flex flex-col items-center justify-center text-[#8E938A] gap-1.5 py-6">
           <svg class="w-10 h-10 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
-          <span class="text-xs font-medium text-[#8E938A]">Belum ada foto barang</span>
+          <span class="text-xs font-medium text-[#8E938A]">Belum ada foto</span>
         </div>
       </div>
 
@@ -104,8 +104,7 @@ function onPilih() {
         lebar-penuh
         @click="onPilih"
       >
-        <span>Pilih Barang Ini</span>
-        <span class="text-[#151815]/70 group-hover:text-[#151815] transition-transform duration-150 group-hover:translate-x-0.5">&rarr;</span>
+        <span>Pilih Barang</span>
       </TombolBesar>
 
       <TombolBesar

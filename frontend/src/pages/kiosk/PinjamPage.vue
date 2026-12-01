@@ -489,7 +489,7 @@ onMounted(() => {
           <!-- Nama Lengkap -->
           <FormField
             id="nama_peminjam"
-            label="NAMA LENGKAP"
+            label="Nama Lengkap"
             wajib
             :galat="errors.nama_peminjam?.[0]"
           >
@@ -507,7 +507,7 @@ onMounted(() => {
           <!-- Divisi -->
           <FormField
             id="division_id"
-            label="DIVISI"
+            label="Divisi"
             wajib
             :galat="errors.division_id?.[0]"
           >
@@ -532,7 +532,7 @@ onMounted(() => {
 
           <!-- Tipe Peminjam -->
           <FormField
-            label="TIPE PEMINJAM"
+            label="Tipe Peminjam"
             wajib
             :galat="errors.tipe_peminjam?.[0]"
           >
@@ -581,9 +581,9 @@ onMounted(() => {
           <!-- Nomor WhatsApp -->
           <FormField
             id="telepon"
-            label="NOMOR WHATSAPP"
+            label="Nomor WhatsApp"
             wajib
-            bantuan="Hanya terlihat petugas IT. 8 sampai 15 digit angka; spasi, tanda hubung, dan awalan + dibuang otomatis."
+            bantuan="Hanya terlihat petugas IT. 8 sampai 15 digit angka."
             :galat="errors.telepon?.[0]"
           >
             <input
@@ -593,7 +593,7 @@ onMounted(() => {
               inputmode="tel"
               autocomplete="tel"
               maxlength="24"
-              placeholder="081234567890 atau +62 812-3456-7890"
+              placeholder="081234567890"
               :disabled="sedangKirim"
               class="w-full min-h-[44px] px-3.5 bg-[#F3F4F0] focus:bg-white border border-[#E2E4DD] rounded-xl text-sm md:text-base text-[#151815] placeholder:text-[#8E938A] focus:outline-none focus:border-[#151815] transition-all font-sans"
             >
@@ -603,7 +603,7 @@ onMounted(() => {
           <div class="sm:col-span-2">
             <FormField
               id="keperluan"
-              label="KEPERLUAN PEMINJAMAN"
+              label="Keperluan Peminjaman"
               wajib
               bantuan="Minimal 3 karakter, maksimal 255 karakter."
               :galat="errors.keperluan?.[0]"
@@ -647,9 +647,9 @@ onMounted(() => {
             </svg>
           </div>
           <div>
-            <strong class="font-bold text-[#151815]">Mode Pemesanan (Booking) Terdeteksi:</strong>
+            <strong class="font-bold text-[#151815]">Pemesanan Terjadwal</strong>
             <p class="mt-0.5 text-[#5C6159] leading-relaxed">
-              Tanggal pinjam di masa depan (<span class="font-mono font-semibold text-[#151815]">{{ form.tanggal_pinjam }}</span>). Stok barang akan langsung ditahan untuk Anda sejak permohonan ini dibuat.
+              Tanggal pinjam di masa depan (<span class="font-mono font-semibold text-[#151815]">{{ form.tanggal_pinjam }}</span>). Stok barang langsung ditahan untuk Anda sejak permohonan ini dibuat.
             </p>
           </div>
         </div>
@@ -658,7 +658,7 @@ onMounted(() => {
           <!-- Tanggal Pinjam -->
           <FormField
             id="tanggal_pinjam"
-            label="TANGGAL PINJAM"
+            label="Tanggal Pinjam"
             wajib
             :bantuan="`Bisa hari ini atau pesan hingga ${maksBookingHari} hari ke depan.`"
             :galat="errors.tanggal_pinjam?.[0]"
@@ -677,7 +677,7 @@ onMounted(() => {
           <!-- Batas Kembali -->
           <FormField
             id="batas_kembali"
-            label="BATAS KEMBALI"
+            label="Batas Kembali"
             wajib
             :bantuan="`Maksimal durasi awal ${maksDurasiAwal} hari dari tanggal pinjam.`"
             :galat="errors.batas_kembali?.[0]"

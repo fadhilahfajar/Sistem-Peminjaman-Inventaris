@@ -7,9 +7,9 @@
           IT
         </div>
         <div class="flex items-center gap-2">
-          <span class="font-medium text-[#F3F4F0] tracking-tight">Inventaris &amp; Peminjaman</span>
+          <span class="font-medium text-[#F3F4F0] tracking-tight">Inventaris IT</span>
           <span class="text-[#5C6159] hidden sm:inline">•</span>
-          <span class="text-[#8E938A] font-mono text-[11px] hidden sm:inline">Portal Admin</span>
+          <span class="text-[#8E938A] text-xs hidden sm:inline">Panel Admin</span>
         </div>
       </div>
 
@@ -20,23 +20,22 @@
         <svg class="w-3.5 h-3.5 text-[#8E938A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
         </svg>
-        <span>Mode Kiosk Peminjam</span>
+        <span>Menuju Kiosk</span>
       </router-link>
     </header>
 
-    <!-- Kontainer Utama Login (Mendukung Split View Modern) -->
+    <!-- Kontainer Utama Login (Mendukung Split View) -->
     <main class="w-full max-w-5xl mx-auto my-auto py-6">
       <RouterView />
     </main>
 
     <!-- Footer Minimalis -->
-    <footer class="w-full max-w-5xl mx-auto text-center py-2 text-[11px] font-mono text-[#8E938A] flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-[#283028] pt-4">
-      <div class="flex items-center gap-2 text-[#8E938A]">
-        <span class="inline-block w-2 h-2 rounded-full bg-[#D8EA5E] animate-pulse" aria-hidden="true"></span>
-        <span>Sistem Operasional IT Aktif</span>
+    <footer class="w-full max-w-5xl mx-auto text-xs text-[#8E938A] flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-[#283028] pt-4">
+      <div>
+        Solopos Media Group
       </div>
-      <p class="text-[#8E938A]">
-        Hak Cipta &copy; {{ new Date().getFullYear() }} Tim TI • Sesi Terproteksi Laravel Sanctum SPA
+      <p>
+        &copy; {{ new Date().getFullYear() }} Tim Teknologi Informasi
       </p>
     </footer>
   </div>

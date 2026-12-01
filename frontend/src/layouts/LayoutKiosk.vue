@@ -120,9 +120,8 @@ function apakahAktif(path) {
             <div class="text-sm md:text-base font-bold tracking-tight text-[#151815]">
               Inventaris IT
             </div>
-            <div class="text-[11px] font-medium text-[#5C6159] flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#859815] animate-pulse"></span>
-              <span>Layanan Mandiri Solopos</span>
+            <div class="text-[11px] font-medium text-[#5C6159]">
+              Layanan Mandiri Solopos
             </div>
           </div>
         </RouterLink>
@@ -138,7 +137,7 @@ function apakahAktif(path) {
             :to="item.rute"
             :aria-current="apakahAktif(item.rute) ? 'page' : undefined"
             :class="[
-              'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all duration-150 min-h-[44px] cursor-pointer select-none active:scale-[0.98] font-semibold focus-visible:outline-2 focus-visible:outline-[#151815]',
+              'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl transition-colors min-h-[44px] cursor-pointer select-none font-semibold focus-visible:outline-2 focus-visible:outline-[#151815]',
               apakahAktif(item.rute)
                 ? 'bg-white text-[#151815] shadow-xs border border-[#D5D8D0]'
                 : 'text-[#5C6159] hover:text-[#151815] hover:bg-white/50 border border-transparent',
@@ -148,7 +147,7 @@ function apakahAktif(path) {
             <span>{{ item.nama }}</span>
             <kbd
               v-if="item.shortcut"
-              class="text-[10px] font-mono px-1.5 py-0.5 rounded border border-[#D5D8D0] bg-[#F3F4F0] text-[#5C6159] leading-none shadow-3xs"
+              class="text-[10px] font-mono px-1.5 py-0.5 rounded border border-[#D5D8D0] bg-[#F3F4F0] text-[#5C6159] leading-none"
             >
               {{ item.shortcut }}
             </kbd>
@@ -160,7 +159,7 @@ function apakahAktif(path) {
           <div ref="refMenuTitikTiga" class="relative">
             <button
               type="button"
-              class="inline-flex min-h-[44px] min-w-[44px] w-11 h-11 items-center justify-center rounded-xl bg-white hover:bg-[#F3F4F0] active:bg-[#E2E4DD] border border-[#E2E4DD] text-[#151815] transition-all cursor-pointer shadow-2xs focus-visible:outline-2 focus-visible:outline-[#151815] active:scale-[0.98]"
+              class="inline-flex min-h-[44px] min-w-[44px] w-11 h-11 items-center justify-center rounded-xl bg-white hover:bg-[#F3F4F0] active:bg-[#E2E4DD] border border-[#E2E4DD] text-[#151815] transition-colors cursor-pointer shadow-2xs focus-visible:outline-2 focus-visible:outline-[#151815]"
               aria-label="Menu bantuan dan opsi layanan"
               aria-haspopup="menu"
               :aria-expanded="menuTitikTigaTerbuka"
@@ -179,15 +178,15 @@ function apakahAktif(path) {
               role="menu"
               aria-label="Menu Pilihan Kiosk"
             >
-              <div class="px-2.5 py-1 text-[11px] font-semibold text-[#8E938A] uppercase tracking-wider">
-                Menu Layanan IT
+              <div class="px-2.5 py-1 text-[11px] font-semibold text-[#8E938A]">
+                Menu layanan
               </div>
 
               <!-- Opsi 1: Panduan Layanan & FAQ -->
               <button
                 type="button"
                 role="menuitem"
-                class="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold text-[#151815] hover:bg-[#F3F4F0] transition-colors text-left cursor-pointer active:scale-[0.98]"
+                class="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold text-[#151815] hover:bg-[#F3F4F0] transition-colors text-left cursor-pointer"
                 @click="bukaBantuan('panduan')"
               >
                 <div class="w-7 h-7 rounded-lg bg-[#F3F4F0] border border-[#E2E4DD] flex items-center justify-center text-[#5C6159] shrink-0">
@@ -196,8 +195,8 @@ function apakahAktif(path) {
                   </svg>
                 </div>
                 <div class="flex-1">
-                  <div class="font-semibold text-[#151815]">Panduan Layanan & FAQ</div>
-                  <div class="text-[10px] text-[#5C6159] font-normal">SOP peminjaman & tanya jawab</div>
+                  <div class="font-semibold text-[#151815]">Panduan &amp; FAQ</div>
+                  <div class="text-[10px] text-[#5C6159] font-normal">Tata cara peminjaman &amp; pengembalian</div>
                 </div>
               </button>
 
@@ -205,7 +204,7 @@ function apakahAktif(path) {
               <button
                 type="button"
                 role="menuitem"
-                class="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold text-[#151815] hover:bg-[#F3F4F0] transition-colors text-left cursor-pointer active:scale-[0.98]"
+                class="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold text-[#151815] hover:bg-[#F3F4F0] transition-colors text-left cursor-pointer"
                 @click="bukaBantuan('lokasi')"
               >
                 <div class="w-7 h-7 rounded-lg bg-[#F3F4F0] border border-[#E2E4DD] flex items-center justify-center text-[#5C6159] shrink-0">
@@ -215,8 +214,8 @@ function apakahAktif(path) {
                   </svg>
                 </div>
                 <div class="flex-1">
-                  <div class="font-semibold text-[#151815]">Lokasi & Prosedur Serah Terima</div>
-                  <div class="text-[10px] text-[#5C6159] font-normal">Meja IT Lt. 2 & serah terima fisik</div>
+                  <div class="font-semibold text-[#151815]">Lokasi Serah Terima</div>
+                  <div class="text-[10px] text-[#5C6159] font-normal">Meja IT Lt. 2 &amp; verifikasi fisik</div>
                 </div>
               </button>
 
@@ -224,7 +223,7 @@ function apakahAktif(path) {
               <button
                 type="button"
                 role="menuitem"
-                class="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold text-[#151815] hover:bg-[#F3F4F0] transition-colors text-left cursor-pointer active:scale-[0.98]"
+                class="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold text-[#151815] hover:bg-[#F3F4F0] transition-colors text-left cursor-pointer"
                 @click="bukaBantuan('kontak')"
               >
                 <div class="w-7 h-7 rounded-lg bg-[#F3F4F0] border border-[#E2E4DD] flex items-center justify-center text-[#5C6159] shrink-0">
@@ -233,18 +232,18 @@ function apakahAktif(path) {
                   </svg>
                 </div>
                 <div class="flex-1">
-                  <div class="font-semibold text-[#151815]">Kontak Darurat Meja IT</div>
-                  <div class="text-[10px] text-[#5C6159] font-normal">Helpdesk, Ext. 204 & WhatsApp</div>
+                  <div class="font-semibold text-[#151815]">Kontak Meja IT</div>
+                  <div class="text-[10px] text-[#5C6159] font-normal">Helpdesk Ext. 204 &amp; WhatsApp</div>
                 </div>
               </button>
 
               <div class="h-px bg-[#E2E4DD] my-1"></div>
 
-              <!-- Opsi 4: Bersihkan Sesi Terminal -->
+              <!-- Opsi 4: Mulai Ulang Sesi -->
               <button
                 type="button"
                 role="menuitem"
-                class="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 transition-colors text-left cursor-pointer active:scale-[0.98]"
+                class="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 transition-colors text-left cursor-pointer"
                 @click="mulaiUlangDariMenu"
               >
                 <div class="w-7 h-7 rounded-lg bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 shrink-0">
@@ -253,8 +252,8 @@ function apakahAktif(path) {
                   </svg>
                 </div>
                 <div class="flex-1">
-                  <div class="font-semibold text-rose-700">Bersihkan Sesi Terminal</div>
-                  <div class="text-[10px] text-rose-500 font-normal">Hapus sesi form & ke beranda</div>
+                  <div class="font-semibold text-rose-700">Mulai Ulang Sesi</div>
+                  <div class="text-[10px] text-rose-500 font-normal">Hapus form &amp; kembali ke beranda</div>
                 </div>
               </button>
             </div>
@@ -381,66 +380,66 @@ function apakahAktif(path) {
           </div>
 
           <!-- Konten Tab 1: Panduan Layanan & FAQ -->
-          <div v-if="tabBantuanAktif === 'panduan'" class="space-y-3 text-xs text-zinc-600 max-h-80 overflow-y-auto pr-1">
-            <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-1">
-              <strong class="font-bold text-zinc-900 block text-xs">1. Pengajuan Peminjaman</strong>
+          <div v-if="tabBantuanAktif === 'panduan'" class="space-y-3 text-xs text-[#5C6159] max-h-80 overflow-y-auto pr-1">
+            <div class="p-3.5 rounded-2xl bg-[#F3F4F0] border border-[#E2E4DD] space-y-1">
+              <strong class="font-bold text-[#151815] block text-xs">1. Pengajuan Peminjaman</strong>
               <p>Pilih unit di menu Katalog, tentukan tanggal kembali, isi nama dan keperluan kerja, lalu simpan kode transaksi (PJM-XXXXXX) atau cetak struk.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-1">
-              <strong class="font-bold text-zinc-900 block text-xs">2. Cek & Perpanjangan</strong>
+            <div class="p-3.5 rounded-2xl bg-[#F3F4F0] border border-[#E2E4DD] space-y-1">
+              <strong class="font-bold text-[#151815] block text-xs">2. Cek & Perpanjangan</strong>
               <p>Gunakan menu Cek Status dengan memasukkan kode PJM. Anda dapat memantau batas kembali, mengajukan perpanjangan hari pinjam (+3 hari, maks 1x), atau membatalkan pesanan.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-1">
-              <strong class="font-bold text-zinc-900 block text-xs">3. Prosedur Pengembalian</strong>
+            <div class="p-3.5 rounded-2xl bg-[#F3F4F0] border border-[#E2E4DD] space-y-1">
+              <strong class="font-bold text-[#151815] block text-xs">3. Prosedur Pengembalian</strong>
               <p>Ajukan klaim pengembalian di Cek Status dengan mengisi rincian kondisi unit (baik/rusak/hilang), kemudian serahkan fisik perangkat ke Meja IT.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-1.5 text-amber-900">
-              <strong class="font-bold block text-xs flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="p-3.5 rounded-2xl bg-[#F3F4F0] border border-[#E2E4DD] space-y-1.5 text-[#151815]">
+              <strong class="font-bold block text-xs flex items-center gap-1.5 text-[#151815]">
+                <svg class="w-4 h-4 text-[#859815]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                Pertanyaan Sering Diajukan (FAQ)
+                Pertanyaan yang sering diajukan
               </strong>
-              <p class="text-[11px] leading-relaxed">
-                <strong>Lupa kode transaksi?</strong> Silakan hubungi Meja IT (Ext. 204) dengan menyebutkan nama lengkap peminjam untuk verifikasi manual oleh admin.
+              <p class="text-[11px] text-[#5C6159] leading-relaxed">
+                <strong class="text-[#151815]">Lupa kode transaksi?</strong> Silakan hubungi Meja IT (Ext. 204) dengan menyebutkan nama lengkap peminjam untuk verifikasi manual oleh admin.
               </p>
-              <p class="text-[11px] leading-relaxed">
-                <strong>Apakah perlu login akun?</strong> Kiosk IT dirancang bebas akun agar operasional peminjaman mandiri cepat dan efisien bagi seluruh staf Solopos.
+              <p class="text-[11px] text-[#5C6159] leading-relaxed">
+                <strong class="text-[#151815]">Apakah perlu akun?</strong> Kiosk IT dirancang bebas akun agar operasional peminjaman mandiri cepat dan efisien bagi seluruh staf Solopos.
               </p>
             </div>
           </div>
 
           <!-- Konten Tab 2: Lokasi & Prosedur Serah Terima -->
-          <div v-else-if="tabBantuanAktif === 'lokasi'" class="space-y-3 text-xs text-zinc-600 max-h-80 overflow-y-auto pr-1">
-            <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
-              <div class="flex items-center gap-2 text-zinc-950 font-bold text-xs">
-                <svg class="w-4 h-4 text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div v-else-if="tabBantuanAktif === 'lokasi'" class="space-y-3 text-xs text-[#5C6159] max-h-80 overflow-y-auto pr-1">
+            <div class="p-3.5 rounded-2xl bg-[#F3F4F0] border border-[#E2E4DD] space-y-1.5">
+              <div class="flex items-center gap-2 text-[#151815] font-bold text-xs">
+                <svg class="w-4 h-4 text-[#5C6159]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
                 <span>Lokasi Meja IT</span>
               </div>
               <p class="leading-relaxed">
-                Ruang Divisi Teknologi Informasi & Infrastruktur<br>
-                <strong>Gedung Solopos Media Group Lantai 2</strong> (sebelah ruang server sentral).
+                Ruang Divisi Teknologi Informasi &amp; Infrastruktur<br>
+                <strong class="text-[#151815]">Gedung Solopos Media Group Lantai 2</strong> (sebelah ruang server sentral).
               </p>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
-              <div class="flex items-center gap-2 text-zinc-950 font-bold text-xs">
-                <svg class="w-4 h-4 text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="p-3.5 rounded-2xl bg-[#F3F4F0] border border-[#E2E4DD] space-y-1.5">
+              <div class="flex items-center gap-2 text-[#151815] font-bold text-xs">
+                <svg class="w-4 h-4 text-[#5C6159]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span>Jam Layanan Meja IT</span>
               </div>
               <p class="leading-relaxed">
-                <strong>Senin - Jumat:</strong> 08.00 - 17.00 WIB (Jam Kerja Reguler)<br>
-                <strong>Darurat Liputan / Siaran:</strong> Standby 24/7 via kontak darurat IT.
+                <strong class="text-[#151815]">Senin - Jumat:</strong> 08.00 - 17.00 WIB (Jam Kerja Reguler)<br>
+                <strong class="text-[#151815]">Darurat Liputan / Siaran:</strong> Standby 24/7 via kontak darurat IT.
               </p>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
-              <strong class="font-bold text-zinc-900 block text-xs">Alur Serah Terima Fisik</strong>
+            <div class="p-3.5 rounded-2xl bg-[#F3F4F0] border border-[#E2E4DD] space-y-1.5">
+              <strong class="font-bold text-[#151815] block text-xs">Alur Serah Terima Fisik</strong>
               <ol class="list-decimal pl-4 space-y-1 text-[11px] leading-relaxed">
                 <li>Tunjukkan struk fisik atau kode PJM-XXXXXX ke petugas piket IT.</li>
                 <li>Periksa kelengkapan fisik unit (charger, kabel adaptor, baterai, layar) bersama petugas sebelum meninggalkan ruangan.</li>
@@ -450,38 +449,38 @@ function apakahAktif(path) {
           </div>
 
           <!-- Konten Tab 3: Kontak Darurat Meja IT -->
-          <div v-else class="space-y-3 text-xs text-zinc-600 max-h-80 overflow-y-auto pr-1">
-            <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
-              <div class="flex items-center gap-2 text-zinc-950 font-bold text-xs">
-                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div v-else class="space-y-3 text-xs text-[#5C6159] max-h-80 overflow-y-auto pr-1">
+            <div class="p-3.5 rounded-2xl bg-[#F3F4F0] border border-[#E2E4DD] space-y-1.5">
+              <div class="flex items-center gap-2 text-[#151815] font-bold text-xs">
+                <svg class="w-4 h-4 text-[#859815]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
                 <span>Telepon Ekstensi Internal</span>
               </div>
-              <p class="font-mono text-base font-bold text-zinc-950">Ext. 204</p>
-              <p class="text-[11px] text-zinc-500">Dapat dihubungi melalui semua pesawat telepon kantor Solopos.</p>
+              <p class="font-mono text-base font-bold text-[#151815]">Ext. 204</p>
+              <p class="text-[11px] text-[#5C6159]">Dapat dihubungi melalui semua pesawat telepon kantor Solopos.</p>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
-              <div class="flex items-center gap-2 text-zinc-950 font-bold text-xs">
-                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="p-3.5 rounded-2xl bg-[#F3F4F0] border border-[#E2E4DD] space-y-1.5">
+              <div class="flex items-center gap-2 text-[#151815] font-bold text-xs">
+                <svg class="w-4 h-4 text-[#859815]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 </svg>
                 <span>WhatsApp Meja Bantuan IT</span>
               </div>
-              <p class="font-mono text-base font-bold text-zinc-950">+62 812-3456-7890</p>
-              <p class="text-[11px] text-zinc-500">Kirim pesan kendala darurat, foto kondisi unit, atau konfirmasi serah terima di luar jam kerja.</p>
+              <p class="font-mono text-base font-bold text-[#151815]">+62 812-3456-7890</p>
+              <p class="text-[11px] text-[#5C6159]">Kirim pesan kendala darurat, foto kondisi unit, atau konfirmasi serah terima di luar jam kerja.</p>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
-              <div class="flex items-center gap-2 text-zinc-950 font-bold text-xs">
-                <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="p-3.5 rounded-2xl bg-[#F3F4F0] border border-[#E2E4DD] space-y-1.5">
+              <div class="flex items-center gap-2 text-[#151815] font-bold text-xs">
+                <svg class="w-4 h-4 text-[#859815]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
                 <span>Email Dukungan Resmi</span>
               </div>
-              <p class="font-mono text-xs font-semibold text-zinc-900">it-support@solopos.com</p>
-              <p class="text-[11px] text-zinc-500">Tim Dukungan Teknologi & Infrastruktur Digital Solopos Media Group.</p>
+              <p class="font-mono text-xs font-semibold text-[#151815]">it-support@solopos.com</p>
+              <p class="text-[11px] text-[#5C6159]">Tim Dukungan Teknologi &amp; Infrastruktur Digital Solopos Media Group.</p>
             </div>
           </div>
 
@@ -499,26 +498,26 @@ function apakahAktif(path) {
     <Teleport to="body">
       <div
         v-if="hitungMundur !== null"
-        class="fixed inset-0 z-[60] bg-zinc-950/70 backdrop-blur-xs flex items-center justify-center p-6"
+        class="fixed inset-0 z-[60] bg-[#151815]/70 backdrop-blur-xs flex items-center justify-center p-6"
         role="dialog"
         aria-modal="true"
         aria-labelledby="judul-idle"
       >
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-xl border border-zinc-200">
-          <h2 id="judul-idle" class="text-xl font-bold text-zinc-900">
-            Apakah Anda Masih di Sini?
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-xl border border-[#E2E4DD]">
+          <h2 id="judul-idle" class="text-lg font-bold text-[#151815]">
+            Sesi Tidak Aktif
           </h2>
-          <p class="text-zinc-600 text-sm">
-            Layar akan diatur ulang ke beranda dalam
-            <span class="font-extrabold text-2xl text-zinc-950 mx-1 tabular-nums font-mono">{{ hitungMundur }}</span>
-            detik untuk melindungi data Anda.
+          <p class="text-[#5C6159] text-xs leading-relaxed">
+            Layar akan kembali ke beranda dalam
+            <span class="font-bold text-xl text-[#151815] mx-1 tabular-nums font-mono">{{ hitungMundur }}</span>
+            detik bila tidak ada aktivitas lanjutan.
           </p>
           <div class="pt-2 flex flex-col gap-2">
-            <TombolBesar varian="primer" ukuran="besar" lebar-penuh @click="aturUlang">
-              Lanjutkan Penggunaan
+            <TombolBesar varian="primer" ukuran="sedang" lebar-penuh @click="aturUlang">
+              Lanjutkan Sesi
             </TombolBesar>
             <TombolBesar varian="sekunder" ukuran="sedang" lebar-penuh @click="batalkanMundur">
-              Kembali ke Beranda Sekarang
+              Kembali ke Beranda
             </TombolBesar>
           </div>
         </div>

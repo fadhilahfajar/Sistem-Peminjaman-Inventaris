@@ -167,7 +167,7 @@ async function kirimKlaim() {
       </div>
 
       <TombolBesar varian="sekunder" ukuran="sedang" @click="router.push('/cek/kartu')">
-        &larr; Kartu
+        Kembali ke Kartu
       </TombolBesar>
     </div>
 
@@ -231,7 +231,7 @@ async function kirimKlaim() {
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <span class="text-xs font-semibold text-emerald-800 block mb-1.5 font-mono">Baik</span>
+              <span class="text-xs font-semibold text-emerald-800 block mb-1.5">Kondisi Baik</span>
               <InputJumlah
                 v-model="isian[item.item_id].baik"
                 :min="0"
@@ -240,7 +240,7 @@ async function kirimKlaim() {
               />
             </div>
             <div>
-              <span class="text-xs font-semibold text-amber-800 block mb-1.5 font-mono">Rusak</span>
+              <span class="text-xs font-semibold text-amber-800 block mb-1.5">Kondisi Rusak</span>
               <InputJumlah
                 v-model="isian[item.item_id].rusak"
                 :min="0"
@@ -249,7 +249,7 @@ async function kirimKlaim() {
               />
             </div>
             <div>
-              <span class="text-xs font-semibold text-rose-800 block mb-1.5 font-mono">Hilang</span>
+              <span class="text-xs font-semibold text-rose-800 block mb-1.5">Kondisi Hilang</span>
               <InputJumlah
                 v-model="isian[item.item_id].hilang"
                 :min="0"

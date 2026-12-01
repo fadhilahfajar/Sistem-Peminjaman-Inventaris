@@ -11,14 +11,6 @@ import { formatTanggalIndo } from '@/utils/tanggal'
 const router = useRouter()
 const sesi = useSesiStore()
 
-const namaAdmin = computed(() => sesi.user?.name || 'Petugas IT')
-const salamWaktu = computed(() => {
-  const jam = new Date().getHours()
-  if (jam >= 4 && jam < 11) return 'Selamat pagi'
-  if (jam >= 11 && jam < 15) return 'Selamat siang'
-  if (jam >= 15 && jam < 18) return 'Selamat sore'
-  return 'Selamat malam'
-})
 const tanggalHariIni = computed(() => {
   const opsi = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }
   return new Intl.DateTimeFormat('id-ID', opsi).format(new Date())
@@ -47,31 +39,19 @@ function bukaDetail(baris) {
 
 <template>
   <section class="space-y-6">
-    <!-- Header Dasbor Operasional Eksekutif dengan Sambutan Personal -->
-    <div class="rounded-2xl bg-white border border-[#E2E4DD] p-5 sm:p-6 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D8EA5E]/20 text-[#2C3600] border border-[#D8EA5E]/50 text-[11px] font-mono font-medium">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#859815] animate-pulse" aria-hidden="true"></span>
-            PORTAL ADMINISTRASI IT
-          </span>
-          <span class="text-[#8E938A]">•</span>
-          <span class="text-xs text-[#5C6159] font-mono">{{ tanggalHariIni }}</span>
-        </div>
+    <!-- Header Dasbor -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E2E4DD]">
+      <div>
         <h1 class="text-xl sm:text-2xl font-bold text-[#151815] tracking-tight">
-          {{ salamWaktu }}, {{ namaAdmin }}
+          Dasbor
         </h1>
-        <p class="text-xs text-[#5C6159] max-w-2xl leading-relaxed">
-          Selamat datang di Dasbor Operasional. Pantau sirkulasi inventaris aktif, mutasi stok barang, dan pengembalian unit IT hari ini.
+        <p class="text-xs text-[#5C6159] mt-0.5">
+          Ringkasan sirkulasi inventaris dan antrean verifikasi barang IT
         </p>
       </div>
 
-      <!-- Indikator Sinkronisasi Sesi -->
-      <div class="flex items-center gap-2 self-start md:self-auto shrink-0">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F3F4F0] border border-[#E2E4DD] text-xs text-[#5C6159]">
-          <span class="w-2 h-2 rounded-full bg-[#859815]" aria-hidden="true"></span>
-          <span>Pembaruan data setiap 30 detik</span>
-        </div>
+      <div class="text-xs text-[#5C6159] font-medium self-start sm:self-auto">
+        {{ tanggalHariIni }}
       </div>
     </div>
 
@@ -110,59 +90,59 @@ function bukaDetail(baris) {
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <button
           type="button"
-          class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-[#E2E4DD] shadow-2xs hover:border-[#8E938A] hover:bg-[#F3F4F0]/60 transition-all text-left cursor-pointer group"
+          class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E2E4DD] shadow-2xs hover:border-[#8E938A] transition-colors text-left cursor-pointer group"
           @click="router.push('/admin/verifikasi')"
         >
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/70 flex items-center justify-center shrink-0">
+            <div class="w-8 h-8 rounded-lg bg-[#F3F4F0] text-[#151815] border border-[#E2E4DD] flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
             <div>
-              <p class="text-xs font-semibold text-[#151815] group-hover:text-black">Antrean Verifikasi</p>
+              <p class="text-xs font-semibold text-[#151815]">Antrean Verifikasi</p>
               <p class="text-[11px] text-[#5C6159]">Periksa klaim fisik peminjam</p>
             </div>
           </div>
-          <span class="text-[#8E938A] group-hover:text-[#151815] text-xs transition-transform group-hover:translate-x-0.5">&rarr;</span>
+          <span class="text-[#8E938A] group-hover:text-[#151815] text-xs transition-colors" aria-hidden="true">&rarr;</span>
         </button>
 
         <button
           type="button"
-          class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-[#E2E4DD] shadow-2xs hover:border-[#8E938A] hover:bg-[#F3F4F0]/60 transition-all text-left cursor-pointer group"
+          class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E2E4DD] shadow-2xs hover:border-[#8E938A] transition-colors text-left cursor-pointer group"
           @click="router.push('/admin/peminjaman')"
         >
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 border border-sky-200/70 flex items-center justify-center shrink-0">
+            <div class="w-8 h-8 rounded-lg bg-[#F3F4F0] text-[#151815] border border-[#E2E4DD] flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
             </div>
             <div>
-              <p class="text-xs font-semibold text-[#151815] group-hover:text-black">Semua Peminjaman</p>
-              <p class="text-[11px] text-[#5C6159]">Filter transaksi dan status unit</p>
+              <p class="text-xs font-semibold text-[#151815]">Semua Peminjaman</p>
+              <p class="text-[11px] text-[#5C6159]">Filter status dan riwayat</p>
             </div>
           </div>
-          <span class="text-[#8E938A] group-hover:text-[#151815] text-xs transition-transform group-hover:translate-x-0.5">&rarr;</span>
+          <span class="text-[#8E938A] group-hover:text-[#151815] text-xs transition-colors" aria-hidden="true">&rarr;</span>
         </button>
 
         <button
           type="button"
-          class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-[#E2E4DD] shadow-2xs hover:border-[#8E938A] hover:bg-[#F3F4F0]/60 transition-all text-left cursor-pointer group"
+          class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E2E4DD] shadow-2xs hover:border-[#8E938A] transition-colors text-left cursor-pointer group"
           @click="router.push('/admin/barang')"
         >
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-[#D8EA5E]/20 text-[#3E4A08] border border-[#D8EA5E]/40 flex items-center justify-center shrink-0">
+            <div class="w-8 h-8 rounded-lg bg-[#F3F4F0] text-[#151815] border border-[#E2E4DD] flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
               </svg>
             </div>
             <div>
-              <p class="text-xs font-semibold text-[#151815] group-hover:text-black">Daftar Barang IT</p>
-              <p class="text-[11px] text-[#5C6159]">Kelola stok dan barang rusak</p>
+              <p class="text-xs font-semibold text-[#151815]">Daftar Barang IT</p>
+              <p class="text-[11px] text-[#5C6159]">Kelola stok dan unit rusak</p>
             </div>
           </div>
-          <span class="text-[#8E938A] group-hover:text-[#151815] text-xs transition-transform group-hover:translate-x-0.5">&rarr;</span>
+          <span class="text-[#8E938A] group-hover:text-[#151815] text-xs transition-colors" aria-hidden="true">&rarr;</span>
         </button>
       </div>
 
@@ -180,7 +160,7 @@ function bukaDetail(baris) {
               {{ terlambat.length }} unit
             </span>
           </div>
-          <span class="text-xs text-[#5C6159]">Klik baris untuk membuka detail transaksi</span>
+          <span class="text-xs text-[#5C6159]">Klik baris untuk membuka detail</span>
         </div>
 
         <div class="rounded-2xl border border-[#E2E4DD] bg-white shadow-2xs overflow-hidden">
@@ -188,7 +168,7 @@ function bukaDetail(baris) {
             :kolom="kolom"
             :baris="terlambat"
             baris-diklik
-            pesan-kosong="Tidak ada peminjaman terlambat. Seluruh sirkulasi unit berjalan lancar."
+            pesan-kosong="Tidak ada peminjaman terlambat"
             @klik-baris="bukaDetail"
           >
             <template #cell-kode_pinjam="{ baris }">

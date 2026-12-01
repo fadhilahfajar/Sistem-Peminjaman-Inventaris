@@ -74,10 +74,10 @@ const konfigurasi = computed(() => {
 <template>
   <span
     :class="[
-      'inline-flex items-center gap-1.5 font-mono font-medium rounded border tracking-tight whitespace-nowrap select-none',
+      'inline-flex items-center gap-1.5 font-medium rounded-lg border tracking-tight whitespace-nowrap select-none',
       ukuran === 'kecil' && 'px-1.5 py-0.5 text-[11px]',
-      ukuran === 'sedang' && 'px-2 py-0.5 text-xs',
-      ukuran === 'besar' && 'px-2.5 py-1 text-xs md:text-sm',
+      ukuran === 'sedang' && 'px-2.5 py-1 text-xs',
+      ukuran === 'besar' && 'px-3 py-1.5 text-xs md:text-sm',
       konfigurasi.kelas,
     ]"
   >

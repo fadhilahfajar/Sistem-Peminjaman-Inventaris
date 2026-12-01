@@ -86,7 +86,7 @@ async function keluar() {
             <div class="text-sm font-bold text-[#F3F4F0] tracking-tight leading-tight">
               Inventaris IT
             </div>
-            <div class="text-[11px] font-mono text-[#8E938A]">
+            <div class="text-[11px] text-[#8E938A]">
               Panel Pengelola
             </div>
           </div>
@@ -96,7 +96,7 @@ async function keluar() {
       </div>
 
       <!-- Footer Info Versi Mini -->
-      <div class="px-3 pt-4 border-t border-[#283028] text-[11px] font-mono text-[#8E938A]">
+      <div class="px-3 pt-4 border-t border-[#283028] text-[11px] text-[#8E938A]">
         Solopos IT &bull; v1.0
       </div>
     </aside>
