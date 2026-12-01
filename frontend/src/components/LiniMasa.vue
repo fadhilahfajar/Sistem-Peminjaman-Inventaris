@@ -25,38 +25,38 @@ const IKON = {
     <li
       v-for="(e, i) in entri"
       :key="i"
-      class="relative pl-8"
+      class="relative pl-9"
     >
       <!-- Garis penghubung -->
       <span
         v-if="i < entri.length - 1"
-        class="absolute left-[13px] top-7 h-[calc(100%-4px)] w-[1px] bg-zinc-200"
+        class="absolute left-[13px] top-7 h-[calc(100%-4px)] w-px bg-[#E6E0D5]"
         aria-hidden="true"
       ></span>
 
-      <span class="absolute left-0 top-1 w-7 h-7 rounded-full bg-zinc-100 border border-zinc-200/80 flex items-center justify-center">
+      <span class="absolute left-0 top-0.5 w-7 h-7 rounded-lg bg-[#EFEAE1] border border-[#E6E0D5] flex items-center justify-center">
         <svg
           class="w-3.5 h-3.5"
-          :class="e.jenis === 'pembatalan' ? 'text-rose-600' : e.jenis === 'verifikasi' ? 'text-emerald-600' : 'text-zinc-600'"
+          :class="e.jenis === 'pembatalan' ? 'text-[#B9382C]' : e.jenis === 'verifikasi' ? 'text-[#2E6A4E]' : 'text-[#5E554A]'"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
           aria-hidden="true"
         >
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="IKON[e.jenis] || IKON.dibuat" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" :d="IKON[e.jenis] || IKON.dibuat" />
         </svg>
       </span>
 
       <div class="space-y-1">
-        <p class="text-xs md:text-sm font-semibold text-zinc-900">{{ e.ringkasan }}</p>
-        <p class="text-[11px] font-mono text-zinc-500">{{ formatWaktuIndo(e.waktu) }}</p>
-        <p v-if="e.keperluan" class="text-xs text-zinc-600">
-          Keperluan: <span class="font-medium text-zinc-800">{{ e.keperluan }}</span>
+        <p class="text-xs md:text-sm font-medium text-[#1F1B16]">{{ e.ringkasan }}</p>
+        <p class="text-[11px] font-mono tabular-nums text-[#7B7266]">{{ formatWaktuIndo(e.waktu) }}</p>
+        <p v-if="e.keperluan" class="text-xs text-[#5E554A]">
+          Keperluan: <span class="font-medium text-[#1F1B16]">{{ e.keperluan }}</span>
         </p>
-        <p v-if="e.catatan_peminjam" class="text-xs text-zinc-700 bg-amber-50/70 border border-amber-200 rounded-md px-2.5 py-1.5 leading-relaxed">
+        <p v-if="e.catatan_peminjam" class="text-xs text-[#5E4212] bg-[#FBF5E6] border border-[#E6D4A8] rounded-lg px-3 py-2 leading-relaxed">
           Catatan peminjam: {{ e.catatan_peminjam }}
         </p>
-        <p v-if="e.catatan_admin" class="text-xs text-zinc-700 bg-zinc-100 border border-zinc-200 rounded-md px-2.5 py-1.5 leading-relaxed">
+        <p v-if="e.catatan_admin" class="text-xs text-[#5E554A] bg-[#F7F4EE] border border-[#E6E0D5] rounded-lg px-3 py-2 leading-relaxed">
           Catatan admin: {{ e.catatan_admin }}
         </p>
       </div>

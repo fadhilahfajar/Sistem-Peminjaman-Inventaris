@@ -165,21 +165,21 @@ async function simpan() {
 
 <template>
   <section class="space-y-6 max-w-2xl">
-    <div class="flex items-center justify-between gap-4 pb-2 border-b border-slate-200">
+    <div class="flex items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
       <div>
-        <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">
+        <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">
           {{ idUbah ? 'Ubah Barang' : 'Tambah Barang' }}
         </h2>
-        <p class="text-sm text-slate-500 mt-0.5">
-          {{ idUbah ? 'Perubahan angka stok dilakukan lewat menu penyesuaian stok di daftar barang.' : 'Masukkan data dasar barang baru dan stok awal yang tersedia.' }}
+        <p class="text-sm text-[#5E554A] mt-0.5">
+          {{ idUbah ? 'Perubahan angka stok dilakukan lewat menu penyesuaian stok di daftar barang' : 'Masukkan data dasar barang baru dan stok awal yang tersedia' }}
         </p>
       </div>
-      <TombolBesar varian="sekunder" ukuran="sedang" @click="router.push('/admin/barang')">&larr; Kembali</TombolBesar>
+      <TombolBesar varian="sekunder" ukuran="sedang" @click="router.push('/admin/barang')">Kembali</TombolBesar>
     </div>
 
     <PesanGalat v-if="pesanGalat" :pesan="pesanGalat" />
 
-    <form class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5" @submit.prevent="simpan">
+    <form class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] space-y-5" @submit.prevent="simpan">
       <FormField id="b-nama" label="Nama Barang" wajib :galat="errors.nama?.[0]">
         <input
           id="b-nama"
@@ -188,38 +188,37 @@ async function simpan() {
           maxlength="150"
           placeholder="Contoh: Proyektor Epson EB-X51"
           :disabled="sedangKirim || sedangMuat"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
         >
       </FormField>
 
-      <FormField id="b-deskripsi" label="Deskripsi" bantuan="Opsional.">
+      <FormField id="b-deskripsi" label="Deskripsi" bantuan="Opsional">
         <textarea
           id="b-deskripsi"
           v-model="deskripsi"
           rows="3"
           maxlength="500"
           :disabled="sedangKirim || sedangMuat"
-          class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full px-3.5 py-2.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
         ></textarea>
       </FormField>
 
       <!-- Foto Barang -->
-      <FormField id="b-foto" label="Foto Barang" bantuan="Format JPG, PNG, atau WebP (maks. 2 MB)." :galat="errors.foto?.[0]">
+      <FormField id="b-foto" label="Foto Barang" bantuan="Format JPG, PNG, atau WebP (maksimal 2 MB)" :galat="errors.foto?.[0]">
         <div class="space-y-3">
-          <!-- Preview Foto jika ada -->
-          <div v-if="previewFoto || fotoUrlServer" class="flex items-center gap-4 p-3 bg-zinc-50 border border-zinc-200 rounded-xl">
+          <div v-if="previewFoto || fotoUrlServer" class="flex items-center gap-4 p-3 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl">
             <img
               :src="previewFoto || fotoUrlServer"
               alt="Preview Foto Barang"
-              class="w-20 h-20 object-cover rounded-lg border border-zinc-300 shadow-2xs shrink-0"
+              class="w-20 h-20 object-cover rounded-lg border border-[#E6E0D5] shrink-0"
             />
             <div class="space-y-1">
-              <p class="text-xs font-semibold text-zinc-900">
+              <p class="text-xs font-medium text-[#1F1B16]">
                 {{ previewFoto ? 'Foto baru dipilih' : 'Foto barang saat ini' }}
               </p>
               <button
                 type="button"
-                class="text-xs text-red-600 hover:text-red-700 font-medium underline cursor-pointer"
+                class="text-xs text-[#B9382C] hover:text-[#962D23] font-medium underline cursor-pointer"
                 :disabled="sedangKirim || sedangMuat"
                 @click="buangFoto"
               >
@@ -228,32 +227,31 @@ async function simpan() {
             </div>
           </div>
 
-          <!-- Input File Unggah -->
           <input
             id="b-foto"
             ref="inputBerkasRef"
             type="file"
             accept="image/jpeg,image/png,image/webp"
             :disabled="sedangKirim || sedangMuat"
-            class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-100 file:text-zinc-700 hover:file:bg-zinc-200 cursor-pointer"
+            class="block w-full text-xs text-[#5E554A] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border file:border-[#E6E0D5] file:text-xs file:font-medium file:bg-[#EFEAE1] file:text-[#1F1B16] hover:file:bg-[#E6E0D5] cursor-pointer"
             @change="onPilihFoto"
           />
         </div>
       </FormField>
 
-      <FormField id="b-kategori" label="Kategori" wajib bantuan="Hanya kategori aktif yang dapat dipilih." :galat="errors.kategori_id?.[0]">
+      <FormField id="b-kategori" label="Kategori" wajib bantuan="Hanya kategori aktif yang dapat dipilih" :galat="errors.kategori_id?.[0]">
         <select
           id="b-kategori"
           v-model="kategoriId"
           :disabled="sedangKirim || sedangMuat"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
         >
           <option value="">Pilih kategori</option>
           <option v-for="k in kategoriDaftar" :key="k.id" :value="String(k.id)">{{ k.nama }}</option>
         </select>
       </FormField>
 
-      <FormField v-if="idUbah === null" id="b-jumlah" label="Jumlah Awal" bantuan="0 sampai 100.000, bawaan 0." :galat="errors.jumlah_awal?.[0]">
+      <FormField v-if="idUbah === null" id="b-jumlah" label="Jumlah Awal" bantuan="0 sampai 100.000, bawaan 0" :galat="errors.jumlah_awal?.[0]">
         <InputJumlah id="b-jumlah" v-model="jumlahAwal" :min="0" :max="100000" :dinonaktifkan="sedangKirim || sedangMuat" />
       </FormField>
 
@@ -262,14 +260,14 @@ async function simpan() {
           v-model="bolehDiperpanjang"
           type="checkbox"
           :disabled="sedangKirim || sedangMuat"
-          class="w-5 h-5 rounded border-slate-300 text-[var(--color-aksen,#1d4ed8)] focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-4 h-4 rounded border-[#D4CCB8] accent-[#A35A18]"
         >
-        <span class="text-sm font-medium text-slate-900">Boleh diperpanjang oleh peminjam</span>
+        <span class="text-sm font-medium text-[#1F1B16]">Boleh diperpanjang oleh peminjam</span>
       </label>
 
-      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+      <div class="flex justify-end gap-2 pt-4 border-t border-[#E6E0D5]">
         <TombolBesar varian="sekunder" ukuran="sedang" :dinonaktifkan="sedangKirim" @click="router.push('/admin/barang')">Batal</TombolBesar>
-        <TombolBesar tipe="submit" varian="primer" ukuran="sedang" :memuat="sedangKirim" :dinonaktifkan="sedangKirim || sedangMuat">
+        <TombolBesar tipe="submit" varian="aksen" ukuran="sedang" :memuat="sedangKirim" :dinonaktifkan="sedangKirim || sedangMuat">
           {{ idUbah ? 'Simpan Perubahan' : 'Tambah Barang' }}
         </TombolBesar>
       </div>

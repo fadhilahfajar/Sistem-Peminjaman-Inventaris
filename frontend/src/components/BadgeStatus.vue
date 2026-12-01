@@ -24,48 +24,48 @@ const konfigurasi = computed(() => {
     case 'dipesan':
       return {
         teks: 'Dipesan',
-        kelas: 'bg-purple-50 text-purple-700 border-purple-200/80',
-        dot: 'bg-purple-500',
+        kelas: 'bg-[#F5F1F8] text-[#66487D] border-[#DDD1E6]',
+        dot: 'bg-[#7A5994]',
       }
     case 'dipinjam':
       return {
         teks: 'Dipinjam',
-        kelas: 'bg-sky-50 text-sky-700 border-sky-200/80',
-        dot: 'bg-sky-500',
+        kelas: 'bg-[#EFF4F8] text-[#2E5A7D] border-[#CBDCE8]',
+        dot: 'bg-[#3C729C]',
       }
     case 'terlambat': {
       const infoHari = props.hariTerlambat > 0 ? ` (${props.hariTerlambat} hr)` : ''
       return {
         teks: `Terlambat${infoHari}`,
-        kelas: 'bg-rose-50 text-rose-700 border-rose-200/80',
-        dot: 'bg-rose-500',
+        kelas: 'bg-[#FDF1EF] text-[#B9382C] border-[#F2CFCB]',
+        dot: 'bg-[#B9382C]',
       }
     }
     case 'menunggu_verifikasi':
     case 'menunggu verifikasi':
       return {
         teks: 'Menunggu Verifikasi',
-        kelas: 'bg-amber-50 text-amber-700 border-amber-200/80',
-        dot: 'bg-amber-500',
+        kelas: 'bg-[#FBF5E6] text-[#925E12] border-[#EBD9B2]',
+        dot: 'bg-[#B4771B]',
       }
     case 'selesai':
       return {
         teks: 'Selesai',
-        kelas: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-        dot: 'bg-emerald-500',
+        kelas: 'bg-[#EEF6F1] text-[#2F6F4E] border-[#C7E0D1]',
+        dot: 'bg-[#2F6F4E]',
       }
     case 'dibatalkan':
     case 'batal':
       return {
         teks: 'Dibatalkan',
-        kelas: 'bg-zinc-100 text-zinc-600 border-zinc-200',
-        dot: 'bg-zinc-400',
+        kelas: 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
+        dot: 'bg-[#7B7266]',
       }
     default:
       return {
         teks: props.status,
-        kelas: 'bg-zinc-100 text-zinc-700 border-zinc-200',
-        dot: 'bg-zinc-400',
+        kelas: 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
+        dot: 'bg-[#7B7266]',
       }
   }
 })
@@ -74,8 +74,8 @@ const konfigurasi = computed(() => {
 <template>
   <span
     :class="[
-      'inline-flex items-center gap-1.5 font-medium rounded-lg border tracking-tight whitespace-nowrap select-none',
-      ukuran === 'kecil' && 'px-1.5 py-0.5 text-[11px]',
+      'inline-flex items-center gap-1.5 font-medium rounded-md border whitespace-nowrap select-none tabular-nums',
+      ukuran === 'kecil' && 'px-2 py-0.5 text-xs',
       ukuran === 'sedang' && 'px-2.5 py-1 text-xs',
       ukuran === 'besar' && 'px-3 py-1.5 text-xs md:text-sm',
       konfigurasi.kelas,

@@ -188,13 +188,15 @@ async function simpanBatal() {
 
 <template>
   <section class="space-y-6 max-w-4xl">
-    <div class="flex items-center justify-between gap-4 pb-2 border-b border-slate-200">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
       <div>
-        <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">
-          {{ data?.kode_pinjam }}
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h2 class="text-xl md:text-2xl font-mono font-semibold text-[#1F1B16] tracking-tight">
+            {{ data?.kode_pinjam }}
+          </h2>
           <BadgeStatus v-if="data" :status="data.status" :hari-terlambat="Number(data.hari_terlambat) || 0" ukuran="besar" />
-        </h2>
-        <div v-if="data" class="flex flex-wrap gap-1.5 mt-1.5">
+        </div>
+        <div v-if="data && (data.lencana || []).length > 0" class="flex flex-wrap gap-1.5 mt-2">
           <BadgeLencana
             v-for="l in data.lencana || []"
             :key="l"
@@ -203,7 +205,7 @@ async function simpanBatal() {
           />
         </div>
       </div>
-      <TombolBesar varian="sekunder" ukuran="sedang" @click="router.push('/admin/peminjaman')">&larr; Daftar</TombolBesar>
+      <TombolBesar varian="sekunder" ukuran="sedang" @click="router.push('/admin/peminjaman')">Kembali ke Daftar</TombolBesar>
     </div>
 
     <PesanGalat v-if="pesanGalat" :pesan="pesanGalat" />
@@ -212,44 +214,46 @@ async function simpanBatal() {
 
     <template v-if="data">
       <!-- Identitas -->
-      <section class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-xs">
-        <h3 class="text-base font-bold text-slate-900 pb-3 mb-4 border-b border-slate-100">Identitas Peminjam</h3>
-        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
-          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Nama</dt><dd class="font-bold text-slate-900">{{ data.nama_peminjam }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Nomor WhatsApp</dt><dd class="font-bold text-slate-900">{{ data.telepon || '-' }}</dd></div>
-          <div class="flex justify-between sm:block sm:col-span-2"><dt class="text-slate-500 font-semibold">Keperluan</dt><dd class="font-bold text-slate-900 whitespace-pre-line">{{ data.keperluan || '-' }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Divisi</dt><dd class="font-bold text-slate-900">{{ data.divisi?.nama ?? '-' }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Tipe</dt><dd class="font-bold text-slate-900 capitalize">{{ data.tipe_peminjam }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Tgl Pinjam</dt><dd class="font-bold text-slate-900">{{ formatTanggalIndo(data.tanggal_pinjam) }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-slate-500 font-semibold">Batas Kembali</dt><dd class="font-bold text-slate-900">{{ formatTanggalIndo(data.batas_kembali) }} <span class="text-xs text-slate-400">(awal {{ formatTanggalIndo(data.batas_kembali_awal) }})</span></dd></div>
-          <div v-if="data.dibatalkan_pada" class="sm:col-span-2">
-            <dt class="text-slate-500 font-semibold">Dibatalkan</dt>
-            <dd class="font-bold text-red-800">{{ formatWaktuIndo(data.dibatalkan_pada) }} (Alasan: {{ data.alasan_batal }})</dd>
+      <section class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)]">
+        <h3 class="text-base font-medium text-[#1F1B16] pb-3 mb-4 border-b border-[#E6E0D5]">Identitas Peminjam</h3>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 text-sm">
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Nama</dt><dd class="font-medium text-[#1F1B16] mt-0.5">{{ data.nama_peminjam }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Nomor WhatsApp</dt><dd class="font-mono font-medium text-[#1F1B16] mt-0.5">{{ data.telepon || '-' }}</dd></div>
+          <div class="flex justify-between sm:block sm:col-span-2"><dt class="text-xs text-[#7B7266] font-medium">Keperluan</dt><dd class="font-medium text-[#1F1B16] whitespace-pre-line mt-0.5">{{ data.keperluan || '-' }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Divisi</dt><dd class="font-medium text-[#1F1B16] mt-0.5">{{ data.divisi?.nama ?? '-' }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Tipe</dt><dd class="font-medium text-[#1F1B16] capitalize mt-0.5">{{ data.tipe_peminjam }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Tgl Pinjam</dt><dd class="font-medium text-[#1F1B16] tabular-nums mt-0.5">{{ formatTanggalIndo(data.tanggal_pinjam) }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Batas Kembali</dt><dd class="font-medium text-[#1F1B16] tabular-nums mt-0.5">{{ formatTanggalIndo(data.batas_kembali) }} <span class="text-xs text-[#7B7266] font-normal">(awal {{ formatTanggalIndo(data.batas_kembali_awal) }})</span></dd></div>
+          <div v-if="data.dibatalkan_pada" class="sm:col-span-2 pt-2 border-t border-[#E6E0D5]">
+            <dt class="text-xs text-[#7B7266] font-medium">Dibatalkan</dt>
+            <dd class="font-medium text-[#B9382C] mt-0.5">{{ formatWaktuIndo(data.dibatalkan_pada) }} (Alasan: {{ data.alasan_batal }})</dd>
           </div>
         </dl>
       </section>
 
       <!-- Barang -->
-      <section class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-xs">
-        <h3 class="text-base font-bold text-slate-900 pb-3 mb-4 border-b border-slate-100">Barang ({{ data.jumlah_unit }} unit)</h3>
+      <section class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)]">
+        <h3 class="text-base font-medium text-[#1F1B16] pb-3 mb-4 border-b border-[#E6E0D5]">
+          Barang (<span class="font-mono tabular-nums">{{ data.jumlah_unit }}</span> unit)
+        </h3>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left">
             <thead>
-              <tr class="border-b border-slate-200 text-xs font-semibold text-slate-600">
-                <th class="px-2 py-2">Barang</th>
-                <th class="px-2 py-2 text-center">Dipinjam</th>
-                <th class="px-2 py-2 text-center">Menunggu</th>
-                <th class="px-2 py-2 text-center">Terverifikasi</th>
-                <th class="px-2 py-2 text-center">Sisa</th>
+              <tr class="border-b border-[#E6E0D5] text-xs font-medium text-[#7B7266]">
+                <th class="px-2 py-2.5">Barang</th>
+                <th class="px-2 py-2.5 text-center">Dipinjam</th>
+                <th class="px-2 py-2.5 text-center">Menunggu</th>
+                <th class="px-2 py-2.5 text-center">Terverifikasi</th>
+                <th class="px-2 py-2.5 text-center">Sisa</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="i in data.items" :key="i.item_id" class="border-b border-slate-100 last:border-0">
-                <td class="px-2 py-2 font-medium text-slate-900">{{ i.nama }}</td>
-                <td class="px-2 py-2 text-center tabular-nums">{{ i.qty_dipinjam }}</td>
-                <td class="px-2 py-2 text-center tabular-nums">{{ i.menunggu }}</td>
-                <td class="px-2 py-2 text-center tabular-nums">{{ i.terverifikasi }}</td>
-                <td class="px-2 py-2 text-center tabular-nums font-bold">{{ i.sisa }}</td>
+              <tr v-for="i in data.items" :key="i.item_id" class="border-b border-[#E6E0D5]/70 last:border-0">
+                <td class="px-2 py-2.5 font-medium text-[#1F1B16]">{{ i.nama }}</td>
+                <td class="px-2 py-2.5 text-center font-mono tabular-nums text-[#5E554A]">{{ i.qty_dipinjam }}</td>
+                <td class="px-2 py-2.5 text-center font-mono tabular-nums text-[#5E554A]">{{ i.menunggu }}</td>
+                <td class="px-2 py-2.5 text-center font-mono tabular-nums text-[#5E554A]">{{ i.terverifikasi }}</td>
+                <td class="px-2 py-2.5 text-center font-mono tabular-nums font-semibold text-[#1F1B16]">{{ i.sisa }}</td>
               </tr>
             </tbody>
           </table>
@@ -257,7 +261,7 @@ async function simpanBatal() {
       </section>
 
       <!-- Aksi -->
-      <section v-if="data.status !== 'dibatalkan'" class="flex flex-wrap gap-2">
+      <section v-if="data.status !== 'dibatalkan'" class="flex flex-wrap gap-2.5">
         <TombolBesar varian="sekunder" ukuran="sedang" @click="bukaKoreksi">Koreksi</TombolBesar>
         <TombolBesar varian="sekunder" ukuran="sedang" @click="bukaPerpanjang">Perpanjang</TombolBesar>
         <TombolBesar
@@ -268,37 +272,37 @@ async function simpanBatal() {
         >
           Batalkan
         </TombolBesar>
-        <p v-if="sudahPunyaKlaim" class="w-full text-xs text-slate-500">
+        <p v-if="sudahPunyaKlaim" class="w-full text-xs text-[#7B7266]">
           Pembatalan tidak tersedia karena peminjaman sudah memiliki riwayat klaim pengembalian.
         </p>
       </section>
 
       <!-- Lini masa (FR-A-06) -->
-      <section class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-xs">
-        <h3 class="text-base font-bold text-slate-900 pb-3 mb-4 border-b border-slate-100">Lini Masa</h3>
+      <section class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)]">
+        <h3 class="text-base font-medium text-[#1F1B16] pb-3 mb-4 border-b border-[#E6E0D5]">Lini Masa</h3>
         <LiniMasa :entri="data.lini_masa || []" />
       </section>
 
       <!-- Klaim -->
-      <section v-if="(data.klaim || []).length > 0" class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-        <h3 class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100">Riwayat Klaim</h3>
-        <div v-for="k in data.klaim" :key="k.id" class="rounded-xl border border-slate-200 p-4 space-y-2 text-sm">
+      <section v-if="(data.klaim || []).length > 0" class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] space-y-4">
+        <h3 class="text-base font-medium text-[#1F1B16] pb-3 border-b border-[#E6E0D5]">Riwayat Klaim</h3>
+        <div v-for="k in data.klaim" :key="k.id" class="rounded-xl bg-[#F7F4EE] border border-[#E6E0D5] p-4 space-y-2.5 text-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-mono font-bold text-slate-900">{{ k.kode_klaim }}</span>
+            <span class="font-mono font-semibold text-[#1F1B16]">{{ k.kode_klaim }}</span>
             <BadgeStatus :status="k.status === 'menunggu' ? 'menunggu_verifikasi' : 'selesai'" ukuran="kecil" />
           </div>
-          <p class="text-xs text-slate-500">
+          <p class="text-xs text-[#5E554A]">
             Diklaim {{ formatWaktuIndo(k.diklaim_pada) }}
             <template v-if="Number(k.hari_terlambat) > 0"> &middot; terlambat {{ k.hari_terlambat }} hari saat klaim</template>
             <template v-if="k.diverifikasi_pada"> &middot; diverifikasi {{ formatWaktuIndo(k.diverifikasi_pada) }} oleh {{ k.verifikator?.nama ?? '-' }}</template>
           </p>
-          <p v-if="k.catatan_peminjam" class="text-xs bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 text-slate-700">
-            Catatan peminjam: {{ k.catatan_peminjam }}
+          <p v-if="k.catatan_peminjam" class="text-xs bg-[#FBF5E6] border border-[#E6D4A8] rounded-lg px-3 py-2 text-[#5E554A]">
+            <span class="font-medium text-[#8A5A0A]">Catatan peminjam:</span> {{ k.catatan_peminjam }}
           </p>
-          <p v-if="k.catatan_admin" class="text-xs bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5 text-slate-700">
-            Catatan admin: {{ k.catatan_admin }}
+          <p v-if="k.catatan_admin" class="text-xs bg-[#EFEAE1] border border-[#E6E0D5] rounded-lg px-3 py-2 text-[#1F1B16]">
+            <span class="font-medium text-[#5E554A]">Catatan admin:</span> {{ k.catatan_admin }}
           </p>
-          <ul class="text-xs text-slate-600 list-disc pl-4">
+          <ul class="text-xs text-[#5E554A] list-disc pl-4 space-y-0.5">
             <li v-for="l in k.lines" :key="l.line_id">
               {{ l.nama }}: dilaporkan {{ l.kondisi_dilaporkan }} {{ l.qty }} unit
               <template v-if="l.hasil">; hasil: baik {{ l.hasil.qty_baik }}, rusak {{ l.hasil.qty_rusak }}, hilang {{ l.hasil.qty_hilang }}, ditolak {{ l.hasil.qty_ditolak }}</template>
@@ -311,51 +315,51 @@ async function simpanBatal() {
     <!-- Modal koreksi -->
     <div
       v-if="modalKoreksi"
-      class="fixed inset-0 z-50 bg-slate-900/50 flex items-start md:items-center justify-center p-4 overflow-y-auto"
+      class="fixed inset-0 z-50 bg-[#191613]/60 backdrop-blur-xs flex items-start md:items-center justify-center p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
     >
-      <div class="bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">Koreksi Peminjaman</h3>
+      <div class="bg-[#FDFBF7] rounded-2xl p-6 max-w-lg w-full shadow-[0_16px_48px_rgba(25,22,19,0.2)] border border-[#E6E0D5] space-y-4">
+        <h3 class="text-lg font-medium text-[#1F1B16]">Koreksi Peminjaman</h3>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField id="k-nama" label="Nama Peminjam" wajib :galat="errors.nama_peminjam?.[0]">
-            <input id="k-nama" v-model="formKoreksi.nama_peminjam" type="text" class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]">
+            <input id="k-nama" v-model="formKoreksi.nama_peminjam" type="text" class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15">
           </FormField>
 
           <FormField id="k-telp" label="Telepon">
-            <input id="k-telp" v-model="formKoreksi.telepon" type="tel" class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]">
+            <input id="k-telp" v-model="formKoreksi.telepon" type="tel" class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15">
           </FormField>
 
           <FormField id="k-tgl" label="Tanggal Pinjam" :galat="errors.tanggal_pinjam?.[0]">
-            <input id="k-tgl" v-model="formKoreksi.tanggal_pinjam" type="date" class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]">
+            <input id="k-tgl" v-model="formKoreksi.tanggal_pinjam" type="date" class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15">
           </FormField>
 
           <FormField id="k-batas" label="Batas Kembali" :galat="errors.batas_kembali?.[0]">
-            <input id="k-batas" v-model="formKoreksi.batas_kembali" type="date" class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]">
+            <input id="k-batas" v-model="formKoreksi.batas_kembali" type="date" class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15">
           </FormField>
         </div>
 
-        <FormField id="k-alasan" label="Alasan Koreksi" wajib bantuan="Wajib diisi dan akan dicatat pada riwayat audit." :galat="errors.alasan?.[0]">
-          <input id="k-alasan" v-model="formKoreksi.alasan" type="text" maxlength="500" class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]">
+        <FormField id="k-alasan" label="Alasan Koreksi" wajib bantuan="Wajib diisi dan dicatat pada riwayat audit" :galat="errors.alasan?.[0]">
+          <input id="k-alasan" v-model="formKoreksi.alasan" type="text" maxlength="500" class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15">
         </FormField>
 
-        <div class="space-y-2">
-          <p class="text-xs font-semibold text-slate-700">Jumlah per barang</p>
+        <div class="space-y-2.5 pt-2 border-t border-[#E6E0D5]">
+          <p class="text-xs font-medium text-[#5E554A]">Jumlah per barang</p>
           <div
             v-for="i in data.items"
             :key="i.item_id"
             class="flex items-center justify-between gap-3"
           >
-            <span class="text-sm font-medium text-slate-900">{{ i.nama }}</span>
+            <span class="text-sm font-medium text-[#1F1B16]">{{ i.nama }}</span>
             <InputJumlah v-model="qtyKoreksi[i.item_id]" :min="1" :max="999" :dinonaktifkan="sedangKirim" />
           </div>
-          <p v-if="errors.items?.[0]" class="text-xs font-semibold text-red-600">{{ errors.items[0] }}</p>
+          <p v-if="errors.items?.[0]" class="text-xs font-medium text-[#B9382C]">{{ errors.items[0] }}</p>
         </div>
 
-        <div class="flex justify-end gap-2">
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#E6E0D5]">
           <TombolBesar varian="sekunder" ukuran="sedang" @click="modalKoreksi = false">Batal</TombolBesar>
-          <TombolBesar varian="primer" ukuran="sedang" :memuat="sedangKirim" @click="simpanKoreksi">Simpan Koreksi</TombolBesar>
+          <TombolBesar varian="aksen" ukuran="sedang" :memuat="sedangKirim" @click="simpanKoreksi">Simpan Koreksi</TombolBesar>
         </div>
       </div>
     </div>
@@ -363,24 +367,24 @@ async function simpanBatal() {
     <!-- Modal perpanjang -->
     <div
       v-if="modalPerpanjang"
-      class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 bg-[#191613]/60 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">Perpanjang Batas Kembali</h3>
+      <div class="bg-[#FDFBF7] rounded-2xl p-6 max-w-md w-full shadow-[0_16px_48px_rgba(25,22,19,0.2)] border border-[#E6E0D5] space-y-4">
+        <h3 class="text-lg font-medium text-[#1F1B16]">Perpanjang Batas Kembali</h3>
 
-        <FormField id="p-hari" label="Tambahan Hari" wajib bantuan="Jumlah hari perpanjangan durasi pinjam.">
+        <FormField id="p-hari" label="Tambahan Hari" wajib bantuan="Jumlah hari perpanjangan durasi pinjam">
           <InputJumlah id="p-hari" v-model="formPerpanjang.tambahan_hari" :min="1" :max="365" />
         </FormField>
 
         <FormField id="p-alasan" label="Alasan" wajib :galat="errors.alasan?.[0]">
-          <input id="p-alasan" v-model="formPerpanjang.alasan" type="text" maxlength="500" class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]">
+          <input id="p-alasan" v-model="formPerpanjang.alasan" type="text" maxlength="500" class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15">
         </FormField>
 
-        <div class="flex justify-end gap-2">
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#E6E0D5]">
           <TombolBesar varian="sekunder" ukuran="sedang" @click="modalPerpanjang = false">Batal</TombolBesar>
-          <TombolBesar varian="primer" ukuran="sedang" :memuat="sedangKirim" @click="simpanPerpanjang">Perpanjang</TombolBesar>
+          <TombolBesar varian="aksen" ukuran="sedang" :memuat="sedangKirim" @click="simpanPerpanjang">Perpanjang</TombolBesar>
         </div>
       </div>
     </div>
@@ -398,7 +402,7 @@ async function simpanBatal() {
       @konfirmasi="simpanBatal"
     >
       <FormField id="b-alasan" label="Alasan Pembatalan" wajib :galat="errors.alasan?.[0]">
-        <input id="b-alasan" v-model="formBatal.alasan" type="text" maxlength="500" class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]">
+        <input id="b-alasan" v-model="formBatal.alasan" type="text" maxlength="500" class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15">
       </FormField>
     </ModalKonfirmasi>
   </section>

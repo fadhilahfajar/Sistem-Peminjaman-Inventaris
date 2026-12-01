@@ -156,12 +156,12 @@ async function kirimKlaim() {
 <template>
   <div v-if="kartu" class="space-y-6 max-w-3xl mx-auto py-2">
     <!-- Header -->
-    <div class="flex items-center justify-between gap-4 pb-2 border-b border-[#E2E4DD]">
+    <div class="flex items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
       <div>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-[#151815] tracking-tight">
+        <h2 class="text-2xl md:text-3xl font-medium text-[#1F1B16]">
           Klaim Pengembalian Barang
         </h2>
-        <p class="text-xs md:text-sm text-[#5C6159] mt-0.5">
+        <p class="text-xs md:text-sm text-[#5E554A] mt-0.5 font-mono tabular-nums">
           Kode {{ kartu.kode_pinjam }} &middot; Batas kembali {{ formatTanggalIndo(kartu.batas_kembali) }}
         </p>
       </div>
@@ -174,9 +174,9 @@ async function kirimKlaim() {
     <!-- Banner terlambat -->
     <div
       v-if="kartu.hitung_mundur?.hari_terlambat > 0"
-      class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-950 text-sm shadow-2xs"
+      class="p-4 rounded-xl bg-[#FDF1EF] border border-[#EBCAC5] text-[#8E2A21] text-sm"
     >
-      <strong>Terlambat {{ kartu.hitung_mundur.hari_terlambat }} hari.</strong>
+      <strong class="font-medium text-[#B9382C] tabular-nums">Terlambat {{ kartu.hitung_mundur.hari_terlambat }} hari.</strong>
       Jumlah hari keterlambatan akan dicatat pada pengajuan klaim pengembalian ini.
     </div>
 
@@ -186,35 +186,35 @@ async function kirimKlaim() {
     <!-- Aksi tidak berlaku -->
     <div
       v-if="!bolehKlaim"
-      class="p-4 rounded-2xl bg-amber-50 border border-amber-200/90 text-amber-950 text-sm shadow-2xs"
+      class="p-4 rounded-xl bg-[#FBF5E6] border border-[#E6D4A8] text-[#5E4212] text-sm"
     >
-      <strong>Klaim tidak dapat diajukan:</strong> {{ alasanTidakBoleh }}
+      <strong class="font-medium text-[#1F1B16]">Klaim tidak dapat diajukan:</strong> {{ alasanTidakBoleh }}
     </div>
 
     <form v-else class="space-y-6" @submit.prevent="bukaKonfirmasi">
       <!-- Galat umum isian -->
-      <p v-if="errors.umum" class="text-sm font-semibold text-rose-600">
+      <p v-if="errors.umum" class="text-sm font-medium text-[#B9382C]">
         {{ errors.umum }}
       </p>
 
-      <!-- Daftar barang (FR-K-05: per barang Baik, Rusak, Hilang, total ≤ sisa) -->
-      <section class="bg-white p-5 md:p-6 rounded-3xl border border-[#E2E4DD] shadow-2xs space-y-4">
-        <div class="pb-3 border-b border-[#E2E4DD]">
-          <h3 class="text-lg md:text-xl font-bold text-[#151815]">Barang yang Masih Dipinjam</h3>
-          <p class="text-xs md:text-sm text-[#5C6159]">
-            Tentukan jumlah unit per kondisi: baik, rusak, atau hilang. Total tidak boleh melebihi sisa.
+      <!-- Daftar barang -->
+      <section class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] space-y-4">
+        <div class="pb-3 border-b border-[#E6E0D5]">
+          <h3 class="text-lg md:text-xl font-medium text-[#1F1B16]">Barang yang Masih Dipinjam</h3>
+          <p class="text-xs md:text-sm text-[#5E554A] mt-0.5">
+            Tentukan jumlah unit per kondisi: baik, rusak, atau hilang (total tidak melebihi sisa)
           </p>
         </div>
 
         <div
           v-for="item in barangSisa"
           :key="item.item_id"
-          class="rounded-2xl border border-[#E2E4DD] p-4 space-y-3 bg-[#F3F4F0]/40"
-          :class="errors[`item_${item.item_id}`] ? 'border-rose-300 bg-rose-50/40' : ''"
+          class="rounded-xl border border-[#E6E0D5] p-4 space-y-3 bg-[#F7F4EE]/70"
+          :class="errors[`item_${item.item_id}`] ? 'border-[#EBCAC5] bg-[#FDF1EF]/60' : ''"
         >
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span class="font-bold text-[#151815]">{{ item.nama }}</span>
-            <span class="text-xs font-semibold text-[#5C6159] font-mono">
+            <span class="font-medium text-[#1F1B16]">{{ item.nama }}</span>
+            <span class="text-xs font-medium text-[#5E554A] font-mono tabular-nums">
               Sisa: {{ item.sisa }} unit
               <template v-if="item.qty_dipinjam > item.sisa">
                 (dipinjam {{ item.qty_dipinjam }})
@@ -224,14 +224,14 @@ async function kirimKlaim() {
 
           <p
             v-if="errors[`item_${item.item_id}`]"
-            class="text-xs font-semibold text-rose-600"
+            class="text-xs font-medium text-[#B9382C]"
           >
             {{ errors[`item_${item.item_id}`] }}
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <span class="text-xs font-semibold text-emerald-800 block mb-1.5">Kondisi Baik</span>
+              <span class="text-xs font-medium text-[#2E6A4E] block mb-1.5">Kondisi Baik</span>
               <InputJumlah
                 v-model="isian[item.item_id].baik"
                 :min="0"
@@ -240,7 +240,7 @@ async function kirimKlaim() {
               />
             </div>
             <div>
-              <span class="text-xs font-semibold text-amber-800 block mb-1.5">Kondisi Rusak</span>
+              <span class="text-xs font-medium text-[#8A5A0A] block mb-1.5">Kondisi Rusak</span>
               <InputJumlah
                 v-model="isian[item.item_id].rusak"
                 :min="0"
@@ -249,7 +249,7 @@ async function kirimKlaim() {
               />
             </div>
             <div>
-              <span class="text-xs font-semibold text-rose-800 block mb-1.5">Kondisi Hilang</span>
+              <span class="text-xs font-medium text-[#B9382C] block mb-1.5">Kondisi Hilang</span>
               <InputJumlah
                 v-model="isian[item.item_id].hilang"
                 :min="0"
@@ -261,23 +261,23 @@ async function kirimKlaim() {
         </div>
 
         <!-- Ringkasan -->
-        <div class="pt-3 border-t border-[#E2E4DD] flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-[#5C6159]">
-          <span>
+        <div class="pt-3 border-t border-[#E6E0D5] flex flex-wrap items-center justify-between gap-2 text-sm text-[#5E554A]">
+          <span class="font-mono tabular-nums text-xs md:text-sm">
             Total dilaporkan:
-            <span class="text-emerald-800">{{ totalBaik }} baik</span>,
-            <span class="text-amber-800">{{ totalRusak }} rusak</span>,
-            <span class="text-rose-800">{{ totalHilang }} hilang</span>
+            <span class="text-[#2E6A4E] font-medium">{{ totalBaik }} baik</span>,
+            <span class="text-[#8A5A0A] font-medium">{{ totalRusak }} rusak</span>,
+            <span class="text-[#B9382C] font-medium">{{ totalHilang }} hilang</span>
           </span>
-          <span class="text-[#151815] font-bold font-mono">{{ totalSemua }} unit</span>
+          <span class="text-[#1F1B16] font-medium font-mono tabular-nums">{{ totalSemua }} unit</span>
         </div>
       </section>
 
       <!-- Catatan opsional -->
-      <section class="bg-white p-5 md:p-6 rounded-3xl border border-[#E2E4DD] shadow-2xs">
+      <section class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)]">
         <FormField
           id="catatan"
           label="Catatan (Opsional)"
-          bantuan="Jelaskan kondisi barang bila perlu. Maksimal 500 karakter."
+          bantuan="Jelaskan kondisi barang bila perlu, maksimal 500 karakter"
           :galat="errors.catatan"
         >
           <textarea
@@ -285,9 +285,9 @@ async function kirimKlaim() {
             v-model="catatan"
             rows="3"
             maxlength="500"
-            placeholder="Contoh: Adaptor tidak ikut dikembalikan karena dipakai rapat."
+            placeholder="Contoh: Adaptor tidak ikut dikembalikan karena dipakai rapat"
             :disabled="sedangKirim"
-            class="w-full px-3.5 py-3 bg-[#F3F4F0] focus:bg-white border border-[#E2E4DD] rounded-xl text-sm md:text-base text-[#151815] placeholder:text-[#8E938A] focus:outline-none focus:border-[#151815] transition-colors font-sans"
+            class="w-full px-4 py-3 bg-[#F7F4EE] focus:bg-[#FDFBF7] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:outline-none focus:border-[#A35A18] focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] font-sans"
           ></textarea>
         </FormField>
       </section>
@@ -324,13 +324,13 @@ async function kirimKlaim() {
       :pesan="`Melaporkan ${totalSemua} unit: ${totalBaik} baik, ${totalRusak} rusak, ${totalHilang} hilang. Lanjutkan?`"
       teks-batal="Periksa Lagi"
       teks-konfirmasi="Ya, Ajukan Klaim"
-      varian-konfirmasi="aksen"
+      varian-konfirmasi="primer"
       :memuat="sedangKirim"
       @update:terbuka="modalTerbuka = $event"
       @konfirmasi="kirimKlaim"
     >
-      <div class="text-xs text-[#5C6159] bg-[#F3F4F0] p-3 rounded-xl border border-[#E2E4DD] leading-relaxed">
-        Setelah dikirim, status unit berubah menjadi <strong class="text-[#151815]">Menunggu Verifikasi</strong>.
+      <div class="text-xs text-[#5E554A] bg-[#F7F4EE] p-3.5 rounded-xl border border-[#E6E0D5] leading-relaxed">
+        Setelah dikirim, status unit berubah menjadi <strong class="font-medium text-[#1F1B16]">Menunggu Verifikasi</strong>.
         Serahkan barang fisik ke petugas IT untuk diperiksa.
       </div>
     </ModalKonfirmasi>

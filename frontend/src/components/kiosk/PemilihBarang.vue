@@ -97,49 +97,49 @@ onUnmounted(() => {
   <Teleport to="body">
     <div
       v-if="terbuka"
-      class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#151815]/70 backdrop-blur-xs"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#191613]/60 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       :aria-labelledby="`${dialogId}-judul`"
       :aria-describedby="`${dialogId}-keterangan`"
     >
-      <div class="w-full max-w-2xl max-h-[92vh] bg-white rounded-2xl shadow-2xl border border-[#E2E4DD] flex flex-col overflow-hidden">
-        <div class="px-5 pt-5 pb-4 border-b border-[#E2E4DD]">
-          <h2 :id="`${dialogId}-judul`" class="text-xl md:text-2xl font-bold text-[#151815]">
+      <div class="w-full max-w-2xl max-h-[92vh] bg-[#FDFBF7] rounded-2xl shadow-[0_16px_48px_rgba(25,22,19,0.22)] border border-[#E6E0D5] flex flex-col overflow-hidden">
+        <div class="px-6 pt-6 pb-4 border-b border-[#E6E0D5]">
+          <h2 :id="`${dialogId}-judul`" class="text-xl font-medium text-[#1F1B16]">
             Pilih Barang Inventaris
           </h2>
-          <p class="text-sm text-[#5C6159] mt-1">
-            Pilih beberapa barang sekaligus. Jumlah tiap barang diatur di formulir.
+          <p class="text-sm text-[#5E554A] mt-1">
+            Pilih beberapa barang sekaligus, lalu atur jumlah tiap unit di formulir
           </p>
         </div>
 
-        <div class="px-5 pt-4">
+        <div class="px-6 pt-4">
           <label :for="`${dialogId}-cari`" class="sr-only">Cari nama barang</label>
           <input
             :id="`${dialogId}-cari`"
             ref="inputCari"
             v-model="cari"
             type="text"
-            placeholder="Ketik nama barang..."
-            class="w-full min-h-[44px] px-3.5 bg-[#F3F4F0] border border-[#E2E4DD] rounded-xl text-sm md:text-base text-[#151815] placeholder:text-[#8E938A] focus:bg-white focus:outline-none focus:border-[#151815] transition-all"
+            placeholder="Cari nama barang"
+            class="w-full min-h-[44px] px-4 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm md:text-base text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:outline-none focus:border-[#A35A18] focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
         </div>
 
-        <div class="px-5 py-3 flex-1 min-h-0 overflow-y-auto max-h-[min(52vh,420px)] space-y-2">
+        <div class="px-6 py-4 flex-1 min-h-0 overflow-y-auto max-h-[min(52vh,420px)] space-y-2">
           <div
             v-for="b in daftarTampil"
             :key="b.id"
             :class="[
-              'rounded-xl border border-[#E2E4DD] border-l-4 p-3 flex items-center justify-between gap-3 min-h-[64px] transition-colors',
+              'rounded-xl border border-[#E6E0D5] border-l-[3px] p-3 flex items-center justify-between gap-3 min-h-[64px] transition-[background-color,border-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
               apakahDipilih(b)
-                ? 'border-l-[#151815] bg-[#F3F4F0]'
-                : 'border-l-transparent bg-white',
-              status(b) !== 'tersedia' && 'bg-[#F3F4F0]/60 opacity-80',
+                ? 'border-l-[#A35A18] bg-[#F6E9D8]/45'
+                : 'border-l-transparent bg-[#FDFBF7] hover:bg-[#F7F4EE]/70',
+              status(b) !== 'tersedia' && 'bg-[#EFEAE1]/55 opacity-80',
             ]"
           >
             <div class="flex items-center gap-3 min-w-0">
               <!-- Thumbnail Foto Barang -->
-              <div class="w-12 h-12 rounded-lg overflow-hidden bg-[#F3F4F0] border border-[#E2E4DD] shrink-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-lg overflow-hidden bg-[#EFEAE1] border border-[#E6E0D5] shrink-0 flex items-center justify-center">
                 <img
                   v-if="b.foto_url"
                   :src="b.foto_url"
@@ -149,18 +149,18 @@ onUnmounted(() => {
                   class="w-full h-full object-cover"
                   loading="lazy"
                 />
-                <svg v-else class="w-5 h-5 text-[#8E938A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg v-else class="w-5 h-5 text-[#7B7266]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </div>
 
               <div class="min-w-0">
-                <p class="font-bold text-[#151815] text-sm md:text-base truncate">
+                <p class="font-medium text-[#1F1B16] text-sm md:text-base truncate">
                   {{ b.nama }}
                 </p>
                 <p
-                  class="text-xs font-semibold"
-                  :class="status(b) === 'habis' ? 'text-rose-600' : 'text-[#3E4A08]'"
+                  class="text-xs font-mono tabular-nums mt-0.5"
+                  :class="status(b) === 'habis' ? 'text-[#B9382C]' : 'text-[#2E6A4E]'"
                 >
                   {{ status(b) === 'habis' ? 'Stok habis' : `Tersedia ${b.tersedia} unit` }}
                 </p>
@@ -172,40 +172,40 @@ onUnmounted(() => {
               type="button"
               :aria-pressed="apakahDipilih(b) ? 'true' : 'false'"
               :class="[
-                'shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl border text-sm font-bold cursor-pointer select-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2',
+                'shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl border text-sm font-medium cursor-pointer select-none transition-[background-color,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A35A18]',
                 apakahDipilih(b)
-                  ? 'border-[#151815] bg-[#151815] text-[#D8EA5E] focus-visible:outline-[#151815]'
-                  : 'border-[#E2E4DD] bg-white text-[#151815] hover:bg-[#F3F4F0] focus-visible:outline-[#151815]',
+                  ? 'border-[#A35A18] bg-[#A35A18] text-[#FDFBF7]'
+                  : 'border-[#E6E0D5] bg-[#FDFBF7] text-[#1F1B16] hover:bg-[#EFEAE1] hover:border-[#D6CEC1]',
               ]"
               @click="pilih(b)"
             >
               <svg
                 v-if="apakahDipilih(b)"
-                class="w-4 h-4 shrink-0 text-[#D8EA5E]"
+                class="w-4 h-4 shrink-0 text-[#FDFBF7]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
               </svg>
               <span>{{ apakahDipilih(b) ? 'Dipilih' : '+ Pilih' }}</span>
             </button>
 
             <span
               v-else
-              class="shrink-0 inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm font-bold"
-              :class="status(b) === 'form' ? 'text-[#5C6159]' : 'text-[#8E938A]'"
+              class="shrink-0 inline-flex items-center gap-1.5 min-h-[44px] px-3 text-xs md:text-sm font-medium"
+              :class="status(b) === 'form' ? 'text-[#5E554A]' : 'text-[#7B7266]'"
             >
               <svg
                 v-if="status(b) === 'form'"
-                class="w-4 h-4 shrink-0"
+                class="w-4 h-4 shrink-0 text-[#A35A18]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
               </svg>
               <span>{{ status(b) === 'form' ? 'Sudah di formulir' : 'Habis' }}</span>
             </span>
@@ -213,23 +213,23 @@ onUnmounted(() => {
 
           <p
             v-if="daftarTampil.length === 0"
-            class="text-sm text-[#5C6159] text-center py-6"
+            class="text-sm text-[#5E554A] text-center py-8"
           >
-            Tidak ada barang yang cocok dengan pencarian.
+            Tidak ada barang yang cocok dengan pencarian
           </p>
         </div>
 
-        <div class="px-5 py-3">
+        <div class="px-6 py-3 bg-[#F7F4EE]/70 border-t border-[#E6E0D5]">
           <p
             :id="`${dialogId}-keterangan`"
             aria-live="polite"
-            class="text-sm md:text-base text-[#5C6159] min-h-[40px]"
+            class="text-sm text-[#5E554A] min-h-[24px]"
           >
             {{ keterangan }}
           </p>
         </div>
 
-        <div class="sticky bottom-0 px-5 py-4 border-t border-[#E2E4DD] bg-white flex flex-col-reverse sm:flex-row gap-3 sm:justify-end">
+        <div class="sticky bottom-0 px-6 py-4 border-t border-[#E6E0D5] bg-[#FDFBF7] flex flex-col-reverse sm:flex-row gap-3 sm:justify-end">
           <TombolBesar
             varian="sekunder"
             ukuran="sedang"
@@ -240,7 +240,7 @@ onUnmounted(() => {
             Tutup
           </TombolBesar>
           <TombolBesar
-            varian="primer"
+            varian="aksen"
             ukuran="sedang"
             lebar-penuh
             class="sm:w-auto"

@@ -31,17 +31,17 @@ function selesai() {
   <div v-if="dataPerpanjang" class="space-y-6 max-w-2xl mx-auto py-4">
     <!-- Header Sukses (sembunyi saat cetak) -->
     <div class="print:hidden text-center space-y-2">
-      <div class="w-16 h-16 bg-[#D8EA5E]/20 text-[#151815] border border-[#D8EA5E]/40 rounded-full flex items-center justify-center mx-auto mb-3 shadow-2xs">
-        <svg class="w-8 h-8 text-[#151815]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+      <div class="w-14 h-14 bg-[#EDF5F0] text-[#2E6A4E] border border-[#CFE2D7] rounded-2xl flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6 text-[#2E6A4E]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
         </svg>
       </div>
 
-      <h2 class="text-2xl md:text-3xl font-extrabold text-[#151815] tracking-tight">
-        Perpanjangan Berhasil!
+      <h2 class="text-2xl md:text-3xl font-medium text-[#1F1B16]">
+        Perpanjangan Berhasil
       </h2>
-      <p class="text-[#5C6159] text-base">
-        Batas kembali bergeser {{ dataPerpanjang.tambahan_hari }} hari lebih lama.
+      <p class="text-[#5E554A] text-sm md:text-base">
+        Batas kembali bergeser {{ dataPerpanjang.tambahan_hari }} hari lebih lama
       </p>
     </div>
 

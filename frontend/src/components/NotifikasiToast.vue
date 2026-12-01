@@ -54,12 +54,12 @@ onUnmounted(() => {
     <Transition name="toast">
       <div
         v-if="terbuka"
-        class="fixed bottom-6 right-6 z-50 max-w-sm w-full p-3.5 rounded-xl shadow-xl border flex items-center justify-between gap-3 bg-white"
+        class="fixed bottom-6 right-6 z-50 max-w-sm w-full p-4 rounded-xl shadow-[0_12px_32px_rgba(25,22,19,0.14)] border flex items-center justify-between gap-3 bg-[#FDFBF7] text-[#1F1B16]"
         :class="[
-          tipe === 'sukses' && 'border-emerald-500/40 text-zinc-900',
-          tipe === 'galat' && 'border-rose-500/40 text-zinc-900',
-          tipe === 'peringatan' && 'border-amber-500/40 text-zinc-900',
-          tipe === 'info' && 'border-zinc-300 text-zinc-900',
+          tipe === 'sukses' && 'border-[#CFE2D7]',
+          tipe === 'galat' && 'border-[#EBCAC5]',
+          tipe === 'peringatan' && 'border-[#E6D4A8]',
+          tipe === 'info' && 'border-[#E6E0D5]',
         ]"
         role="status"
         aria-live="polite"
@@ -68,41 +68,41 @@ onUnmounted(() => {
           <!-- Ikon Sukses -->
           <div
             v-if="tipe === 'sukses'"
-            class="w-6 h-6 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200/70 flex items-center justify-center shrink-0"
+            class="w-7 h-7 rounded-lg bg-[#EDF5F0] text-[#2E6A4E] border border-[#CFE2D7] flex items-center justify-center shrink-0"
           >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
             </svg>
           </div>
 
           <!-- Ikon Galat -->
           <div
             v-else-if="tipe === 'galat'"
-            class="w-6 h-6 rounded-full bg-rose-50 text-rose-600 border border-rose-200/70 flex items-center justify-center shrink-0"
+            class="w-7 h-7 rounded-lg bg-[#FDF1EF] text-[#B9382C] border border-[#EBCAC5] flex items-center justify-center shrink-0"
           >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </div>
 
           <!-- Ikon Peringatan/Info -->
           <div
             v-else
-            class="w-6 h-6 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200 flex items-center justify-center shrink-0"
+            class="w-7 h-7 rounded-lg bg-[#EFEAE1] text-[#5E554A] border border-[#E6E0D5] flex items-center justify-center shrink-0"
           >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
 
-          <p class="text-xs md:text-sm font-medium leading-snug truncate">
+          <p class="text-xs md:text-sm font-medium leading-snug truncate text-[#1F1B16]">
             {{ pesan }}
           </p>
         </div>
 
         <button
           type="button"
-          class="min-h-[36px] min-w-[36px] -my-1 -mr-1 flex items-center justify-center text-zinc-400 hover:text-zinc-800 cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-zinc-500 transition-colors"
+          class="min-h-[36px] min-w-[36px] -my-1 -mr-1 flex items-center justify-center text-[#7B7266] hover:text-[#1F1B16] hover:bg-[#EFEAE1] cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-[#A35A18] transition-colors duration-150"
           aria-label="Tutup notifikasi"
           @click="tutup"
         >

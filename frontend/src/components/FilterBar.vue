@@ -22,15 +22,15 @@ const emit = defineEmits(['terapkan', 'atur-ulang'])
 
 <template>
   <form
-    class="bg-white p-3.5 md:p-4 rounded-xl border border-[#E2E4DD] shadow-2xs"
+    class="bg-[#FDFBF7] p-4 md:p-5 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)]"
     @submit.prevent="emit('terapkan')"
     @reset.prevent="emit('atur-ulang')"
   >
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 items-start">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-start">
       <slot />
     </div>
 
-    <div class="mt-3.5 flex flex-wrap items-center gap-2.5 pt-3 border-t border-[#E2E4DD]">
+    <div class="mt-4 flex flex-wrap items-center gap-2.5 pt-4 border-t border-[#E6E0D5]">
       <TombolBesar
         tipe="submit"
         varian="primer"

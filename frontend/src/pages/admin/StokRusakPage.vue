@@ -118,10 +118,10 @@ async function jalankanAksi() {
 
 <template>
   <section class="space-y-6">
-    <div>
-      <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Stok Rusak</h2>
-      <p class="text-sm text-slate-500 mt-0.5">
-        Daftar inventaris dengan unit rusak. Anda dapat mencatat unit yang selesai diperbaiki atau diafkir.
+    <div class="pb-4 border-b border-[#E6E0D5]">
+      <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Stok Rusak</h2>
+      <p class="text-sm text-[#5E554A] mt-0.5">
+        Daftar inventaris dengan unit rusak untuk dicatat selesai diperbaiki atau diafkir
       </p>
     </div>
 
@@ -136,15 +136,17 @@ async function jalankanAksi() {
       <TombolBesar varian="sekunder" ukuran="sedang" @click="router.push('/admin/barang')">Lihat Daftar Barang</TombolBesar>
     </StatusKosong>
 
-    <div v-else class="bg-white rounded-xl border border-slate-200 shadow-xs divide-y divide-slate-100">
+    <div v-else class="bg-[#FDFBF7] rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] divide-y divide-[#E6E0D5]">
       <div
         v-for="b in baris"
         :key="b.id"
-        class="flex flex-wrap items-center gap-3 px-4 py-3"
+        class="flex flex-wrap items-center gap-3 px-5 py-4"
       >
         <div class="flex-1 min-w-[180px]">
-          <p class="font-semibold text-slate-900">{{ b.nama }}</p>
-          <p class="text-xs text-slate-500">{{ namaKategori(b) }} &middot; rusak {{ b.rusak }} dari total {{ b.total }} (tersedia {{ b.tersedia }})</p>
+          <p class="font-medium text-[#1F1B16]">{{ b.nama }}</p>
+          <p class="text-xs text-[#5E554A] font-mono tabular-nums mt-0.5">
+            {{ namaKategori(b) }} &middot; rusak {{ b.rusak }} dari total {{ b.total }} (tersedia {{ b.tersedia }})
+          </p>
         </div>
 
         <div class="flex items-center gap-2">
@@ -157,17 +159,17 @@ async function jalankanAksi() {
     <!-- Modal aksi -->
     <div
       v-if="modalAksi"
-      class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 bg-[#191613]/60 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">
+      <div class="bg-[#FDFBF7] rounded-2xl p-6 max-w-md w-full shadow-[0_16px_48px_rgba(25,22,19,0.2)] border border-[#E6E0D5] space-y-4">
+        <h3 class="text-lg font-medium text-[#1F1B16]">
           {{ jenisAksi === 'perbaikan' ? 'Selesai Diperbaiki' : 'Afkir' }}: {{ targetAksi?.nama }}
         </h3>
 
-        <p class="text-xs text-slate-500">
-          Unit rusak saat ini: {{ targetAksi?.rusak }}. {{ jenisAksi === 'perbaikan' ? 'Rusak berkurang, tersedia bertambah, total tetap.' : 'Rusak dan total berkurang sama banyak.' }}
+        <p class="text-xs text-[#5E554A] leading-relaxed">
+          Unit rusak saat ini: <span class="font-mono tabular-nums font-medium text-[#1F1B16]">{{ targetAksi?.rusak }}</span>. {{ jenisAksi === 'perbaikan' ? 'Rusak berkurang, tersedia bertambah, total tetap.' : 'Rusak dan total berkurang sama banyak.' }}
         </p>
 
         <FormField id="s-jumlah" label="Jumlah Unit" wajib :galat="errors.jumlah?.[0]">
@@ -185,13 +187,13 @@ async function jalankanAksi() {
             v-model="teks"
             type="text"
             maxlength="500"
-            class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+            class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
           >
         </FormField>
 
-        <div class="flex justify-end gap-2">
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#E6E0D5]">
           <TombolBesar varian="sekunder" ukuran="sedang" @click="modalAksi = false">Batal</TombolBesar>
-          <TombolBesar varian="primer" ukuran="sedang" :memuat="sedangKirim" @click="jalankanAksi">Simpan</TombolBesar>
+          <TombolBesar varian="aksen" ukuran="sedang" :memuat="sedangKirim" @click="jalankanAksi">Simpan</TombolBesar>
         </div>
       </div>
     </div>

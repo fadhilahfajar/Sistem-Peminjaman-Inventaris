@@ -83,10 +83,10 @@ function bukaDetail(baris) {
 
 <template>
   <section class="space-y-6">
-    <div class="pb-2 border-b border-slate-200">
-      <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Jejak Audit</h2>
-      <p class="text-sm text-slate-500 mt-0.5">
-        Catatan riwayat seluruh aktivitas administratif dan keamanan sistem inventaris.
+    <div class="pb-4 border-b border-[#E6E0D5]">
+      <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Jejak Audit</h2>
+      <p class="text-sm text-[#5E554A] mt-0.5">
+        Catatan riwayat aktivitas administratif dan keamanan sistem inventaris
       </p>
     </div>
 
@@ -97,7 +97,7 @@ function bukaDetail(baris) {
           v-model="f.aksi"
           type="search"
           placeholder="Contoh: login, ubah_stok"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
         >
       </FormField>
 
@@ -105,7 +105,7 @@ function bukaDetail(baris) {
         <select
           id="fa-entitas"
           v-model="f.entitas"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
         >
           <option value="">Semua entitas</option>
           <option value="items">items</option>
@@ -122,7 +122,7 @@ function bukaDetail(baris) {
         <select
           id="fa-user"
           v-model="f.user_id"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
         >
           <option value="">Semua admin / sistem</option>
           <option v-for="u in adminDaftar" :key="u.id" :value="u.id">{{ u.name }}</option>
@@ -141,21 +141,21 @@ function bukaDetail(baris) {
       @ubah-halaman="muat($event)"
     >
       <template #cell-dibuat_pada="{ nilai }">
-        <span class="text-xs text-slate-600 whitespace-nowrap">{{ formatWaktuIndo(nilai) }}</span>
+        <span class="text-xs font-mono tabular-nums text-[#5E554A] whitespace-nowrap">{{ formatWaktuIndo(nilai) }}</span>
       </template>
 
       <template #cell-user="{ baris: b }">
-        <span class="font-medium text-slate-900">{{ b.user?.name || 'Sistem' }}</span>
+        <span class="font-medium text-[#1F1B16]">{{ b.user?.name || 'Sistem' }}</span>
       </template>
 
       <template #cell-aksi="{ nilai }">
-        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-semibold bg-slate-100 text-slate-800 border border-slate-200">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono font-medium bg-[#EFEAE1] text-[#1F1B16] border border-[#E6E0D5]">
           {{ nilai }}
         </span>
       </template>
 
       <template #cell-entitas="{ baris: b }">
-        <span class="text-xs font-mono text-slate-600">
+        <span class="text-xs font-mono text-[#5E554A]">
           {{ b.entitas }}{{ b.entitas_id ? ` #${b.entitas_id}` : '' }}
         </span>
       </template>
@@ -169,37 +169,38 @@ function bukaDetail(baris) {
         >
           Rincian
         </TombolBesar>
-        <span v-else class="text-xs text-slate-400">-</span>
+        <span v-else class="text-xs text-[#7B7266]">-</span>
       </template>
     </TabelData>
 
     <!-- Modal Rincian Detail Audit -->
     <div
       v-if="detailTerpilih"
-      class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 bg-[#191613]/60 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div class="bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4">
-        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+      <div class="bg-[#FDFBF7] rounded-2xl p-6 max-w-lg w-full shadow-[0_16px_48px_rgba(25,22,19,0.2)] border border-[#E6E0D5] space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E6E0D5]">
           <div>
-            <h3 class="font-bold text-slate-900">Rincian Audit #{{ detailTerpilih.id }}</h3>
-            <p class="text-xs text-slate-500 font-mono">{{ detailTerpilih.aksi }} &middot; {{ detailTerpilih.entitas }}</p>
+            <h3 class="font-medium text-[#1F1B16]">Rincian Audit #{{ detailTerpilih.id }}</h3>
+            <p class="text-xs text-[#5E554A] font-mono mt-0.5">{{ detailTerpilih.aksi }} &middot; {{ detailTerpilih.entitas }}</p>
           </div>
           <button
             type="button"
-            class="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+            class="text-[#7B7266] hover:text-[#1F1B16] hover:bg-[#EFEAE1] p-1.5 rounded-lg transition-colors duration-150 cursor-pointer"
+            aria-label="Tutup rincian audit"
             @click="detailTerpilih = null"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs font-mono overflow-x-auto max-h-72">{{ JSON.stringify(detailTerpilih.detail, null, 2) }}</pre>
+        <pre class="bg-[#191613] text-[#F7F4EE] p-4 rounded-xl text-xs font-mono overflow-x-auto max-h-72 border border-[#2C2620]">{{ JSON.stringify(detailTerpilih.detail, null, 2) }}</pre>
 
-        <div class="flex justify-end">
+        <div class="flex justify-end pt-2 border-t border-[#E6E0D5]">
           <TombolBesar varian="sekunder" ukuran="sedang" @click="detailTerpilih = null">
             Tutup
           </TombolBesar>

@@ -50,24 +50,24 @@ function kembali() {
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-slate-50 p-4 font-sans text-slate-900">
-    <div class="max-w-md w-full bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center space-y-5">
-      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 text-slate-700 font-extrabold text-2xl font-mono">
+  <div class="min-h-screen flex items-center justify-center bg-[#F7F4EE] p-4 font-sans text-[#1F1B16]">
+    <div class="max-w-md w-full bg-[#FDFBF7] p-8 rounded-2xl border border-[#E6E0D5] shadow-[0_8px_24px_-12px_rgba(31,27,22,0.08)] text-center space-y-5">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#EFEAE1] border border-[#E6E0D5] text-[#1F1B16] font-medium text-2xl font-mono tabular-nums">
         {{ kodeAktif }}
       </div>
 
-      <div class="space-y-1">
-        <h1 class="text-xl md:text-2xl font-extrabold text-slate-900">
+      <div class="space-y-1.5">
+        <h1 class="text-xl md:text-2xl font-medium text-[#1F1B16]">
           {{ info.judul }}
         </h1>
-        <p class="text-sm text-slate-500">
+        <p class="text-sm text-[#5E554A] leading-relaxed">
           {{ info.pesan }}
         </p>
       </div>
 
       <div class="pt-2">
         <TombolBesar
-          varian="primer"
+          varian="aksen"
           ukuran="sedang"
           class="w-full justify-center"
           @click="kembali"

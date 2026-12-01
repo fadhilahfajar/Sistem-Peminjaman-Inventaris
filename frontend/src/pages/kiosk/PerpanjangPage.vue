@@ -92,39 +92,39 @@ async function kirimPerpanjangan() {
 <template>
   <div v-if="kartu" class="space-y-6 max-w-2xl mx-auto py-2">
     <!-- Header -->
-    <div class="flex items-center justify-between gap-4 pb-2 border-b border-[#E2E4DD]">
+    <div class="flex items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
       <div>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-[#151815] tracking-tight">
+        <h2 class="text-2xl md:text-3xl font-medium text-[#1F1B16]">
           Perpanjangan Batas Kembali
         </h2>
-        <p class="text-xs md:text-sm text-[#5C6159] mt-0.5">
+        <p class="text-xs md:text-sm text-[#5E554A] mt-0.5 font-mono tabular-nums">
           Kode {{ kartu.kode_pinjam }} &middot; Kuota terpakai {{ kartu.perpanjangan?.terpakai || 0 }} dari {{ kartu.perpanjangan?.maks || 0 }}
         </p>
       </div>
 
       <TombolBesar varian="sekunder" ukuran="sedang" @click="router.push('/cek/kartu')">
-        &larr; Kartu
+        Kembali ke Kartu
       </TombolBesar>
     </div>
 
     <!-- Pesan Galat -->
     <PesanGalat v-if="pesanGalat" :pesan="pesanGalat" />
 
-    <!-- Aksi tidak berlaku (BR-11: tombol nonaktif dengan alasan) -->
+    <!-- Aksi tidak berlaku -->
     <div
       v-if="!bolehPerpanjang"
-      class="p-4 rounded-2xl bg-amber-50 border border-amber-200/90 text-amber-950 text-sm shadow-2xs"
+      class="p-4 rounded-xl bg-[#FBF5E6] border border-[#E6D4A8] text-[#5E4212] text-sm"
     >
-      <strong>Perpanjangan tidak dapat diajukan:</strong> {{ alasanTidakBoleh }}
+      <strong class="font-medium text-[#1F1B16]">Perpanjangan tidak dapat diajukan:</strong> {{ alasanTidakBoleh }}
     </div>
 
     <form v-else class="space-y-6" @submit.prevent="bukaKonfirmasi">
       <!-- Formulir tambahan hari -->
-      <section class="bg-white p-5 md:p-6 rounded-3xl border border-[#E2E4DD] shadow-2xs space-y-5">
-        <div class="pb-3 border-b border-[#E2E4DD]">
-          <h3 class="text-lg md:text-xl font-bold text-[#151815]">Pilih Tambahan Hari</h3>
-          <p class="text-xs md:text-sm text-[#5C6159]">
-            Batas kembali baru dihitung dari batas saat ini. Maksimal {{ maksHari }} hari per perpanjangan.
+      <section class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] space-y-5">
+        <div class="pb-3 border-b border-[#E6E0D5]">
+          <h3 class="text-lg md:text-xl font-medium text-[#1F1B16]">Pilih Tambahan Hari</h3>
+          <p class="text-xs md:text-sm text-[#5E554A] mt-0.5">
+            Batas kembali baru dihitung dari batas saat ini, maksimal {{ maksHari }} hari per perpanjangan
           </p>
         </div>
 
@@ -148,7 +148,7 @@ async function kirimPerpanjangan() {
           <FormField
             id="alasan"
             label="Alasan (Opsional)"
-            bantuan="Maksimal 500 karakter."
+            bantuan="Maksimal 500 karakter"
             :galat="errors.alasan?.[0]"
           >
             <input
@@ -156,22 +156,22 @@ async function kirimPerpanjangan() {
               v-model="alasan"
               type="text"
               maxlength="500"
-              placeholder="Contoh: Proyek tunda satu minggu."
+              placeholder="Contoh: Proyek tunda satu minggu"
               :disabled="sedangKirim"
-              class="w-full min-h-[48px] px-3.5 bg-[#F3F4F0] focus:bg-white border border-[#E2E4DD] rounded-xl text-base text-[#151815] placeholder:text-[#8E938A] focus:outline-none focus:border-[#151815] transition-colors font-sans"
+              class="w-full min-h-[44px] px-4 bg-[#F7F4EE] focus:bg-[#FDFBF7] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:outline-none focus:border-[#A35A18] focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] font-sans"
             >
           </FormField>
         </div>
 
         <!-- Ringkasan batas lama dan baru (FR-K-07) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-          <div class="p-4 bg-[#F3F4F0] rounded-2xl border border-[#E2E4DD]">
-            <span class="text-xs font-medium text-[#5C6159] block mb-1">Batas saat ini</span>
-            <span class="font-bold text-[#151815] text-base">{{ formatTanggalIndo(batasLama) }}</span>
+          <div class="p-4 bg-[#F7F4EE] rounded-xl border border-[#E6E0D5]">
+            <span class="text-xs font-medium text-[#5E554A] block mb-1">Batas saat ini</span>
+            <span class="font-medium font-mono tabular-nums text-[#1F1B16] text-base">{{ formatTanggalIndo(batasLama) }}</span>
           </div>
-          <div class="p-4 bg-[#D8EA5E]/15 rounded-2xl border border-[#D8EA5E]/40">
-            <span class="text-xs font-medium text-[#3E4A08] block mb-1">Batas baru</span>
-            <span class="font-bold text-[#151815] text-base">{{ formatTanggalIndo(batasBaru) }}</span>
+          <div class="p-4 bg-[#F6E9D8]/60 rounded-xl border border-[#E6D1B3]">
+            <span class="text-xs font-medium text-[#8C4B12] block mb-1">Batas baru</span>
+            <span class="font-medium font-mono tabular-nums text-[#1F1B16] text-base">{{ formatTanggalIndo(batasBaru) }}</span>
           </div>
         </div>
       </section>

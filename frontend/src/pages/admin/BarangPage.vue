@@ -344,12 +344,12 @@ watch(() => router.currentRoute.value.path, () => {
 
 <template>
   <section class="space-y-6">
-    <div class="flex items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
       <div>
-        <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Barang</h2>
-        <p class="text-sm text-slate-500 mt-0.5">Kelola katalog inventaris dan pantau jumlah ketersediaan unit barang.</p>
+        <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Barang</h2>
+        <p class="text-sm text-[#5E554A] mt-0.5">Kelola katalog inventaris dan pantau ketersediaan unit barang</p>
       </div>
-      <TombolBesar varian="primer" ukuran="sedang" @click="router.push('/admin/barang/baru')">+ Tambah Barang</TombolBesar>
+      <TombolBesar varian="aksen" ukuran="sedang" @click="router.push('/admin/barang/baru')">Tambah Barang</TombolBesar>
     </div>
 
     <FilterBar :memuat="sedangMuat" @terapkan="terapkan" @atur-ulang="aturUlang">
@@ -359,7 +359,7 @@ watch(() => router.currentRoute.value.path, () => {
           v-model="q"
           type="search"
           placeholder="Contoh: Proyektor"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)] focus:border-transparent"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
         >
       </FormField>
 
@@ -367,7 +367,7 @@ watch(() => router.currentRoute.value.path, () => {
         <select
           id="f-kategori"
           v-model="kategori"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
         >
           <option value="">Semua kategori</option>
           <option v-for="k in kategoriDaftar" :key="k.id" :value="k.id">{{ k.nama }}</option>
@@ -389,15 +389,15 @@ watch(() => router.currentRoute.value.path, () => {
             v-if="b.foto_url"
             :src="b.foto_url"
             :alt="b.nama"
-            class="w-10 h-10 object-cover rounded-lg border border-zinc-200/90 shadow-2xs cursor-pointer hover:scale-105 transition-transform"
+            class="w-10 h-10 object-cover rounded-lg border border-[#E6E0D5] cursor-pointer hover:opacity-90 transition-opacity duration-150"
             @click="bukaPreviewFoto(b.foto_url, b.nama)"
           />
           <div
             v-else
-            class="w-10 h-10 rounded-lg bg-zinc-100 border border-zinc-200/60 flex items-center justify-center text-zinc-400"
+            class="w-10 h-10 rounded-lg bg-[#EFEAE1] border border-[#E6E0D5] flex items-center justify-center text-[#7B7266]"
             title="Tidak ada foto"
           >
-            <svg class="w-5 h-5 text-zinc-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-[#7B7266]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
@@ -407,10 +407,10 @@ watch(() => router.currentRoute.value.path, () => {
       <template #cell-kondisi="{ baris: b }">
         <span
           :class="[
-            'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold border whitespace-nowrap',
-            b.kondisi === 'baik' ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-              : b.kondisi === 'semua_rusak' ? 'bg-red-50 text-red-800 border-red-200'
-              : 'bg-yellow-50 text-yellow-800 border-yellow-200',
+            'inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium border whitespace-nowrap',
+            b.kondisi === 'baik' ? 'bg-[#EDF5F0] text-[#2E6A4E] border-[#CFE2D7]'
+              : b.kondisi === 'semua_rusak' ? 'bg-[#FDF1EF] text-[#B9382C] border-[#EBCAC5]'
+              : 'bg-[#FBF5E6] text-[#8A5A0A] border-[#E6D4A8]',
           ]"
         >
           {{ labelKondisi(b.kondisi) }}
@@ -427,41 +427,42 @@ watch(() => router.currentRoute.value.path, () => {
     <!-- Modal Edit Terpadu: Foto & Data Barang, Penyesuaian Stok, Tandai Rusak -->
     <div
       v-if="modalEdit"
-      class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-xs overflow-y-auto"
+      class="fixed inset-0 z-50 bg-[#191613]/60 flex items-center justify-center p-3 sm:p-4 backdrop-blur-xs overflow-y-auto"
       role="dialog"
       aria-modal="true"
     >
-      <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-zinc-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="bg-[#FDFBF7] rounded-2xl max-w-2xl w-full shadow-[0_20px_56px_rgba(25,22,19,0.22)] border border-[#E6E0D5] overflow-hidden my-auto max-h-[92vh] flex flex-col">
         <!-- Header Modal Edit -->
-        <div class="px-6 py-4 border-b border-zinc-100 flex items-center justify-between bg-zinc-50/80 shrink-0">
+        <div class="px-6 py-4 border-b border-[#E6E0D5] flex items-center justify-between bg-[#F7F4EE] shrink-0">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-lg overflow-hidden bg-zinc-100 border border-zinc-200 shrink-0 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-lg overflow-hidden bg-[#EFEAE1] border border-[#E6E0D5] shrink-0 flex items-center justify-center">
               <img
                 v-if="previewFotoEdit || fotoUrlEdit"
                 :src="previewFotoEdit || fotoUrlEdit"
                 :alt="namaEdit"
                 class="w-full h-full object-cover"
               />
-              <svg v-else class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg v-else class="w-5 h-5 text-[#7B7266]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
             <div class="min-w-0">
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 truncate">
+              <h3 class="text-base sm:text-lg font-medium text-[#1F1B16] truncate">
                 Edit Barang: {{ targetEdit?.nama }}
               </h3>
-              <p class="text-xs text-zinc-500 truncate mt-0.5">
-                {{ namaKategori(targetEdit) }} &bull; Total: {{ targetEdit?.total }} | Tersedia: {{ targetEdit?.tersedia }} | Rusak: {{ targetEdit?.rusak }}
+              <p class="text-xs text-[#5E554A] font-mono tabular-nums truncate mt-0.5">
+                {{ namaKategori(targetEdit) }} &middot; Total {{ targetEdit?.total }} / Tersedia {{ targetEdit?.tersedia }} / Rusak {{ targetEdit?.rusak }}
               </p>
             </div>
           </div>
           <button
             type="button"
-            class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-200/60 transition-colors shrink-0"
+            class="p-1.5 rounded-lg text-[#7B7266] hover:text-[#1F1B16] hover:bg-[#EFEAE1] transition-colors duration-150 shrink-0 cursor-pointer"
+            aria-label="Tutup modal edit"
             @click="modalEdit = false"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
@@ -470,24 +471,24 @@ watch(() => router.currentRoute.value.path, () => {
         <div class="p-6 overflow-y-auto space-y-6 text-sm">
           <!-- 1. Bagian Foto & Data Pokok Barang -->
           <div class="space-y-4">
-            <div class="flex items-center justify-between pb-1.5 border-b border-zinc-100">
-              <h4 class="text-xs font-semibold text-zinc-700">
+            <div class="flex items-center justify-between pb-1.5 border-b border-[#E6E0D5]">
+              <h4 class="text-xs font-medium text-[#5E554A]">
                 1. Foto &amp; Data Barang
               </h4>
             </div>
 
             <!-- Upload Foto Langsung -->
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Foto Barang</label>
+              <label class="block text-xs font-medium text-[#1F1B16] mb-1.5">Foto Barang</label>
               <div class="flex items-start gap-4">
-                <div class="relative w-20 h-20 rounded-xl overflow-hidden bg-zinc-100 border border-zinc-200 shrink-0 flex items-center justify-center shadow-2xs">
+                <div class="relative w-20 h-20 rounded-xl overflow-hidden bg-[#EFEAE1] border border-[#E6E0D5] shrink-0 flex items-center justify-center">
                   <img
                     v-if="previewFotoEdit || fotoUrlEdit"
                     :src="previewFotoEdit || fotoUrlEdit"
                     :alt="namaEdit"
                     class="w-full h-full object-cover"
                   />
-                  <svg v-else class="w-8 h-8 text-zinc-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg v-else class="w-8 h-8 text-[#9E9588]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                 </div>
@@ -503,7 +504,7 @@ watch(() => router.currentRoute.value.path, () => {
                   <div class="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
-                      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 text-white hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer"
+                      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1F1B16] text-[#FDFBF7] hover:bg-[#332C24] transition-colors duration-150 cursor-pointer"
                       @click="inputBerkasEditRef?.click()"
                     >
                       {{ (previewFotoEdit || fotoUrlEdit) ? 'Ganti Foto' : 'Unggah Foto' }}
@@ -511,16 +512,16 @@ watch(() => router.currentRoute.value.path, () => {
                     <button
                       v-if="previewFotoEdit || fotoUrlEdit"
                       type="button"
-                      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition-colors cursor-pointer"
+                      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FDF1EF] text-[#B9382C] border border-[#EBCAC5] hover:bg-[#F9E3DF] transition-colors duration-150 cursor-pointer"
                       @click="buangFotoEdit"
                     >
                       Hapus Foto
                     </button>
                   </div>
-                  <p class="text-[11px] text-zinc-500">
-                    Format berkas: JPEG, PNG, atau WebP. Ukuran maksimal 2 MB.
+                  <p class="text-[11px] text-[#7B7266]">
+                    Format berkas: JPEG, PNG, atau WebP (maksimal 2 MB)
                   </p>
-                  <p v-if="galatEdit.foto" class="text-xs text-red-600 font-medium">
+                  <p v-if="galatEdit.foto" class="text-xs text-[#B9382C] font-medium">
                     {{ galatEdit.foto }}
                   </p>
                 </div>
@@ -536,7 +537,7 @@ watch(() => router.currentRoute.value.path, () => {
                   type="text"
                   maxlength="150"
                   placeholder="Nama barang inventaris"
-                  class="w-full min-h-[42px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+                  class="w-full min-h-[42px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
                 />
               </FormField>
 
@@ -544,7 +545,7 @@ watch(() => router.currentRoute.value.path, () => {
                 <select
                   id="edit-kategori"
                   v-model="kategoriIdEdit"
-                  class="w-full min-h-[42px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+                  class="w-full min-h-[42px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
                 >
                   <option value="" disabled>Pilih Kategori</option>
                   <option v-for="k in kategoriDaftar" :key="k.id" :value="String(k.id)">
@@ -555,53 +556,53 @@ watch(() => router.currentRoute.value.path, () => {
             </div>
 
             <!-- Deskripsi -->
-            <FormField id="edit-deskripsi" label="Deskripsi" bantuan="Opsional.">
+            <FormField id="edit-deskripsi" label="Deskripsi" bantuan="Opsional">
               <textarea
                 id="edit-deskripsi"
                 v-model="deskripsiEdit"
                 rows="2"
                 maxlength="500"
                 placeholder="Keterangan tambahan barang"
-                class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+                class="w-full px-3.5 py-2.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
               ></textarea>
             </FormField>
 
             <!-- Boleh Diperpanjang -->
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2.5">
               <input
                 id="edit-perpanjang"
                 v-model="bolehDiperpanjangEdit"
                 type="checkbox"
-                class="w-4 h-4 rounded border-slate-300 text-[var(--color-aksen,#1d4ed8)] focus:ring-[var(--color-aksen,#1d4ed8)]"
+                class="w-4 h-4 rounded border-[#D4CCB8] accent-[#A35A18]"
               />
-              <label for="edit-perpanjang" class="text-xs text-slate-700 cursor-pointer select-none">
+              <label for="edit-perpanjang" class="text-xs text-[#5E554A] cursor-pointer select-none">
                 Izinkan peminjaman barang ini diperpanjang oleh peminjam
               </label>
             </div>
           </div>
 
-          <!-- 2. Bagian Penyesuaian Stok (Tambah / Kurang) -->
-          <div class="space-y-3 pt-3 border-t border-zinc-100">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-zinc-100">
-              <h4 class="text-xs font-semibold text-zinc-700">
+          <!-- 2. Bagian Penyesuaian Stok -->
+          <div class="space-y-3 pt-3 border-t border-[#E6E0D5]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+              <h4 class="text-xs font-medium text-[#5E554A]">
                 2. Penyesuaian Stok (Kurang / Tambah Stok)
               </h4>
-              <div class="flex items-center gap-1.5 text-xs">
-                <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">Total: {{ targetEdit?.total }}</span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">Tersedia: {{ targetEdit?.tersedia }}</span>
-                <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-700 font-medium border border-red-200">Rusak: {{ targetEdit?.rusak }}</span>
+              <div class="flex items-center gap-1.5 text-xs font-mono tabular-nums">
+                <span class="px-2 py-0.5 rounded-md bg-[#EFEAE1] text-[#5E554A] font-medium">Total: {{ targetEdit?.total }}</span>
+                <span class="px-2 py-0.5 rounded-md bg-[#EDF5F0] text-[#2E6A4E] font-medium border border-[#CFE2D7]">Tersedia: {{ targetEdit?.tersedia }}</span>
+                <span class="px-2 py-0.5 rounded-md bg-[#FDF1EF] text-[#B9382C] font-medium border border-[#EBCAC5]">Rusak: {{ targetEdit?.rusak }}</span>
               </div>
             </div>
 
-            <div class="p-4 bg-zinc-50 border border-zinc-200/80 rounded-xl space-y-3">
+            <div class="p-4 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl space-y-3">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-zinc-700">Pilih Aksi Stok:</span>
-                <div class="inline-flex rounded-lg border border-zinc-200 p-0.5 bg-zinc-100/80 text-xs">
+                <span class="text-xs font-medium text-[#1F1B16]">Pilih Aksi Stok:</span>
+                <div class="inline-flex rounded-xl border border-[#E6E0D5] p-0.5 bg-[#EFEAE1] text-xs">
                   <button
                     type="button"
                     :class="[
-                      'px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer',
-                      modeStok === 'tidak' ? 'bg-white text-zinc-900 shadow-2xs' : 'text-zinc-600 hover:text-zinc-900'
+                      'px-2.5 py-1.5 rounded-lg font-medium transition-colors duration-150 cursor-pointer',
+                      modeStok === 'tidak' ? 'bg-[#FDFBF7] text-[#1F1B16] shadow-2xs' : 'text-[#5E554A] hover:text-[#1F1B16]'
                     ]"
                     @click="modeStok = 'tidak'"
                   >
@@ -611,8 +612,8 @@ watch(() => router.currentRoute.value.path, () => {
                     type="button"
                     :disabled="!targetEdit || targetEdit.tersedia < 1"
                     :class="[
-                      'px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer',
-                      modeStok === 'kurang' ? 'bg-amber-600 text-white shadow-2xs' : 'text-zinc-600 hover:text-amber-700',
+                      'px-2.5 py-1.5 rounded-lg font-medium transition-colors duration-150 cursor-pointer',
+                      modeStok === 'kurang' ? 'bg-[#A35A18] text-[#FDFBF7]' : 'text-[#5E554A] hover:text-[#A35A18]',
                       (!targetEdit || targetEdit.tersedia < 1) ? 'opacity-50 cursor-not-allowed' : ''
                     ]"
                     @click="if (targetEdit && targetEdit.tersedia >= 1) { modeStok = 'kurang'; arah = 'kurang' }"
@@ -622,8 +623,8 @@ watch(() => router.currentRoute.value.path, () => {
                   <button
                     type="button"
                     :class="[
-                      'px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer',
-                      modeStok === 'tambah' ? 'bg-emerald-600 text-white shadow-2xs' : 'text-zinc-600 hover:text-emerald-700'
+                      'px-2.5 py-1.5 rounded-lg font-medium transition-colors duration-150 cursor-pointer',
+                      modeStok === 'tambah' ? 'bg-[#2E6A4E] text-[#FDFBF7]' : 'text-[#5E554A] hover:text-[#2E6A4E]'
                     ]"
                     @click="modeStok = 'tambah'; arah = 'tambah'"
                   >
@@ -633,14 +634,14 @@ watch(() => router.currentRoute.value.path, () => {
               </div>
 
               <!-- Input Kurang / Tambah Stok -->
-              <div v-if="modeStok !== 'tidak'" class="pt-2 border-t border-zinc-200/60 space-y-3">
+              <div v-if="modeStok !== 'tidak'" class="pt-3 border-t border-[#E6E0D5] space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
                   <FormField
                     id="stok-jumlah"
                     :label="modeStok === 'kurang' ? 'Jumlah Unit Dikurangi' : 'Jumlah Unit Ditambah'"
                     wajib
                     :galat="galatEdit.jumlah"
-                    :bantuan="modeStok === 'kurang' ? `Maksimal ${targetEdit?.tersedia} unit (stok tersedia).` : 'Jumlah unit fisik barang masuk.'"
+                    :bantuan="modeStok === 'kurang' ? `Maksimal ${targetEdit?.tersedia} unit (stok tersedia)` : 'Jumlah unit fisik barang masuk'"
                   >
                     <InputJumlah
                       id="stok-jumlah"
@@ -655,7 +656,7 @@ watch(() => router.currentRoute.value.path, () => {
                     label="Alasan Penyesuaian"
                     wajib
                     :galat="galatEdit.alasan"
-                    bantuan="Wajib diisi untuk catatan mutasi stok."
+                    bantuan="Wajib diisi untuk catatan mutasi stok"
                   >
                     <input
                       id="stok-alasan"
@@ -663,7 +664,7 @@ watch(() => router.currentRoute.value.path, () => {
                       type="text"
                       maxlength="500"
                       :placeholder="modeStok === 'kurang' ? 'Contoh: Koreksi fisik barang hilang / rusak parah' : 'Contoh: Pengadaan unit baru oleh tim IT'"
-                      class="w-full min-h-[42px] px-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+                      class="w-full min-h-[42px] px-3.5 bg-[#FDFBF7] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
                     />
                   </FormField>
                 </div>
@@ -672,43 +673,43 @@ watch(() => router.currentRoute.value.path, () => {
           </div>
 
           <!-- 3. Bagian Tandai Unit Rusak -->
-          <div class="space-y-3 pt-3 border-t border-zinc-100">
-            <div class="flex items-center justify-between pb-1 border-b border-zinc-100">
-              <h4 class="text-xs font-semibold text-zinc-700">
+          <div class="space-y-3 pt-3 border-t border-[#E6E0D5]">
+            <div class="flex items-center justify-between pb-1">
+              <h4 class="text-xs font-medium text-[#5E554A]">
                 3. Tandai Barang Rusak
               </h4>
-              <span class="text-xs text-zinc-500">
+              <span class="text-xs text-[#7B7266]">
                 Unit dipindahkan ke antrean perbaikan
               </span>
             </div>
 
-            <div class="p-4 bg-zinc-50 border border-zinc-200/80 rounded-xl space-y-3">
+            <div class="p-4 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl space-y-3">
               <div class="flex items-center justify-between">
-                <label class="flex items-center gap-2 cursor-pointer select-none">
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
                   <input
                     v-model="modeRusak"
                     type="checkbox"
                     :disabled="!targetEdit || targetEdit.tersedia < 1"
-                    class="w-4 h-4 rounded border-slate-300 text-red-600 focus:ring-red-500"
+                    class="w-4 h-4 rounded border-[#D4CCB8] accent-[#B9382C]"
                   />
-                  <span class="text-xs font-semibold text-zinc-700">
+                  <span class="text-xs font-medium text-[#1F1B16]">
                     Tandai unit saat ini sebagai rusak
                   </span>
                 </label>
-                <span v-if="targetEdit && targetEdit.tersedia < 1" class="text-[11px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                <span v-if="targetEdit && targetEdit.tersedia < 1" class="text-[11px] text-[#8A5A0A] bg-[#FBF5E6] px-2 py-0.5 rounded-md border border-[#E6D4A8]">
                   Stok tersedia 0
                 </span>
               </div>
 
               <!-- Input Tandai Rusak -->
-              <div v-if="modeRusak" class="pt-2 border-t border-zinc-200/60 space-y-3">
+              <div v-if="modeRusak" class="pt-3 border-t border-[#E6E0D5] space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
                   <FormField
                     id="rusak-jumlah"
                     label="Jumlah Unit Rusak"
                     wajib
                     :galat="galatEdit.jumlahRusak"
-                    :bantuan="`Maksimal ${targetEdit?.tersedia} unit (stok tersedia saat ini).`"
+                    :bantuan="`Maksimal ${targetEdit?.tersedia} unit (stok tersedia saat ini)`"
                   >
                     <InputJumlah
                       id="rusak-jumlah"
@@ -723,7 +724,7 @@ watch(() => router.currentRoute.value.path, () => {
                     label="Alasan / Gejala Kerusakan"
                     wajib
                     :galat="galatEdit.alasanRusak"
-                    bantuan="Wajib diisi untuk antrean perbaikan."
+                    bantuan="Wajib diisi untuk antrean perbaikan"
                   >
                     <input
                       id="rusak-alasan"
@@ -731,7 +732,7 @@ watch(() => router.currentRoute.value.path, () => {
                       type="text"
                       maxlength="500"
                       placeholder="Contoh: Layar retak / port kabel longgar"
-                      class="w-full min-h-[42px] px-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+                      class="w-full min-h-[42px] px-3.5 bg-[#FDFBF7] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
                     />
                   </FormField>
                 </div>
@@ -741,8 +742,8 @@ watch(() => router.currentRoute.value.path, () => {
         </div>
 
         <!-- Footer Modal Edit -->
-        <div class="px-6 py-4 border-t border-zinc-100 bg-zinc-50/80 flex items-center justify-between shrink-0">
-          <div class="text-xs text-red-600 font-medium">
+        <div class="px-6 py-4 border-t border-[#E6E0D5] bg-[#F7F4EE] flex items-center justify-between shrink-0">
+          <div class="text-xs text-[#B9382C] font-medium">
             <span v-if="pesanGalat">{{ pesanGalat }}</span>
           </div>
           <div class="flex items-center gap-2">
@@ -750,7 +751,7 @@ watch(() => router.currentRoute.value.path, () => {
               Batal
             </TombolBesar>
             <TombolBesar
-              varian="primer"
+              varian="aksen"
               ukuran="sedang"
               :memuat="sedangKirim"
               @click="simpanSemuaEdit"
@@ -778,24 +779,26 @@ watch(() => router.currentRoute.value.path, () => {
     <!-- Modal Preview Foto Besar -->
     <div
       v-if="modalPreviewFoto"
-      class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 bg-[#191613]/65 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       @click.self="modalPreviewFoto = false"
     >
-      <div class="bg-white rounded-2xl p-4 max-w-lg w-full shadow-2xl space-y-3">
-        <div class="flex items-center justify-between pb-2 border-b border-zinc-100">
-          <h3 class="text-sm font-bold text-zinc-900 truncate">{{ previewJudul }}</h3>
+      <div class="bg-[#FDFBF7] rounded-2xl p-4 max-w-lg w-full shadow-[0_20px_56px_rgba(25,22,19,0.25)] border border-[#E6E0D5] space-y-3">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#E6E0D5]">
+          <h3 class="text-sm font-medium text-[#1F1B16] truncate">{{ previewJudul }}</h3>
           <button
             type="button"
-            class="text-zinc-400 hover:text-zinc-600 p-1 cursor-pointer"
+            class="text-[#7B7266] hover:text-[#1F1B16] hover:bg-[#EFEAE1] rounded-lg p-1.5 transition-colors duration-150 cursor-pointer"
+            aria-label="Tutup pratinjau foto"
             @click="modalPreviewFoto = false"
           >
-            <span class="sr-only">Tutup</span>
-            ✕
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
           </button>
         </div>
-        <div class="flex items-center justify-center bg-zinc-50 rounded-xl overflow-hidden max-h-[70vh]">
+        <div class="flex items-center justify-center bg-[#F7F4EE] rounded-xl overflow-hidden max-h-[70vh] border border-[#E6E0D5]">
           <img :src="previewSrc" :alt="previewJudul" class="max-h-[65vh] object-contain rounded-lg" />
         </div>
       </div>

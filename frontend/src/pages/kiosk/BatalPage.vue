@@ -50,13 +50,13 @@ async function batalkan() {
 <template>
   <div class="space-y-6 max-w-2xl mx-auto py-2">
     <!-- Header -->
-    <div class="flex items-center justify-between gap-4 pb-2 border-b border-[#E2E4DD]">
+    <div class="flex items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
       <div>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-[#151815] tracking-tight">
+        <h2 class="text-2xl md:text-3xl font-medium text-[#1F1B16]">
           Batalkan Pemesanan
         </h2>
-        <p class="text-xs md:text-sm text-[#5C6159] mt-0.5">
-          Stok unit barang akan langsung dikembalikan ke inventaris setelah pembatalan berhasil.
+        <p class="text-xs md:text-sm text-[#5E554A] mt-0.5">
+          Stok unit barang akan langsung dikembalikan ke inventaris setelah pembatalan berhasil
         </p>
       </div>
 
@@ -66,7 +66,7 @@ async function batalkan() {
         ukuran="sedang"
         @click="router.push('/cek/kartu')"
       >
-        &larr; Kartu
+        Kembali ke Kartu
       </TombolBesar>
     </div>
 
@@ -74,8 +74,8 @@ async function batalkan() {
 
     <!-- Layar Sukses -->
     <div v-if="suksesData" class="space-y-6">
-      <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm text-center shadow-2xs">
-        <strong>Pemesanan {{ suksesData.kode_pinjam }} berhasil dibatalkan</strong>
+      <div class="p-4 rounded-xl bg-[#EDF5F0] border border-[#CFE2D7] text-[#2E6A4E] text-sm text-center">
+        <strong class="font-medium text-[#1F1B16]">Pemesanan {{ suksesData.kode_pinjam }} berhasil dibatalkan</strong>
         pada {{ formatWaktuIndo(suksesData.dibatalkan_pada) }}. Stok barang telah kembali tersedia.
       </div>
     </div>
@@ -85,33 +85,33 @@ async function batalkan() {
       <!-- Aksi tidak berlaku -->
       <div
         v-if="!bolehBatal"
-        class="p-4 rounded-2xl bg-amber-50 border border-amber-200/90 text-amber-950 text-sm shadow-2xs"
+        class="p-4 rounded-xl bg-[#FBF5E6] border border-[#E6D4A8] text-[#5E4212] text-sm"
       >
-        <strong>Pembatalan tidak dapat dilakukan:</strong> {{ alasanTidakBoleh }}
+        <strong class="font-medium text-[#1F1B16]">Pembatalan tidak dapat dilakukan:</strong> {{ alasanTidakBoleh }}
       </div>
 
       <!-- Ringkasan Pemesanan -->
-      <section class="bg-white p-5 md:p-6 rounded-3xl border border-[#E2E4DD] shadow-2xs space-y-4">
-        <div class="pb-3 border-b border-[#E2E4DD]">
-          <h3 class="text-lg md:text-xl font-bold text-[#151815]">Ringkasan Pemesanan</h3>
+      <section class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] space-y-4">
+        <div class="pb-3 border-b border-[#E6E0D5]">
+          <h3 class="text-lg md:text-xl font-medium text-[#1F1B16]">Ringkasan Pemesanan</h3>
         </div>
 
-        <div class="text-sm space-y-2">
+        <div class="text-sm space-y-2.5">
           <div class="flex justify-between">
-            <span class="text-[#5C6159]">Kode Pemesanan:</span>
-            <span class="font-mono font-bold text-[#151815]">{{ kartu.kode_pinjam }}</span>
+            <span class="text-[#5E554A]">Kode Pemesanan</span>
+            <span class="font-mono font-medium text-[#1F1B16]">{{ kartu.kode_pinjam }}</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-[#5C6159]">Peminjam:</span>
-            <span class="font-bold text-[#151815]">{{ kartu.nama_peminjam }}</span>
+            <span class="text-[#5E554A]">Peminjam</span>
+            <span class="font-medium text-[#1F1B16]">{{ kartu.nama_peminjam }}</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-[#5C6159]">Tanggal Mulai:</span>
-            <span class="font-bold text-[#151815]">{{ formatTanggalIndo(kartu.tanggal_pinjam) }}</span>
+            <span class="text-[#5E554A]">Tanggal Mulai</span>
+            <span class="font-medium font-mono tabular-nums text-[#1F1B16]">{{ formatTanggalIndo(kartu.tanggal_pinjam) }}</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-[#5C6159]">Total Barang:</span>
-            <span class="font-bold text-[#151815]">
+            <span class="text-[#5E554A]">Total Barang</span>
+            <span class="font-medium font-mono tabular-nums text-[#1F1B16]">
               {{ (kartu.items || []).length }} jenis &middot;
               {{ (kartu.items || []).reduce((t, i) => t + (i.qty_dipinjam || 0), 0) }} unit
             </span>
@@ -119,14 +119,14 @@ async function batalkan() {
         </div>
 
         <!-- Daftar barang -->
-        <div class="pt-2 border-t border-[#E2E4DD] space-y-1 text-xs">
+        <div class="pt-3 border-t border-[#E6E0D5] space-y-1.5 text-xs">
           <div
             v-for="item in kartu.items"
             :key="item.item_id"
-            class="flex justify-between text-[#5C6159]"
+            class="flex justify-between text-[#5E554A]"
           >
             <span>{{ item.nama }}</span>
-            <span class="font-semibold text-[#151815]">{{ item.qty_dipinjam }} unit</span>
+            <span class="font-medium font-mono tabular-nums text-[#1F1B16]">{{ item.qty_dipinjam }} unit</span>
           </div>
         </div>
       </section>

@@ -36,19 +36,19 @@ defineEmits(['click'])
     :type="tipe"
     :disabled="dinonaktifkan || memuat"
     :class="[
-      'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-120 cursor-pointer select-none border tracking-tight',
-      'focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.99]',
+      'inline-flex items-center justify-center font-medium transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer select-none border',
+      'focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]',
       ukuran === 'besar'
-        ? 'min-h-[50px] px-5 py-3 text-base md:text-lg gap-2.5 shadow-xs font-semibold'
+        ? 'min-h-[48px] px-5 py-3 rounded-xl text-sm md:text-base gap-2 shadow-[0_1px_2px_rgba(31,27,22,0.06)]'
         : ukuran === 'kecil'
-          ? 'min-h-[32px] px-2.5 py-1 text-xs gap-1.5 shadow-2xs'
-          : 'min-h-[38px] px-3.5 py-1.5 text-xs md:text-sm gap-2 shadow-2xs',
+          ? 'min-h-[32px] px-3 py-1 rounded-lg text-xs gap-1.5'
+          : 'min-h-[40px] px-4 py-2 rounded-lg text-xs md:text-sm gap-2',
       lebarPenuh ? 'w-full' : '',
-      varian === 'aksen' && 'bg-[#D8EA5E] hover:bg-[#C9DC4F] active:bg-[#B8CB40] text-[#151815] font-semibold border-[#D8EA5E] shadow-2xs focus-visible:outline-[#151815]',
-      varian === 'primer' && 'bg-[#151815] hover:bg-[#222922] active:bg-[#0D100D] text-white border-[#151815] shadow-xs focus-visible:outline-[#151815]',
-      varian === 'sekunder' && 'bg-white hover:bg-[#F3F4F0] active:bg-[#E9EAE4] text-[#151815] border-[#E2E4DD] hover:border-[#CCD0C7] focus-visible:outline-[#151815]',
-      varian === 'bahaya' && 'bg-rose-600 hover:bg-rose-700 text-white border-rose-600 hover:shadow-xs focus-visible:outline-rose-600',
-      varian === 'sukses' && 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 hover:shadow-xs focus-visible:outline-emerald-600',
+      varian === 'aksen' && 'bg-[#A35A18] hover:bg-[#8C4B12] active:bg-[#783F0E] text-[#FDFBF7] border-[#965115] focus-visible:outline-[#A35A18]',
+      varian === 'primer' && 'bg-[#1F1B16] hover:bg-[#2F2A24] active:bg-[#14110E] text-[#FDFBF7] border-[#1F1B16] focus-visible:outline-[#A35A18]',
+      varian === 'sekunder' && 'bg-[#FDFBF7] hover:bg-[#F3EFE7] active:bg-[#EFEAE1] text-[#1F1B16] border-[#E6E0D5] hover:border-[#D6CEC1] focus-visible:outline-[#A35A18]',
+      varian === 'bahaya' && 'bg-[#B9382C] hover:bg-[#9D2E23] text-[#FDFBF7] border-[#B9382C] focus-visible:outline-[#B9382C]',
+      varian === 'sukses' && 'bg-[#2F6F4E] hover:bg-[#265C40] text-[#FDFBF7] border-[#2F6F4E] focus-visible:outline-[#2F6F4E]',
       (dinonaktifkan || memuat) && '!opacity-50 !cursor-not-allowed !pointer-events-none !transform-none !shadow-none',
     ]"
     @click="$emit('click', $event)"

@@ -1,37 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --text-kiosk: 1.125rem;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --text-kiosk: 1.0625rem;
   --text-admin: 0.9375rem;
   --spacing-sentuh: 2.75rem;
+  --ease-halus: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --color-aksen: #151815;
-  --color-aksen-hover: #0d100d;
-  --color-aksen-lembut: #f3f4f0;
+  --color-aksen: #a35a18;
+  --color-aksen-hover: #8c4b12;
+  --color-aksen-lembut: #f6e9d8;
+  --color-aksen-terang: #e6a962;
 
-  --color-lime-verdantora: #d8ea5e;
-  --color-lime-verdantora-hover: #c9dc4f;
-  --color-forest-dark: #151815;
-  --color-forest-card: #1c211c;
-  --color-forest-border: #283028;
-  --color-sage-light: #f3f4f0;
-  --color-sage-muted: #e9eae4;
-  --color-sage-border: #e2e4dd;
-  --color-sage-text: #5c6159;
+  --color-lime-verdantora: #a35a18;
+  --color-lime-verdantora-hover: #8c4b12;
+  --color-forest-dark: #191613;
+  --color-forest-card: #24201c;
+  --color-forest-border: #302b25;
+  --color-sage-light: #f7f4ee;
+  --color-sage-muted: #efeae1;
+  --color-sage-border: #e6e0d5;
+  --color-sage-text: #5e554a;
 
-  --color-status-dipesan: #f3e8ff;
-  --color-status-dipesan-teks: #6b21a8;
-  --color-status-dipinjam: #dbeafe;
-  --color-status-dipinjam-teks: #1e40af;
-  --color-status-terlambat: #fee2e2;
-  --color-status-terlambat-teks: #991b1b;
-  --color-status-menunggu: #fef9c3;
-  --color-status-menunggu-teks: #854d0e;
-  --color-status-selesai: #dcfce7;
-  --color-status-selesai-teks: #166534;
-  --color-status-batal: #e2e8f0;
-  --color-status-batal-teks: #1e293b;
+  --color-status-dipesan: #f5f1f8;
+  --color-status-dipesan-teks: #66487d;
+  --color-status-dipinjam: #eff4f8;
+  --color-status-dipinjam-teks: #2e5a7d;
+  --color-status-terlambat: #fdf1ef;
+  --color-status-terlambat-teks: #b9382c;
+  --color-status-menunggu: #fbf5e6;
+  --color-status-menunggu-teks: #925e12;
+  --color-status-selesai: #eef6f1;
+  --color-status-selesai-teks: #2f6f4e;
+  --color-status-batal: #efeae1;
+  --color-status-batal-teks: #5e554a;
 }
 
 @layer base {
@@ -40,7 +43,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-aksen);
+    outline: 2px solid var(--color-aksen);
     outline-offset: 2px;
   }
 
