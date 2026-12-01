@@ -27,59 +27,81 @@ function onPilih() {
 <template>
   <div
     :class="[
-      'flex flex-col justify-between rounded-2xl border p-5 transition-all shadow-xs',
+      'group relative flex flex-col justify-between rounded-2xl border p-5 transition-[border-color,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] bg-[#FDFBF7] shadow-[0_1px_2px_rgba(31,27,22,0.04)]',
       habis
-        ? 'bg-slate-50 border-slate-200 opacity-75'
-        : 'bg-white border-slate-200 hover:border-blue-400 hover:shadow-md',
+        ? 'border-[#E6E0D5] bg-[#F3EFE7]/70 opacity-80'
+        : 'border-[#E6E0D5] hover:border-[#D6CEC1]',
     ]"
   >
-    <div class="space-y-2">
+    <div class="space-y-4">
       <!-- Tag Kategori & Status Ketersediaan -->
-      <div class="flex items-center justify-between gap-2">
-        <span
-          v-if="kategoriNama"
-          class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 truncate max-w-[150px]"
-        >
-          {{ kategoriNama }}
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#EFEAE1] text-[#5E554A] text-xs font-medium max-w-[152px] truncate border border-[#E6E0D5] min-w-0">
+          <span class="truncate">{{ kategoriNama || 'Tanpa Kategori' }}</span>
         </span>
-        <span v-else class="text-xs text-slate-400">Inventaris IT</span>
 
-        <!-- Badge Ketersediaan -->
+        <!-- Status Ketersediaan -->
         <span
           v-if="!habis"
-          class="inline-flex items-center text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200"
+          class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md bg-[#EEF6F1] text-[#2F6F4E] border border-[#C7E0D1] whitespace-nowrap shrink-0 tabular-nums"
         >
-          Tersedia {{ tersedia }} unit
+          <span class="w-1.5 h-1.5 rounded-full bg-[#2F6F4E] shrink-0" aria-hidden="true"></span>
+          <span>Tersedia {{ tersedia }}</span>
         </span>
         <span
           v-else
-          class="inline-flex items-center text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200"
+          class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md bg-[#EFEAE1] text-[#7B7266] border border-[#E6E0D5] whitespace-nowrap shrink-0"
         >
-          Stok Habis
+          <span class="w-1.5 h-1.5 rounded-full bg-[#7B7266] shrink-0" aria-hidden="true"></span>
+          <span>Stok habis</span>
         </span>
       </div>
 
-      <!-- Nama Barang -->
-      <h3
-        :class="[
-          'text-lg font-bold leading-snug line-clamp-2',
-          habis ? 'text-slate-500' : 'text-slate-900',
-        ]"
-      >
-        {{ barang.nama }}
-      </h3>
+      <!-- Wadah Foto Barang -->
+      <div class="relative w-full h-44 rounded-xl overflow-hidden bg-[#EFEAE1] border border-[#E6E0D5] flex items-center justify-center">
+        <img
+          v-if="barang.foto_url"
+          :src="barang.foto_url"
+          :alt="barang.nama"
+          width="280"
+          height="176"
+          class="w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div v-else class="flex flex-col items-center justify-center text-[#7B7266] gap-2 py-6">
+          <svg class="w-8 h-8 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="text-xs text-[#7B7266]">Belum ada foto</span>
+        </div>
+      </div>
+
+      <!-- Nama Barang & Deskripsi Singkat -->
+      <div>
+        <h3
+          :class="[
+            'text-base font-medium leading-snug line-clamp-2 transition-colors duration-150',
+            habis ? 'text-[#7B7266]' : 'text-[#1F1B16]',
+          ]"
+        >
+          {{ barang.nama }}
+        </h3>
+        <p v-if="barang.deskripsi" class="text-xs text-[#5E554A] mt-1.5 line-clamp-2 leading-relaxed">
+          {{ barang.deskripsi }}
+        </p>
+      </div>
     </div>
 
     <!-- Tombol Tindakan -->
-    <div class="mt-5 pt-3 border-t border-slate-100">
+    <div class="mt-5 pt-4 border-t border-[#E6E0D5]">
       <TombolBesar
         v-if="!habis"
-        varian="primer"
+        varian="aksen"
         ukuran="sedang"
         lebar-penuh
         @click="onPilih"
       >
-        Pilih Barang
+        <span>Pilih Barang</span>
       </TombolBesar>
 
       <TombolBesar
@@ -90,7 +112,7 @@ function onPilih() {
         dinonaktifkan
         aria-disabled="true"
       >
-        Tidak Tersedia
+        <span>Stok Habis</span>
       </TombolBesar>
     </div>
   </div>

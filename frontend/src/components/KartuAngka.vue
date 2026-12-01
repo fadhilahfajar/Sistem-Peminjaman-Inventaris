@@ -8,29 +8,43 @@ defineProps({
     type: Number,
     default: 0,
   },
-  // Varian warna mengikuti tabel status DESAIN 10.5.
   varian: {
     type: String,
     default: 'netral',
     validator: (v) => ['netral', 'biru', 'merah', 'kuning', 'hijau', 'ungu'].includes(v),
   },
+  keterangan: {
+    type: String,
+    default: '',
+  },
 })
-
-const kelasVarian = {
-  netral: 'bg-white border-slate-200 text-slate-900',
-  biru: 'bg-blue-50 border-blue-200 text-blue-950',
-  merah: 'bg-red-50 border-red-200 text-red-950',
-  kuning: 'bg-yellow-50 border-yellow-200 text-yellow-950',
-  hijau: 'bg-emerald-50 border-emerald-200 text-emerald-950',
-  ungu: 'bg-purple-50 border-purple-200 text-purple-950',
-}
 </script>
 
 <template>
-  <div :class="['p-4 md:p-5 rounded-2xl border shadow-xs', kelasVarian[varian] || kelasVarian.netral]">
-    <p class="text-xs md:text-sm font-semibold opacity-75">{{ label }}</p>
-    <p class="mt-1 text-2xl md:text-3xl font-extrabold tabular-nums leading-none">
-      {{ nilai }}
-    </p>
+  <div
+    class="bg-[#FDFBF7] rounded-2xl p-5 border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.04)] flex flex-col justify-between gap-4 select-none"
+  >
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-xs font-medium text-[#5E554A]">{{ label }}</span>
+      <span
+        v-if="keterangan"
+        class="text-xs font-normal"
+        :class="varian === 'merah' && nilai > 0 ? 'text-[#B9382C] font-medium' : 'text-[#7B7266]'"
+      >
+        {{ keterangan }}
+      </span>
+    </div>
+
+    <div class="flex items-baseline justify-between">
+      <div
+        class="text-3xl font-medium font-mono tabular-nums leading-none"
+        :class="varian === 'merah' && nilai > 0 ? 'text-[#B9382C]' : 'text-[#1F1B16]'"
+      >
+        {{ nilai }}
+      </div>
+      <div v-if="$slots.ikon" class="text-[#7B7266]">
+        <slot name="ikon" />
+      </div>
+    </div>
   </div>
 </template>

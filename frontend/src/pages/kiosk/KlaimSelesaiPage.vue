@@ -23,7 +23,7 @@ const LABEL_KONDISI = { baik: 'Baik', rusak: 'Rusak', hilang: 'Hilang' }
 const ringkasanBarang = computed(() =>
   (dataKlaim.value?.lines || []).map((line) => ({
     ...line,
-    nama: `${line.nama} — ${LABEL_KONDISI[line.kondisi_dilaporkan] || line.kondisi_dilaporkan}`,
+    nama: `${line.nama} (${LABEL_KONDISI[line.kondisi_dilaporkan] || line.kondisi_dilaporkan})`,
   })),
 )
 
@@ -54,27 +54,27 @@ function selesai() {
   <div v-if="dataKlaim" class="space-y-6 max-w-2xl mx-auto py-4">
     <!-- Header Sukses (sembunyi saat cetak) -->
     <div class="print:hidden text-center space-y-2">
-      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3">
-        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+      <div class="w-14 h-14 bg-[#EDF5F0] text-[#2E6A4E] border border-[#CFE2D7] rounded-2xl flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6 text-[#2E6A4E]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
         </svg>
       </div>
 
-      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
-        Klaim Pengembalian Diajukan!
+      <h2 class="text-2xl md:text-3xl font-medium text-[#1F1B16]">
+        Klaim Pengembalian Diajukan
       </h2>
-      <p class="text-slate-600 text-base">
-        Ajukan pada {{ formatWaktuIndo(dataKlaim.diklaim_pada) }}.
+      <p class="text-[#5E554A] text-sm md:text-base font-mono tabular-nums">
+        Diajukan pada {{ formatWaktuIndo(dataKlaim.diklaim_pada) }}
       </p>
-      <p class="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">
+      <p class="inline-flex items-center px-3 py-1 rounded-lg bg-[#FBF5E6] border border-[#E6D4A8] text-[#8A5A0A] text-xs font-medium font-mono">
         Menunggu Verifikasi
       </p>
     </div>
 
     <!-- Pengingat Menyerahkan Barang Fisik (FR-K-06) -->
-    <div class="print:hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm text-center">
-      <strong>PENTING:</strong> Serahkan barang fisik ke petugas IT untuk diverifikasi.
-      Status klaim masih <strong>Menunggu Verifikasi</strong> sampai petugas memeriksa barang.
+    <div class="print:hidden p-4 rounded-xl bg-[#FBF5E6] border border-[#E6D4A8] text-[#5E4212] text-xs md:text-sm text-center leading-relaxed">
+      <strong class="font-medium text-[#1F1B16]">Langkah selanjutnya:</strong> Serahkan barang fisik ke petugas IT untuk diverifikasi.
+      Status klaim masih <strong class="font-medium text-[#1F1B16]">Menunggu Verifikasi</strong> sampai petugas memeriksa barang.
     </div>
 
     <!-- Bukti Klaim (FR-K-06, tata letak cetak) -->
@@ -94,7 +94,7 @@ function selesai() {
     <!-- Aksi: hanya Selesai, tanpa kembali ke form / kartu -->
     <div class="print:hidden pt-2 flex justify-center">
       <TombolBesar
-        varian="primer"
+        varian="aksen"
         ukuran="besar"
         class="w-full sm:w-auto sm:min-w-[240px]"
         @click="selesai"

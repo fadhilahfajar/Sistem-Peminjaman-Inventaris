@@ -158,19 +158,19 @@ async function simpanGantiPassword() {
 
 <template>
   <section class="space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-2 border-b border-slate-200">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
       <div>
-        <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Kelola Akun Admin</h2>
-        <p class="text-sm text-slate-500 mt-0.5">
-          Daftar akun pengelola panel, tambah admin baru, dan kelola akses.
+        <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Kelola Akun Admin</h2>
+        <p class="text-sm text-[#5E554A] mt-0.5">
+          Daftar akun pengelola panel, tambah admin baru, dan kelola akses
         </p>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <TombolBesar varian="sekunder" ukuran="sedang" @click="bukaGantiPassword">
           Ganti Password Sendiri
         </TombolBesar>
-        <TombolBesar varian="primer" ukuran="sedang" @click="bukaTambah">
-          + Tambah Admin
+        <TombolBesar varian="aksen" ukuran="sedang" @click="bukaTambah">
+          Tambah Admin
         </TombolBesar>
       </div>
     </div>
@@ -180,7 +180,7 @@ async function simpanGantiPassword() {
     <Memuat v-if="sedangMuat" tipe="skeleton" :baris="3" />
     <StatusKosong v-else-if="daftar.length === 0" judul="Belum ada akun admin" />
 
-    <div v-else class="bg-white rounded-2xl border border-slate-200 shadow-xs divide-y divide-slate-100 overflow-hidden">
+    <div v-else class="bg-[#FDFBF7] rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] divide-y divide-[#E6E0D5] overflow-hidden">
       <div
         v-for="u in daftar"
         :key="u.id"
@@ -188,17 +188,17 @@ async function simpanGantiPassword() {
       >
         <div class="min-w-[200px]">
           <div class="flex items-center gap-2">
-            <p class="font-bold text-slate-900">{{ u.name }}</p>
+            <p class="font-medium text-[#1F1B16]">{{ u.name }}</p>
             <span
               v-if="u.id === sesi.user?.id"
-              class="px-2 py-0.5 rounded text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200"
+              class="px-2 py-0.5 rounded-md text-xs font-medium bg-[#FBF2E6] text-[#A35A18] border border-[#EAD4B6]"
             >
               Akun Anda
             </span>
           </div>
-          <p class="text-sm font-mono text-slate-800">{{ u.username }}</p>
-          <p v-if="u.email" class="text-xs text-slate-500">{{ u.email }}</p>
-          <p class="text-xs text-slate-400 mt-0.5">
+          <p class="text-sm font-mono text-[#5E554A] mt-0.5">{{ u.username }}</p>
+          <p v-if="u.email" class="text-xs text-[#7B7266]">{{ u.email }}</p>
+          <p class="text-xs text-[#7B7266] mt-0.5 tabular-nums">
             Login terakhir: {{ u.login_terakhir ? formatWaktuIndo(u.login_terakhir) : 'Belum pernah' }}
           </p>
         </div>
@@ -206,8 +206,8 @@ async function simpanGantiPassword() {
         <div class="flex items-center gap-3">
           <span
             :class="[
-              'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border',
-              u.aktif ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-300',
+              'inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium border',
+              u.aktif ? 'bg-[#EDF5F0] text-[#2E6A4E] border-[#CFE2D7]' : 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
             ]"
           >
             {{ u.aktif ? 'Aktif' : 'Nonaktif' }}
@@ -229,12 +229,12 @@ async function simpanGantiPassword() {
     <!-- Modal Tambah Admin -->
     <div
       v-if="modalTambah"
-      class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 bg-[#191613]/60 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">Tambah Akun Admin Baru</h3>
+      <div class="bg-[#FDFBF7] rounded-2xl p-6 max-w-md w-full shadow-[0_16px_48px_rgba(25,22,19,0.2)] border border-[#E6E0D5] space-y-4">
+        <h3 class="text-lg font-medium text-[#1F1B16]">Tambah Akun Admin Baru</h3>
 
         <FormField id="u-nama" label="Nama Lengkap" wajib :galat="errors.name?.[0]">
           <input
@@ -243,7 +243,7 @@ async function simpanGantiPassword() {
             type="text"
             maxlength="100"
             placeholder="Contoh: Budi Santoso"
-            class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+            class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
           >
         </FormField>
 
@@ -258,7 +258,7 @@ async function simpanGantiPassword() {
             autocapitalize="off"
             spellcheck="false"
             placeholder="Contoh: budi.santoso"
-            class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+            class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
           >
         </FormField>
 
@@ -270,22 +270,22 @@ async function simpanGantiPassword() {
             name="email"
             maxlength="190"
             placeholder="admin@perusahaan.com"
-            class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+            class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
           >
         </FormField>
 
-        <FormField id="u-pass" label="Kata sandi" wajib bantuan="Minimal 12 karakter." :galat="errors.password?.[0]">
+        <FormField id="u-pass" label="Kata sandi" wajib bantuan="Minimal 12 karakter" :galat="errors.password?.[0]">
           <input
             id="u-pass"
             v-model="formTambah.password"
             type="password"
-            class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+            class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
           >
         </FormField>
 
-        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#E6E0D5]">
           <TombolBesar varian="sekunder" ukuran="sedang" @click="modalTambah = false">Batal</TombolBesar>
-          <TombolBesar varian="primer" ukuran="sedang" :memuat="sedangKirim" @click="simpanTambah">
+          <TombolBesar varian="aksen" ukuran="sedang" :memuat="sedangKirim" @click="simpanTambah">
             Simpan
           </TombolBesar>
         </div>
@@ -295,28 +295,28 @@ async function simpanGantiPassword() {
     <!-- Modal Ganti Password Sendiri -->
     <div
       v-if="modalGantiPass"
-      class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 bg-[#191613]/60 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">Ganti Password Sendiri</h3>
+      <div class="bg-[#FDFBF7] rounded-2xl p-6 max-w-md w-full shadow-[0_16px_48px_rgba(25,22,19,0.2)] border border-[#E6E0D5] space-y-4">
+        <h3 class="text-lg font-medium text-[#1F1B16]">Ganti Password Sendiri</h3>
 
         <FormField id="gp-lama" label="Password Lama" wajib :galat="errors.password_lama?.[0]">
           <input
             id="gp-lama"
             v-model="formPass.password_lama"
             type="password"
-            class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+            class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
           >
         </FormField>
 
-        <FormField id="gp-baru" label="Password Baru" wajib bantuan="Minimal 12 karakter." :galat="errors.password_baru?.[0]">
+        <FormField id="gp-baru" label="Password Baru" wajib bantuan="Minimal 12 karakter" :galat="errors.password_baru?.[0]">
           <input
             id="gp-baru"
             v-model="formPass.password_baru"
             type="password"
-            class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+            class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
           >
         </FormField>
 
@@ -325,13 +325,13 @@ async function simpanGantiPassword() {
             id="gp-konf"
             v-model="formPass.password_baru_confirmation"
             type="password"
-            class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+            class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
           >
         </FormField>
 
-        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#E6E0D5]">
           <TombolBesar varian="sekunder" ukuran="sedang" @click="modalGantiPass = false">Batal</TombolBesar>
-          <TombolBesar varian="primer" ukuran="sedang" :memuat="sedangKirim" @click="simpanGantiPassword">
+          <TombolBesar varian="aksen" ukuran="sedang" :memuat="sedangKirim" @click="simpanGantiPassword">
             Simpan Password
           </TombolBesar>
         </div>

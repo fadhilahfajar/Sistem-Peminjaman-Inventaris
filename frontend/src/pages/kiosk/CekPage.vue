@@ -18,8 +18,12 @@ const pesanGalat = ref(route.query.perlu_kode === '1' ? 'Silakan masukkan kode p
 const terkunci = ref(false)
 
 onMounted(() => {
-  // Jika sudah ada kode di store sebelumnya, gunakan sebagai isian default
-  if (kioskStore.kode) {
+  // Jika dialihkan dari pencarian beranda dengan kode
+  if (route.query.kode) {
+    kodeInput.value = String(route.query.kode).toUpperCase()
+    periksaKode()
+  } else if (kioskStore.kode) {
+    // Jika sudah ada kode di store sebelumnya, gunakan sebagai isian default
     kodeInput.value = kioskStore.kode
   }
 })
@@ -69,30 +73,30 @@ async function periksaKode() {
 </script>
 
 <template>
-  <div class="space-y-6 max-w-2xl mx-auto py-4">
+  <div class="space-y-6 max-w-2xl mx-auto py-2 md:py-4">
     <!-- Header Halaman -->
-    <div class="pb-3 border-b border-slate-200">
-      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-        Cek Peminjaman & Pengembalian
-      </h2>
-      <p class="text-sm md:text-base text-slate-600 mt-0.5">
-        Periksa status peminjaman, ajukan pengembalian, perpanjang, atau batalkan pemesanan.
+    <div class="pb-4 border-b border-[#E6E0D5]">
+      <h1 class="text-2xl md:text-3xl font-medium text-[#1F1B16]">
+        Cek Peminjaman &amp; Pengembalian
+      </h1>
+      <p class="text-sm text-[#5E554A] mt-1">
+        Periksa status peminjaman, ajukan pengembalian, perpanjang, atau batalkan pemesanan
       </p>
     </div>
 
     <!-- Formulir Pencarian Kode -->
-    <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+    <div class="bg-[#FDFBF7] p-6 md:p-8 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] space-y-6">
       <div class="text-center space-y-2 max-w-md mx-auto">
-        <div class="w-14 h-14 bg-blue-50 text-[var(--color-aksen,#1d4ed8)] rounded-2xl flex items-center justify-center mx-auto mb-2">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+        <div class="w-12 h-12 bg-[#EFEAE1] text-[#5E554A] rounded-xl border border-[#E6E0D5] flex items-center justify-center mx-auto mb-3">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
           </svg>
         </div>
-        <h3 class="text-xl font-bold text-slate-900">
+        <h2 class="text-lg md:text-xl font-medium text-[#1F1B16]">
           Masukkan Kode Peminjaman
-        </h3>
-        <p class="text-xs md:text-sm text-slate-500">
-          Kode tercantum pada struk bukti peminjaman dengan format <strong>PJM-XXXXXX</strong>.
+        </h2>
+        <p class="text-xs md:text-sm text-[#5E554A] leading-relaxed">
+          Kode tercantum pada struk bukti peminjaman dengan format <strong class="font-mono font-medium text-[#1F1B16] bg-[#EFEAE1] px-1.5 py-0.5 rounded border border-[#E6E0D5]">PJM-XXXXXX</strong>
         </p>
       </div>
 
@@ -106,7 +110,7 @@ async function periksaKode() {
       <form class="space-y-5" @submit.prevent="periksaKode">
         <FormField
           id="kode_pinjam"
-          label="Kode Peminjaman"
+          label="Kode peminjaman"
           wajib
           bantuan="Contoh: PJM-A7B8C9 (huruf besar otomatis)"
         >
@@ -122,7 +126,7 @@ async function periksaKode() {
         <div class="pt-2">
           <TombolBesar
             tipe="submit"
-            varian="primer"
+            varian="aksen"
             ukuran="besar"
             lebar-penuh
             :memuat="sedangMemeriksa"
@@ -135,9 +139,9 @@ async function periksaKode() {
     </div>
 
     <!-- Bantuan / Petunjuk SOP -->
-    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs md:text-sm text-slate-600 space-y-1.5">
-      <strong class="font-bold text-slate-800 block">Lupa atau kehilangan kode peminjaman?</strong>
-      <p>
+    <div class="bg-[#FDFBF7] p-5 rounded-2xl border border-[#E6E0D5] text-xs md:text-sm text-[#5E554A] space-y-1">
+      <strong class="font-medium text-[#1F1B16] block">Lupa atau kehilangan kode peminjaman?</strong>
+      <p class="leading-relaxed">
         Silakan hubungi petugas IT yang bertugas di ruangan untuk bantuan pencarian kartu peminjaman berdasarkan identitas Anda.
       </p>
     </div>

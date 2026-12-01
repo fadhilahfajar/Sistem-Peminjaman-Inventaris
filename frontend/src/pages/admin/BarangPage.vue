@@ -15,8 +15,20 @@ const router = useRouter()
 const { pesanGalat, memuat: sedangKirim, tanganiGalat, bersihkan } = useGalat()
 const { tampil: toast } = useToast()
 
+// --- Preview foto besar ---
+const modalPreviewFoto = ref(false)
+const previewSrc = ref('')
+const previewJudul = ref('')
+
+function bukaPreviewFoto(url, judul) {
+  previewSrc.value = url
+  previewJudul.value = judul
+  modalPreviewFoto.value = true
+}
+
 // --- Daftar barang ---
 const kolom = [
+  { kunci: 'foto', label: 'Foto' },
   { kunci: 'nama', label: 'Nama' },
   { kunci: 'kategori', label: 'Kategori' },
   { kunci: 'total', label: 'Total' },
@@ -78,7 +90,7 @@ function aturUlang() {
 }
 
 function namaKategori(baris) {
-  return baris.kategori?.nama ?? '—'
+  return baris.kategori?.nama ?? '-'
 }
 
 function labelKondisi(kondisi) {
@@ -113,72 +125,210 @@ async function jalankanHapus() {
   }
 }
 
-// --- Penyesuaian stok (FR-A-10, T-05) dan tandai rusak (FR-A-09) ---
-const modalAksi = ref(false)
-const jenisAksi = ref('stok') // stok | rusak
-const targetAksi = ref(null)
-const arah = ref('tambah')
+// --- Modal Edit Terpadu (Data, Foto, Penyesuaian Stok, Tandai Rusak) ---
+const modalEdit = ref(false)
+const targetEdit = ref(null)
+
+// Data barang & foto
+const namaEdit = ref('')
+const kategoriIdEdit = ref('')
+const deskripsiEdit = ref('')
+const bolehDiperpanjangEdit = ref(true)
+
+const inputBerkasEditRef = ref(null)
+const berkasFotoEdit = ref(null)
+const previewFotoEdit = ref(null)
+const fotoUrlEdit = ref(null)
+const hapusFotoEdit = ref(false)
+
+// Penyesuaian stok (FR-A-10, T-05)
+const modeStok = ref('tidak') // 'tidak' | 'kurang' | 'tambah'
+const arah = ref('kurang')
 const jumlah = ref(1)
 const alasan = ref('')
 
-function bukaStok(baris) {
-  bersihkan()
-  jenisAksi.value = 'stok'
-  targetAksi.value = baris
-  arah.value = 'tambah'
-  jumlah.value = 1
-  alasan.value = ''
-  modalAksi.value = true
-}
+// Tandai rusak (FR-A-09)
+const modeRusak = ref(false)
+const jumlahRusak = ref(1)
+const alasanRusak = ref('')
 
-function bukaRusak(baris) {
-  bersihkan()
-  jenisAksi.value = 'rusak'
-  targetAksi.value = baris
-  jumlah.value = 1
-  alasan.value = ''
-  modalAksi.value = true
-}
+const galatEdit = ref({})
 
-function maksAksi() {
-  if (!targetAksi.value) return 999
-  return jenisAksi.value === 'rusak' ? targetAksi.value.tersedia : 999
-}
+function onPilihFotoEdit(e) {
+  const file = e.target.files?.[0]
+  if (!file) return
 
-function judulAksi() {
-  return jenisAksi.value === 'rusak' ? 'Tandai Rusak' : 'Penyesuaian Stok'
-}
-
-async function jalankanAksi() {
-  if (!targetAksi.value) return
-  bersihkan()
-
-  const jumlahIsi = Number(jumlah.value)
-  if (!jumlahIsi || jumlahIsi < 1) {
+  const tipeValid = ['image/jpeg', 'image/png', 'image/webp']
+  if (!tipeValid.includes(file.type)) {
+    galatEdit.value.foto = 'Format berkas foto harus JPEG, PNG, atau WebP.'
+    e.target.value = ''
     return
   }
 
-  if (jenisAksi.value === 'rusak' && !alasan.value.trim()) {
+  if (file.size > 2 * 1024 * 1024) {
+    galatEdit.value.foto = 'Ukuran berkas foto maksimal 2 MB.'
+    e.target.value = ''
     return
   }
 
-  const itemId = targetAksi.value.id
-  modalAksi.value = false
+  delete galatEdit.value.foto
+  berkasFotoEdit.value = file
+  hapusFotoEdit.value = false
+  previewFotoEdit.value = URL.createObjectURL(file)
+}
+
+function buangFotoEdit() {
+  berkasFotoEdit.value = null
+  previewFotoEdit.value = null
+  fotoUrlEdit.value = null
+  hapusFotoEdit.value = true
+  if (inputBerkasEditRef.value) {
+    inputBerkasEditRef.value.value = ''
+  }
+}
+
+function bukaEdit(baris) {
+  bersihkan()
+  targetEdit.value = baris
+  galatEdit.value = {}
+
+  // Isi data barang saat ini
+  namaEdit.value = baris.nama || ''
+  kategoriIdEdit.value = String(baris.kategori?.id ?? '')
+  deskripsiEdit.value = baris.deskripsi || ''
+  bolehDiperpanjangEdit.value = Boolean(baris.boleh_diperpanjang)
+
+  // Foto
+  fotoUrlEdit.value = baris.foto_url || null
+  berkasFotoEdit.value = null
+  previewFotoEdit.value = null
+  hapusFotoEdit.value = false
+  if (inputBerkasEditRef.value) {
+    inputBerkasEditRef.value.value = ''
+  }
+
+  // Stok
+  modeStok.value = 'tidak'
+  arah.value = 'kurang'
+  jumlah.value = 1
+  alasan.value = ''
+
+  // Rusak
+  modeRusak.value = false
+  jumlahRusak.value = 1
+  alasanRusak.value = ''
+
+  modalEdit.value = true
+}
+
+async function simpanSemuaEdit() {
+  if (!targetEdit.value) return
+  bersihkan()
+  galatEdit.value = {}
+
+  const itemId = targetEdit.value.id
+  const teksNama = namaEdit.value.trim()
+
+  if (teksNama.length < 2 || teksNama.length > 150) {
+    galatEdit.value.nama = 'Nama minimal 2 dan maksimal 150 karakter.'
+  }
+  if (!kategoriIdEdit.value) {
+    galatEdit.value.kategori_id = 'Kategori wajib dipilih.'
+  }
+
+  // Validasi stok jika aktif
+  const jmlStok = Number(jumlah.value)
+  if (modeStok.value !== 'tidak') {
+    if (!jmlStok || jmlStok < 1) {
+      galatEdit.value.jumlah = 'Jumlah unit penyesuaian minimal 1.'
+    }
+    if (modeStok.value === 'kurang' && jmlStok > (targetEdit.value.tersedia || 0)) {
+      galatEdit.value.jumlah = `Maksimal pengurangan ${targetEdit.value.tersedia} unit (stok tersedia).`
+    }
+    if (!alasan.value.trim()) {
+      galatEdit.value.alasan = 'Alasan penyesuaian stok wajib diisi.'
+    }
+  }
+
+  // Validasi rusak jika aktif
+  const jmlRusak = Number(jumlahRusak.value)
+  if (modeRusak.value) {
+    if (!jmlRusak || jmlRusak < 1) {
+      galatEdit.value.jumlahRusak = 'Jumlah unit rusak minimal 1.'
+    }
+    if (jmlRusak > (targetEdit.value.tersedia || 0)) {
+      galatEdit.value.jumlahRusak = `Maksimal ${targetEdit.value.tersedia} unit (stok tersedia).`
+    }
+    if (!alasanRusak.value.trim()) {
+      galatEdit.value.alasanRusak = 'Alasan atau gejala kerusakan wajib diisi.'
+    }
+  }
+
+  // Validasi gabungan bila kurang stok dan tandai rusak sama-sama mengurangi unit tersedia
+  if (modeStok.value === 'kurang' && modeRusak.value) {
+    if (jmlStok + jmlRusak > (targetEdit.value.tersedia || 0)) {
+      galatEdit.value.jumlah = `Total unit dikurangi dan ditandai rusak (${jmlStok + jmlRusak}) melebihi stok tersedia (${targetEdit.value.tersedia}).`
+    }
+  }
+
+  if (Object.keys(galatEdit.value).length > 0) {
+    return
+  }
+
   sedangKirim.value = true
 
   try {
-    if (jenisAksi.value === 'rusak') {
-      await adminApi.markDamaged(itemId, { jumlah: jumlahIsi, alasan: alasan.value.trim() })
-      toast(`${jumlahIsi} unit ditandai rusak.`)
-    } else {
-      await adminApi.adjustStock(itemId, { arah: arah.value, jumlah: jumlahIsi, alasan: alasan.value.trim() })
-      toast(`Stok ${arah.value} ${jumlahIsi} berhasil.`)
+    // 1. Simpan perubahan data barang dan foto jika ada perubahan
+    const dataBerubah = (
+      teksNama !== targetEdit.value.nama ||
+      kategoriIdEdit.value !== String(targetEdit.value.kategori?.id ?? '') ||
+      deskripsiEdit.value.trim() !== (targetEdit.value.deskripsi || '') ||
+      bolehDiperpanjangEdit.value !== Boolean(targetEdit.value.boleh_diperpanjang) ||
+      berkasFotoEdit.value !== null ||
+      hapusFotoEdit.value
+    )
+
+    if (dataBerubah) {
+      const formData = new FormData()
+      formData.append('nama', teksNama)
+      if (deskripsiEdit.value.trim()) {
+        formData.append('deskripsi', deskripsiEdit.value.trim())
+      }
+      formData.append('kategori_id', String(kategoriIdEdit.value))
+      formData.append('boleh_diperpanjang', bolehDiperpanjangEdit.value ? '1' : '0')
+      if (berkasFotoEdit.value) {
+        formData.append('foto', berkasFotoEdit.value)
+      } else if (hapusFotoEdit.value) {
+        formData.append('hapus_foto', '1')
+      }
+      await adminApi.updateItem(itemId, formData)
     }
-    targetAksi.value = null
+
+    // 2. Simpan penyesuaian stok jika aktif
+    if (modeStok.value !== 'tidak') {
+      arah.value = modeStok.value
+      await adminApi.adjustStock(itemId, {
+        arah: arah.value,
+        jumlah: jmlStok,
+        alasan: alasan.value.trim(),
+      })
+    }
+
+    // 3. Simpan tandai rusak jika aktif
+    if (modeRusak.value) {
+      await adminApi.markDamaged(itemId, {
+        jumlah: jmlRusak,
+        alasan: alasanRusak.value.trim(),
+      })
+    }
+
+    toast(`Perubahan barang "${teksNama}" berhasil disimpan.`)
+    modalEdit.value = false
+    targetEdit.value = null
     await muat(meta.value?.current_page ?? 1)
   } catch (err) {
     tanganiGalat(err)
-    toast(pesanGalat.value || 'Gagal menyimpan penyesuaian stok.', 'galat')
+    toast(pesanGalat.value || 'Gagal menyimpan perubahan barang.', 'galat')
   } finally {
     sedangKirim.value = false
   }
@@ -194,12 +344,12 @@ watch(() => router.currentRoute.value.path, () => {
 
 <template>
   <section class="space-y-6">
-    <div class="flex items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
       <div>
-        <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Barang</h2>
-        <p class="text-sm text-slate-500 mt-0.5">Kelola inventaris, penyesuaian stok lewat mutasi berkas besar (FR-A-03).</p>
+        <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Barang</h2>
+        <p class="text-sm text-[#5E554A] mt-0.5">Kelola katalog inventaris dan pantau ketersediaan unit barang</p>
       </div>
-      <TombolBesar varian="primer" ukuran="sedang" @click="router.push('/admin/barang/baru')">+ Tambah Barang</TombolBesar>
+      <TombolBesar varian="aksen" ukuran="sedang" @click="router.push('/admin/barang/baru')">Tambah Barang</TombolBesar>
     </div>
 
     <FilterBar :memuat="sedangMuat" @terapkan="terapkan" @atur-ulang="aturUlang">
@@ -209,7 +359,7 @@ watch(() => router.currentRoute.value.path, () => {
           v-model="q"
           type="search"
           placeholder="Contoh: Proyektor"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)] focus:border-transparent"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
         >
       </FormField>
 
@@ -217,7 +367,7 @@ watch(() => router.currentRoute.value.path, () => {
         <select
           id="f-kategori"
           v-model="kategori"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
         >
           <option value="">Semua kategori</option>
           <option v-for="k in kategoriDaftar" :key="k.id" :value="k.id">{{ k.nama }}</option>
@@ -233,83 +383,382 @@ watch(() => router.currentRoute.value.path, () => {
       pesan-kosong="Belum ada barang"
       @ubah-halaman="muat($event)"
     >
+      <template #cell-foto="{ baris: b }">
+        <div class="flex items-center justify-center">
+          <img
+            v-if="b.foto_url"
+            :src="b.foto_url"
+            :alt="b.nama"
+            class="w-10 h-10 object-cover rounded-lg border border-[#E6E0D5] cursor-pointer hover:opacity-90 transition-opacity duration-150"
+            @click="bukaPreviewFoto(b.foto_url, b.nama)"
+          />
+          <div
+            v-else
+            class="w-10 h-10 rounded-lg bg-[#EFEAE1] border border-[#E6E0D5] flex items-center justify-center text-[#7B7266]"
+            title="Tidak ada foto"
+          >
+            <svg class="w-4 h-4 text-[#7B7266]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+        </div>
+      </template>
       <template #cell-kategori="{ baris: b }">{{ namaKategori(b) }}</template>
       <template #cell-kondisi="{ baris: b }">
         <span
           :class="[
-            'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold border whitespace-nowrap',
-            b.kondisi === 'baik' ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-              : b.kondisi === 'semua_rusak' ? 'bg-red-50 text-red-800 border-red-200'
-              : 'bg-yellow-50 text-yellow-800 border-yellow-200',
+            'inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium border whitespace-nowrap',
+            b.kondisi === 'baik' ? 'bg-[#EDF5F0] text-[#2E6A4E] border-[#CFE2D7]'
+              : b.kondisi === 'semua_rusak' ? 'bg-[#FDF1EF] text-[#B9382C] border-[#EBCAC5]'
+              : 'bg-[#FBF5E6] text-[#8A5A0A] border-[#E6D4A8]',
           ]"
         >
           {{ labelKondisi(b.kondisi) }}
         </span>
       </template>
       <template #cell-aksi="{ baris: b }">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <TombolBesar varian="sekunder" ukuran="sedang" @click="router.push(`/admin/barang/${b.id}/ubah`)">Ubah</TombolBesar>
-          <TombolBesar varian="sekunder" ukuran="sedang" @click="bukaStok(b)">Stok</TombolBesar>
-          <TombolBesar
-            v-if="b.tersedia > 0"
-            varian="sekunder"
-            ukuran="sedang"
-            @click="bukaRusak(b)"
-          >Tandai Rusak</TombolBesar>
+        <div class="flex items-center gap-2">
+          <TombolBesar varian="sekunder" ukuran="sedang" @click="bukaEdit(b)">Edit</TombolBesar>
           <TombolBesar varian="bahaya" ukuran="sedang" @click="mintaHapus(b)">Hapus</TombolBesar>
         </div>
       </template>
     </TabelData>
 
-    <!-- Modal penyesuaian stok / tandai rusak -->
+    <!-- Modal Edit Terpadu: Foto & Data Barang, Penyesuaian Stok, Tandai Rusak -->
     <div
-      v-if="modalAksi"
-      class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+      v-if="modalEdit"
+      class="fixed inset-0 z-50 bg-[#191613]/60 flex items-center justify-center p-3 sm:p-4 backdrop-blur-xs overflow-y-auto"
       role="dialog"
       aria-modal="true"
     >
-      <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">{{ judulAksi() }} — {{ targetAksi?.nama }}</h3>
-
-        <div v-if="jenisAksi === 'stok'" class="space-y-4">
-          <FormField id="a-arah" label="Arah" wajib>
-            <select
-              id="a-arah"
-              v-model="arah"
-              class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
-            >
-              <option value="tambah">Tambah</option>
-              <option value="kurang">Kurang</option>
-            </select>
-          </FormField>
-
-          <FormField id="a-jumlah" label="Jumlah" wajib>
-            <InputJumlah id="a-jumlah" v-model="jumlah" :min="1" :max="999" />
-          </FormField>
+      <div class="bg-[#FDFBF7] rounded-2xl max-w-2xl w-full shadow-[0_20px_56px_rgba(25,22,19,0.22)] border border-[#E6E0D5] overflow-hidden my-auto max-h-[92vh] flex flex-col">
+        <!-- Header Modal Edit -->
+        <div class="px-6 py-4 border-b border-[#E6E0D5] flex items-center justify-between bg-[#F7F4EE] shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-lg overflow-hidden bg-[#EFEAE1] border border-[#E6E0D5] shrink-0 flex items-center justify-center">
+              <img
+                v-if="previewFotoEdit || fotoUrlEdit"
+                :src="previewFotoEdit || fotoUrlEdit"
+                :alt="namaEdit"
+                class="w-full h-full object-cover"
+              />
+              <svg v-else class="w-5 h-5 text-[#7B7266]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-base sm:text-lg font-medium text-[#1F1B16] truncate">
+                Edit Barang: {{ targetEdit?.nama }}
+              </h3>
+              <p class="text-xs text-[#5E554A] font-mono tabular-nums truncate mt-0.5">
+                {{ namaKategori(targetEdit) }} &middot; Total {{ targetEdit?.total }} / Tersedia {{ targetEdit?.tersedia }} / Rusak {{ targetEdit?.rusak }}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="p-1.5 rounded-lg text-[#7B7266] hover:text-[#1F1B16] hover:bg-[#EFEAE1] transition-colors duration-150 shrink-0 cursor-pointer"
+            aria-label="Tutup modal edit"
+            @click="modalEdit = false"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
-        <FormField v-else id="a-jumlah" label="Jumlah Unit Rusak" wajib bantuan="Maksimal tersedia saat ini.">
-          <InputJumlah id="a-jumlah" v-model="jumlah" :min="1" :max="maksAksi()" />
-        </FormField>
+        <!-- Scrollable Form Body -->
+        <div class="p-6 overflow-y-auto space-y-6 text-sm">
+          <!-- 1. Bagian Foto & Data Pokok Barang -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between pb-1.5 border-b border-[#E6E0D5]">
+              <h4 class="text-xs font-medium text-[#5E554A]">
+                1. Foto &amp; Data Barang
+              </h4>
+            </div>
 
-        <FormField
-          id="a-alasan"
-          label="Alasan"
-          wajib
-          bantuan="Wajib. Tercatat di mutasi stok dan jejak audit."
-        >
-          <input
-            id="a-alasan"
-            v-model="alasan"
-            type="text"
-            maxlength="500"
-            class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
-          >
-        </FormField>
+            <!-- Upload Foto Langsung -->
+            <div>
+              <label class="block text-xs font-medium text-[#1F1B16] mb-1.5">Foto Barang</label>
+              <div class="flex items-start gap-4">
+                <div class="relative w-20 h-20 rounded-xl overflow-hidden bg-[#EFEAE1] border border-[#E6E0D5] shrink-0 flex items-center justify-center">
+                  <img
+                    v-if="previewFotoEdit || fotoUrlEdit"
+                    :src="previewFotoEdit || fotoUrlEdit"
+                    :alt="namaEdit"
+                    class="w-full h-full object-cover"
+                  />
+                  <svg v-else class="w-8 h-8 text-[#9E9588]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
 
-        <div class="flex justify-end gap-2">
-          <TombolBesar varian="sekunder" ukuran="sedang" @click="modalAksi = false">Batal</TombolBesar>
-          <TombolBesar varian="primer" ukuran="sedang" :memuat="sedangKirim" @click="jalankanAksi">Simpan</TombolBesar>
+                <div class="space-y-1.5 min-w-0">
+                  <input
+                    ref="inputBerkasEditRef"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    class="hidden"
+                    @change="onPilihFotoEdit"
+                  />
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1F1B16] text-[#FDFBF7] hover:bg-[#332C24] transition-colors duration-150 cursor-pointer"
+                      @click="inputBerkasEditRef?.click()"
+                    >
+                      {{ (previewFotoEdit || fotoUrlEdit) ? 'Ganti Foto' : 'Unggah Foto' }}
+                    </button>
+                    <button
+                      v-if="previewFotoEdit || fotoUrlEdit"
+                      type="button"
+                      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FDF1EF] text-[#B9382C] border border-[#EBCAC5] hover:bg-[#F9E3DF] transition-colors duration-150 cursor-pointer"
+                      @click="buangFotoEdit"
+                    >
+                      Hapus Foto
+                    </button>
+                  </div>
+                  <p class="text-[11px] text-[#7B7266]">
+                    Format berkas: JPEG, PNG, atau WebP (maksimal 2 MB)
+                  </p>
+                  <p v-if="galatEdit.foto" class="text-xs text-[#B9382C] font-medium">
+                    {{ galatEdit.foto }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nama & Kategori -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField id="edit-nama" label="Nama Barang" wajib :galat="galatEdit.nama">
+                <input
+                  id="edit-nama"
+                  v-model="namaEdit"
+                  type="text"
+                  maxlength="150"
+                  placeholder="Nama barang inventaris"
+                  class="w-full min-h-[42px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
+                />
+              </FormField>
+
+              <FormField id="edit-kategori" label="Kategori" wajib :galat="galatEdit.kategori_id">
+                <select
+                  id="edit-kategori"
+                  v-model="kategoriIdEdit"
+                  class="w-full min-h-[42px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
+                >
+                  <option value="" disabled>Pilih Kategori</option>
+                  <option v-for="k in kategoriDaftar" :key="k.id" :value="String(k.id)">
+                    {{ k.nama }}
+                  </option>
+                </select>
+              </FormField>
+            </div>
+
+            <!-- Deskripsi -->
+            <FormField id="edit-deskripsi" label="Deskripsi" bantuan="Opsional">
+              <textarea
+                id="edit-deskripsi"
+                v-model="deskripsiEdit"
+                rows="2"
+                maxlength="500"
+                placeholder="Keterangan tambahan barang"
+                class="w-full px-3.5 py-2.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15 transition-[background-color,border-color,box-shadow] duration-150"
+              ></textarea>
+            </FormField>
+
+            <!-- Boleh Diperpanjang -->
+            <div class="flex items-center gap-2.5">
+              <input
+                id="edit-perpanjang"
+                v-model="bolehDiperpanjangEdit"
+                type="checkbox"
+                class="w-4 h-4 rounded border-[#D4CCB8] accent-[#A35A18]"
+              />
+              <label for="edit-perpanjang" class="text-xs text-[#5E554A] cursor-pointer select-none">
+                Izinkan peminjaman barang ini diperpanjang oleh peminjam
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. Bagian Penyesuaian Stok -->
+          <div class="space-y-3 pt-3 border-t border-[#E6E0D5]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+              <h4 class="text-xs font-medium text-[#5E554A]">
+                2. Penyesuaian Stok (Kurang / Tambah Stok)
+              </h4>
+              <div class="flex items-center gap-1.5 text-xs font-mono tabular-nums">
+                <span class="px-2 py-0.5 rounded-md bg-[#EFEAE1] text-[#5E554A] font-medium">Total: {{ targetEdit?.total }}</span>
+                <span class="px-2 py-0.5 rounded-md bg-[#EDF5F0] text-[#2E6A4E] font-medium border border-[#CFE2D7]">Tersedia: {{ targetEdit?.tersedia }}</span>
+                <span class="px-2 py-0.5 rounded-md bg-[#FDF1EF] text-[#B9382C] font-medium border border-[#EBCAC5]">Rusak: {{ targetEdit?.rusak }}</span>
+              </div>
+            </div>
+
+            <div class="p-4 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="text-xs font-medium text-[#1F1B16]">Pilih Aksi Stok:</span>
+                <div class="inline-flex rounded-xl border border-[#E6E0D5] p-0.5 bg-[#EFEAE1] text-xs">
+                  <button
+                    type="button"
+                    :class="[
+                      'px-2.5 py-1.5 rounded-lg font-medium transition-colors duration-150 cursor-pointer',
+                      modeStok === 'tidak' ? 'bg-[#FDFBF7] text-[#1F1B16] shadow-2xs' : 'text-[#5E554A] hover:text-[#1F1B16]'
+                    ]"
+                    @click="modeStok = 'tidak'"
+                  >
+                    Tidak Berubah
+                  </button>
+                  <button
+                    type="button"
+                    :disabled="!targetEdit || targetEdit.tersedia < 1"
+                    :class="[
+                      'px-2.5 py-1.5 rounded-lg font-medium transition-colors duration-150 cursor-pointer',
+                      modeStok === 'kurang' ? 'bg-[#A35A18] text-[#FDFBF7]' : 'text-[#5E554A] hover:text-[#A35A18]',
+                      (!targetEdit || targetEdit.tersedia < 1) ? 'opacity-50 cursor-not-allowed' : ''
+                    ]"
+                    @click="if (targetEdit && targetEdit.tersedia >= 1) { modeStok = 'kurang'; arah = 'kurang' }"
+                  >
+                    Kurang Stok (-)
+                  </button>
+                  <button
+                    type="button"
+                    :class="[
+                      'px-2.5 py-1.5 rounded-lg font-medium transition-colors duration-150 cursor-pointer',
+                      modeStok === 'tambah' ? 'bg-[#2E6A4E] text-[#FDFBF7]' : 'text-[#5E554A] hover:text-[#2E6A4E]'
+                    ]"
+                    @click="modeStok = 'tambah'; arah = 'tambah'"
+                  >
+                    Tambah Stok (+)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Input Kurang / Tambah Stok -->
+              <div v-if="modeStok !== 'tidak'" class="pt-3 border-t border-[#E6E0D5] space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                  <FormField
+                    id="stok-jumlah"
+                    :label="modeStok === 'kurang' ? 'Jumlah Unit Dikurangi' : 'Jumlah Unit Ditambah'"
+                    wajib
+                    :galat="galatEdit.jumlah"
+                    :bantuan="modeStok === 'kurang' ? `Maksimal ${targetEdit?.tersedia} unit (stok tersedia)` : 'Jumlah unit fisik barang masuk'"
+                  >
+                    <InputJumlah
+                      id="stok-jumlah"
+                      v-model="jumlah"
+                      :min="1"
+                      :max="modeStok === 'kurang' ? (targetEdit?.tersedia || 1) : 999"
+                    />
+                  </FormField>
+
+                  <FormField
+                    id="stok-alasan"
+                    label="Alasan Penyesuaian"
+                    wajib
+                    :galat="galatEdit.alasan"
+                    bantuan="Wajib diisi untuk catatan mutasi stok"
+                  >
+                    <input
+                      id="stok-alasan"
+                      v-model="alasan"
+                      type="text"
+                      maxlength="500"
+                      :placeholder="modeStok === 'kurang' ? 'Contoh: Koreksi fisik barang hilang / rusak parah' : 'Contoh: Pengadaan unit baru oleh tim IT'"
+                      class="w-full min-h-[42px] px-3.5 bg-[#FDFBF7] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
+                    />
+                  </FormField>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Bagian Tandai Unit Rusak -->
+          <div class="space-y-3 pt-3 border-t border-[#E6E0D5]">
+            <div class="flex items-center justify-between pb-1">
+              <h4 class="text-xs font-medium text-[#5E554A]">
+                3. Tandai Barang Rusak
+              </h4>
+              <span class="text-xs text-[#7B7266]">
+                Unit dipindahkan ke antrean perbaikan
+              </span>
+            </div>
+
+            <div class="p-4 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                  <input
+                    v-model="modeRusak"
+                    type="checkbox"
+                    :disabled="!targetEdit || targetEdit.tersedia < 1"
+                    class="w-4 h-4 rounded border-[#D4CCB8] accent-[#B9382C]"
+                  />
+                  <span class="text-xs font-medium text-[#1F1B16]">
+                    Tandai unit saat ini sebagai rusak
+                  </span>
+                </label>
+                <span v-if="targetEdit && targetEdit.tersedia < 1" class="text-[11px] text-[#8A5A0A] bg-[#FBF5E6] px-2 py-0.5 rounded-md border border-[#E6D4A8]">
+                  Stok tersedia 0
+                </span>
+              </div>
+
+              <!-- Input Tandai Rusak -->
+              <div v-if="modeRusak" class="pt-3 border-t border-[#E6E0D5] space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                  <FormField
+                    id="rusak-jumlah"
+                    label="Jumlah Unit Rusak"
+                    wajib
+                    :galat="galatEdit.jumlahRusak"
+                    :bantuan="`Maksimal ${targetEdit?.tersedia} unit (stok tersedia saat ini)`"
+                  >
+                    <InputJumlah
+                      id="rusak-jumlah"
+                      v-model="jumlahRusak"
+                      :min="1"
+                      :max="targetEdit?.tersedia || 1"
+                    />
+                  </FormField>
+
+                  <FormField
+                    id="rusak-alasan"
+                    label="Alasan / Gejala Kerusakan"
+                    wajib
+                    :galat="galatEdit.alasanRusak"
+                    bantuan="Wajib diisi untuk antrean perbaikan"
+                  >
+                    <input
+                      id="rusak-alasan"
+                      v-model="alasanRusak"
+                      type="text"
+                      maxlength="500"
+                      placeholder="Contoh: Layar retak / port kabel longgar"
+                      class="w-full min-h-[42px] px-3.5 bg-[#FDFBF7] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
+                    />
+                  </FormField>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Modal Edit -->
+        <div class="px-6 py-4 border-t border-[#E6E0D5] bg-[#F7F4EE] flex items-center justify-between shrink-0">
+          <div class="text-xs text-[#B9382C] font-medium">
+            <span v-if="pesanGalat">{{ pesanGalat }}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <TombolBesar varian="sekunder" ukuran="sedang" @click="modalEdit = false">
+              Batal
+            </TombolBesar>
+            <TombolBesar
+              varian="aksen"
+              ukuran="sedang"
+              :memuat="sedangKirim"
+              @click="simpanSemuaEdit"
+            >
+              Simpan Perubahan
+            </TombolBesar>
+          </div>
         </div>
       </div>
     </div>
@@ -326,5 +775,33 @@ watch(() => router.currentRoute.value.path, () => {
       @update:terbuka="modalHapus = $event"
       @konfirmasi="jalankanHapus"
     />
+
+    <!-- Modal Preview Foto Besar -->
+    <div
+      v-if="modalPreviewFoto"
+      class="fixed inset-0 z-50 bg-[#191613]/65 backdrop-blur-xs flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      @click.self="modalPreviewFoto = false"
+    >
+      <div class="bg-[#FDFBF7] rounded-2xl p-4 max-w-lg w-full shadow-[0_20px_56px_rgba(25,22,19,0.25)] border border-[#E6E0D5] space-y-3">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#E6E0D5]">
+          <h3 class="text-sm font-medium text-[#1F1B16] truncate">{{ previewJudul }}</h3>
+          <button
+            type="button"
+            class="text-[#7B7266] hover:text-[#1F1B16] hover:bg-[#EFEAE1] rounded-lg p-1.5 transition-colors duration-150 cursor-pointer"
+            aria-label="Tutup pratinjau foto"
+            @click="modalPreviewFoto = false"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="flex items-center justify-center bg-[#F7F4EE] rounded-xl overflow-hidden max-h-[70vh] border border-[#E6E0D5]">
+          <img :src="previewSrc" :alt="previewJudul" class="max-h-[65vh] object-contain rounded-lg" />
+        </div>
+      </div>
+    </div>
   </section>
 </template>

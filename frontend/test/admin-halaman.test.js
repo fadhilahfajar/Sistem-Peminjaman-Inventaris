@@ -58,6 +58,7 @@ assert.ok(barangForm.includes('createItem') && barangForm.includes('updateItem')
 assert.ok(barangForm.includes('jumlah_awal'), 'BarangFormPage kirim jumlah_awal saat tambah')
 assert.ok(barangForm.includes('boleh_diperpanjang'), 'BarangFormPage kirim boleh_diperpanjang (FR-A-03)')
 assert.ok(barangForm.includes('getItem'), 'BarangFormPage ubah memuat barang via getItem')
+assert.ok(barangForm.includes('foto') || barangForm.includes('berkasFoto'), 'BarangFormPage mendukung upload foto barang')
 
 // Task 5.6 — Peminjaman: filter lengkap FR-A-05, klik baris, chips ringkasan
 const peminjaman = baca('src/pages/admin/PeminjamanPage.vue')

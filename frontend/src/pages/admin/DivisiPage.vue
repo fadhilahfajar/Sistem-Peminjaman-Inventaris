@@ -24,6 +24,10 @@ const targetToggle = ref(null)
 const modalKonfirmasi = ref(false)
 const modalNonaktif = ref(false)
 
+const targetHapus = ref(null)
+const modalHapus = ref(false)
+const sedangHapus = ref(false)
+
 async function muat() {
   sedangMuat.value = true
   try {
@@ -107,16 +111,40 @@ async function jalankanToggle() {
     targetToggle.value = null
   }
 }
+
+function mintaHapus(divisi) {
+  bersihkan()
+  targetHapus.value = divisi
+  modalHapus.value = true
+}
+
+async function jalankanHapus() {
+  if (!targetHapus.value) return
+  sedangHapus.value = true
+  try {
+    await adminApi.deleteDivision(targetHapus.value.id)
+    toast(`Divisi "${targetHapus.value.nama}" berhasil dihapus.`)
+    modalHapus.value = false
+    targetHapus.value = null
+    await muat()
+  } catch (err) {
+    modalHapus.value = false
+    tanganiGalat(err)
+    toast(pesanGalat.value || 'Gagal menghapus divisi.', 'galat')
+  } finally {
+    sedangHapus.value = false
+  }
+}
 </script>
 
 <template>
   <section class="space-y-6">
-    <div class="flex items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
       <div>
-        <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Divisi</h2>
-        <p class="text-sm text-slate-500 mt-0.5">Tambah, ubah nama, dan nonaktifkan (BR-27).</p>
+        <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Divisi</h2>
+        <p class="text-sm text-[#5E554A] mt-0.5">Kelola data divisi tim: tambah baru, ubah nama, atau nonaktifkan divisi</p>
       </div>
-      <TombolBesar varian="primer" ukuran="sedang" @click="bukaTambah">+ Tambah</TombolBesar>
+      <TombolBesar varian="aksen" ukuran="sedang" @click="bukaTambah">Tambah Divisi</TombolBesar>
     </div>
 
     <PesanGalat v-if="pesanGalat" :pesan="pesanGalat" />
@@ -124,20 +152,20 @@ async function jalankanToggle() {
     <Memuat v-if="sedangMuat" tipe="skeleton" :baris="3" />
     <StatusKosong v-else-if="daftar.length === 0" judul="Belum ada divisi" />
 
-    <div v-else class="bg-white rounded-xl border border-slate-200 shadow-xs divide-y divide-slate-100">
+    <div v-else class="bg-[#FDFBF7] rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] divide-y divide-[#E6E0D5]">
       <div
         v-for="d in daftar"
         :key="d.id"
-        class="flex flex-wrap items-center gap-3 px-4 py-3"
+        class="flex flex-wrap items-center gap-3 px-5 py-3.5"
       >
         <div class="flex-1 min-w-0">
-          <p class="font-semibold text-slate-900 truncate">{{ d.nama }}</p>
+          <p class="font-medium text-[#1F1B16] truncate">{{ d.nama }}</p>
         </div>
 
         <span
           :class="[
-            'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border whitespace-nowrap',
-            d.aktif ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-300',
+            'inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium border whitespace-nowrap',
+            d.aktif ? 'bg-[#EDF5F0] text-[#2E6A4E] border-[#CFE2D7]' : 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
           ]"
         >
           {{ d.aktif ? 'Aktif' : 'Nonaktif' }}
@@ -153,6 +181,7 @@ async function jalankanToggle() {
           >
             {{ d.aktif ? 'Nonaktifkan' : 'Aktifkan' }}
           </TombolBesar>
+          <TombolBesar varian="bahaya" ukuran="sedang" @click="mintaHapus(d)">Hapus</TombolBesar>
         </div>
       </div>
     </div>
@@ -160,12 +189,12 @@ async function jalankanToggle() {
     <!-- Form tambah/ubah nama -->
     <div
       v-if="modeForm !== 'tutup'"
-      class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 bg-[#191613]/60 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">
+      <div class="bg-[#FDFBF7] rounded-2xl p-6 max-w-md w-full shadow-[0_16px_48px_rgba(25,22,19,0.2)] border border-[#E6E0D5] space-y-4">
+        <h3 class="text-lg font-medium text-[#1F1B16]">
           {{ modeForm === 'tambah' ? 'Tambah Divisi' : 'Ubah Divisi' }}
         </h3>
 
@@ -175,13 +204,13 @@ async function jalankanToggle() {
             v-model="nama"
             type="text"
             maxlength="100"
-            class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)] focus:border-transparent"
+            class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
           >
         </FormField>
 
-        <div class="flex justify-end gap-2">
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#E6E0D5]">
           <TombolBesar varian="sekunder" ukuran="sedang" @click="modeForm = 'tutup'">Batal</TombolBesar>
-          <TombolBesar varian="primer" ukuran="sedang" :memuat="sedangKirim" @click="simpan">
+          <TombolBesar varian="aksen" ukuran="sedang" :memuat="sedangKirim" @click="simpan">
             {{ modeForm === 'tambah' ? 'Tambah' : 'Simpan' }}
           </TombolBesar>
         </div>
@@ -198,6 +227,19 @@ async function jalankanToggle() {
       :memuat="modalNonaktif"
       @update:terbuka="modalKonfirmasi = $event"
       @konfirmasi="jalankanToggle"
+    />
+
+    <!-- Konfirmasi hapus -->
+    <ModalKonfirmasi
+      :terbuka="modalHapus"
+      judul="Hapus Divisi"
+      :pesan="`Hapus divisi &quot;${targetHapus?.nama}&quot; secara permanen? Tindakan ini hanya dapat dilakukan bila divisi belum pernah memiliki riwayat peminjaman.`"
+      teks-batal="Batal"
+      teks-konfirmasi="Ya, Hapus"
+      varian-konfirmasi="bahaya"
+      :memuat="sedangHapus"
+      @update:terbuka="modalHapus = $event"
+      @konfirmasi="jalankanHapus"
     />
   </section>
 </template>

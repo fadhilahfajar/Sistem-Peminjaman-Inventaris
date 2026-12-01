@@ -32,19 +32,19 @@ function selesai() {
   <div v-if="dataPinjam" class="space-y-8 max-w-2xl mx-auto py-4">
     <!-- Header Sukses (Sembunyi saat cetak fisik) -->
     <div class="print:hidden text-center space-y-2">
-      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3">
-        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+      <div class="w-14 h-14 bg-[#EDF5F0] text-[#2E6A4E] border border-[#CFE2D7] rounded-2xl flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6 text-[#2E6A4E]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
         </svg>
       </div>
 
-      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
-        {{ dataPinjam.pemesanan ? 'Pemesanan Berhasil Dibuat!' : 'Peminjaman Berhasil!' }}
+      <h2 class="text-2xl md:text-3xl font-medium text-[#1F1B16]">
+        {{ dataPinjam.pemesanan ? 'Pemesanan Berhasil Dibuat' : 'Peminjaman Berhasil Dicatat' }}
       </h2>
 
-      <p class="text-slate-600 text-base max-w-md mx-auto">
+      <p class="text-[#5E554A] text-sm md:text-base max-w-md mx-auto leading-relaxed">
         <template v-if="dataPinjam.pemesanan">
-          Pemesanan untuk tanggal <strong>{{ formatTanggalIndo(dataPinjam.tanggal_pinjam) }}</strong> telah dicatat dan stok barang telah ditahan.
+          Pemesanan untuk tanggal <strong class="font-medium text-[#1F1B16]">{{ formatTanggalIndo(dataPinjam.tanggal_pinjam) }}</strong> telah dicatat dan stok barang telah ditahan.
         </template>
         <template v-else>
           Permohonan peminjaman inventaris Anda telah dicatat dalam sistem.
@@ -53,8 +53,8 @@ function selesai() {
     </div>
 
     <!-- Peringatan Simpan Kode (Sembunyi saat cetak fisik) -->
-    <div class="print:hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm text-center">
-      <strong>PENTING:</strong> Catat atau foto <strong>Kode Peminjaman</strong> di bawah ini. Kode ini diperlukan saat pengambilan, pengecekan, perpanjangan, dan pengembalian barang.
+    <div class="print:hidden p-4 rounded-xl bg-[#FBF5E6] border border-[#E6D4A8] text-[#5E4212] text-xs md:text-sm text-center leading-relaxed">
+      <strong class="font-medium text-[#1F1B16]">Simpan kode Anda:</strong> Catat atau foto <strong class="font-mono font-medium text-[#1F1B16]">Kode Peminjaman</strong> di bawah ini. Kode diperlukan saat pengambilan, pengecekan, perpanjangan, dan pengembalian barang.
     </div>
 
     <!-- Struk Cetak Komponen (FR-K-03, T-39, UI-06) -->
@@ -73,9 +73,9 @@ function selesai() {
     />
 
     <!-- Tombol Selesai (Sembunyi saat cetak fisik) -->
-    <div class="print:hidden pt-4 flex justify-center">
+    <div class="print:hidden pt-2 flex justify-center">
       <TombolBesar
-        varian="primer"
+        varian="aksen"
         ukuran="besar"
         class="w-full sm:w-auto sm:min-w-[240px]"
         @click="selesai"
