@@ -18,6 +18,7 @@ const SFC = [
   'src/components/Navbar.vue',
   'src/components/TabelData.vue',
   'src/components/FilterBar.vue',
+  'src/components/KartuAngka.vue',
 ]
 
 for (const file of SFC) {

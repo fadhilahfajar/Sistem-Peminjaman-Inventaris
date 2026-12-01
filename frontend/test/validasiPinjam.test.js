@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { normalisasiTelepon, validasiFormPinjam } from './validasiPinjam.js'
+import { normalisasiTelepon, validasiFormPinjam } from '../src/utils/validasiPinjam.js'
 
 const config = {
   hariIni: '2026-11-20',

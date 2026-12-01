@@ -1,31 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  /* R-06: system-ui stack dipilih karena kiosk internal butuh font sistem, bukan merek. Alasan: keterbacaan tinggi di layar sentuh, tanpa unduh font eksternal. */
-  --text-kiosk: 1.125rem;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --text-kiosk: 1.0625rem;
   --text-admin: 0.9375rem;
   --spacing-sentuh: 2.75rem;
+  --ease-halus: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --color-aksen: #1d4ed8;
-  --color-aksen-hover: #1e40af;
-  --color-aksen-lembut: #dbeafe;
+  --color-aksen: #a35a18;
+  --color-aksen-hover: #8c4b12;
+  --color-aksen-lembut: #f6e9d8;
+  --color-aksen-terang: #e6a962;
 
-  /* R-01: Blue accent reserved for primary CTA dan keyboard focus.
-     Secondary actions pakai slate; status colors semantic, bukan dekoratif. */
-  /* R-04: Inline SVG icon pakai stroke tebal konsisten untuk jelas di 44px touch target. */
+  --color-lime-verdantora: #a35a18;
+  --color-lime-verdantora-hover: #8c4b12;
+  --color-forest-dark: #191613;
+  --color-forest-card: #24201c;
+  --color-forest-border: #302b25;
+  --color-sage-light: #f7f4ee;
+  --color-sage-muted: #efeae1;
+  --color-sage-border: #e6e0d5;
+  --color-sage-text: #5e554a;
 
-  --color-status-dipesan: #f3e8ff;
-  --color-status-dipesan-teks: #6b21a8;
-  --color-status-dipinjam: #dbeafe;
-  --color-status-dipinjam-teks: #1e40af;
-  --color-status-terlambat: #fee2e2;
-  --color-status-terlambat-teks: #991b1b;
-  --color-status-menunggu: #fef9c3;
-  --color-status-menunggu-teks: #854d0e;
-  --color-status-selesai: #dcfce7;
-  --color-status-selesai-teks: #166534;
-  --color-status-batal: #e2e8f0;
-  --color-status-batal-teks: #1e293b;
+  --color-status-dipesan: #f5f1f8;
+  --color-status-dipesan-teks: #66487d;
+  --color-status-dipinjam: #eff4f8;
+  --color-status-dipinjam-teks: #2e5a7d;
+  --color-status-terlambat: #fdf1ef;
+  --color-status-terlambat-teks: #b9382c;
+  --color-status-menunggu: #fbf5e6;
+  --color-status-menunggu-teks: #925e12;
+  --color-status-selesai: #eef6f1;
+  --color-status-selesai-teks: #2f6f4e;
+  --color-status-batal: #efeae1;
+  --color-status-batal-teks: #5e554a;
 }
 
 @layer base {
@@ -34,50 +43,25 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-aksen);
+    outline: 2px solid var(--color-aksen);
     outline-offset: 2px;
   }
 
-  /* R-39: pointer di kontrol aktif, sekali di base. Disabled tetap not-allowed. */
-  button:not(:disabled),
   a[href],
+  button:not(:disabled),
   summary,
-  select,
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
   label[for],
   [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
   }
 
   button:disabled,
+  select:disabled,
+  input:disabled,
   [aria-disabled="true"] {
     cursor: not-allowed;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-
-  /* R-19: Polyfill untuk tailwindcss-animate tanpa dependency tambahan. */
-  @keyframes enter {
-    from {
-      opacity: var(--tw-enter-opacity, 1);
-      transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
-        scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1));
-    }
-  }
-  .animate-in {
-    animation-name: enter;
-    animation-duration: 150ms;
-    animation-fill-mode: both;
-  }
-  .fade-in { --tw-enter-opacity: 0; }
-  .zoom-in-95 { --tw-enter-scale: 0.95; }
-  .slide-in-from-bottom-4 { --tw-enter-translate-y: 1rem; }
-  .duration-200 { animation-duration: 200ms; }
 }

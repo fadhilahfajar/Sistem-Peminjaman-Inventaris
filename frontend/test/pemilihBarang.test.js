@@ -6,7 +6,7 @@ import {
   ringkasanNama,
   statusPilihan,
   toggleDipilih,
-} from './pemilihBarang.js'
+} from '../src/utils/pemilihBarang.js'
 
 const barang = [
   { id: 1, nama: 'Laptop', tersedia: 3 },

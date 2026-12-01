@@ -22,6 +22,14 @@ export const kioskApi = {
   },
 
   /**
+   * Ambil ringkasan statistik stok inventaris publik.
+   * @param {{ q?: string, kategori?: string|number }} params
+   */
+  getStats(params = {}) {
+    return client.get('/api/kiosk/items/stats', { params })
+  },
+
+  /**
    * Ambil daftar kategori aktif.
    */
   getCategories() {

@@ -24,31 +24,31 @@ const konfigurasi = computed(() => {
     case 'sebagian':
       return {
         teks: 'Sebagian',
-        kelas: 'bg-amber-100 text-amber-800 border-amber-300',
+        kelas: 'bg-[#FBF5E6] text-[#8A5A0A] border-[#E6D4A8]',
       }
     case 'ada_klaim_menunggu':
     case 'klaim_menunggu':
       return {
         teks: 'Ada klaim menunggu',
-        kelas: 'bg-yellow-100 text-yellow-800 border-yellow-300',
+        kelas: 'bg-[#FBF5E6] text-[#8A5A0A] border-[#E6D4A8]',
       }
     case 'diperpanjang': {
       const info = props.diperpanjangKali > 0 ? ` ${props.diperpanjangKali}×` : ''
       return {
         teks: `Diperpanjang${info}`,
-        kelas: 'bg-blue-100 text-blue-800 border-blue-300',
+        kelas: 'bg-[#EFF4F8] text-[#2E5A7D] border-[#CDDCE8]',
       }
     }
     case 'ada_catatan':
     case 'catatan':
       return {
         teks: 'Ada catatan',
-        kelas: 'bg-slate-100 text-slate-800 border-slate-300',
+        kelas: 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
       }
     default:
       return {
         teks: props.lencana,
-        kelas: 'bg-slate-100 text-slate-700 border-slate-200',
+        kelas: 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
       }
   }
 })
@@ -57,9 +57,9 @@ const konfigurasi = computed(() => {
 <template>
   <span
     :class="[
-      'inline-flex items-center font-medium rounded-md border tracking-wide whitespace-nowrap',
-      ukuran === 'kecil' && 'px-2 py-0.5 text-xs',
-      ukuran === 'sedang' && 'px-2.5 py-1 text-xs md:text-sm',
+      'inline-flex items-center font-medium rounded-lg border whitespace-nowrap',
+      ukuran === 'kecil' && 'px-2 py-0.5 text-[11px]',
+      ukuran === 'sedang' && 'px-2.5 py-1 text-xs',
       konfigurasi.kelas,
     ]"
   >

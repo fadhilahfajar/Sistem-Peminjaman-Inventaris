@@ -24,41 +24,48 @@ const konfigurasi = computed(() => {
     case 'dipesan':
       return {
         teks: 'Dipesan',
-        kelas: 'bg-[var(--color-status-dipesan,#f3e8ff)] text-[var(--color-status-dipesan-teks,#6b21a8)] border-purple-200',
+        kelas: 'bg-[#F5F1F8] text-[#66487D] border-[#DDD1E6]',
+        dot: 'bg-[#7A5994]',
       }
     case 'dipinjam':
       return {
         teks: 'Dipinjam',
-        kelas: 'bg-[var(--color-status-dipinjam,#dbeafe)] text-[var(--color-status-dipinjam-teks,#1e40af)] border-blue-200',
+        kelas: 'bg-[#EFF4F8] text-[#2E5A7D] border-[#CBDCE8]',
+        dot: 'bg-[#3C729C]',
       }
     case 'terlambat': {
-      const infoHari = props.hariTerlambat > 0 ? ` (${props.hariTerlambat} hari)` : ''
+      const infoHari = props.hariTerlambat > 0 ? ` (${props.hariTerlambat} hr)` : ''
       return {
         teks: `Terlambat${infoHari}`,
-        kelas: 'bg-[var(--color-status-terlambat,#fee2e2)] text-[var(--color-status-terlambat-teks,#991b1b)] border-red-200',
+        kelas: 'bg-[#FDF1EF] text-[#B9382C] border-[#F2CFCB]',
+        dot: 'bg-[#B9382C]',
       }
     }
     case 'menunggu_verifikasi':
     case 'menunggu verifikasi':
       return {
         teks: 'Menunggu Verifikasi',
-        kelas: 'bg-[var(--color-status-menunggu,#fef9c3)] text-[var(--color-status-menunggu-teks,#854d0e)] border-amber-200',
+        kelas: 'bg-[#FBF5E6] text-[#925E12] border-[#EBD9B2]',
+        dot: 'bg-[#B4771B]',
       }
     case 'selesai':
       return {
         teks: 'Selesai',
-        kelas: 'bg-[var(--color-status-selesai,#dcfce7)] text-[var(--color-status-selesai-teks,#166534)] border-emerald-200',
+        kelas: 'bg-[#EEF6F1] text-[#2F6F4E] border-[#C7E0D1]',
+        dot: 'bg-[#2F6F4E]',
       }
     case 'dibatalkan':
     case 'batal':
       return {
         teks: 'Dibatalkan',
-        kelas: 'bg-[var(--color-status-batal,#e2e8f0)] text-[var(--color-status-batal-teks,#1e293b)] border-slate-300',
+        kelas: 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
+        dot: 'bg-[#7B7266]',
       }
     default:
       return {
         teks: props.status,
-        kelas: 'bg-slate-100 text-slate-700 border-slate-200',
+        kelas: 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
+        dot: 'bg-[#7B7266]',
       }
   }
 })
@@ -67,13 +74,17 @@ const konfigurasi = computed(() => {
 <template>
   <span
     :class="[
-      'inline-flex items-center font-bold rounded-full border tracking-wide whitespace-nowrap',
+      'inline-flex items-center gap-1.5 font-medium rounded-md border whitespace-nowrap select-none tabular-nums',
       ukuran === 'kecil' && 'px-2 py-0.5 text-xs',
-      ukuran === 'sedang' && 'px-3 py-1 text-xs md:text-sm',
-      ukuran === 'besar' && 'px-4 py-1.5 text-sm md:text-base',
+      ukuran === 'sedang' && 'px-2.5 py-1 text-xs',
+      ukuran === 'besar' && 'px-3 py-1.5 text-xs md:text-sm',
       konfigurasi.kelas,
     ]"
   >
-    {{ konfigurasi.teks }}
+    <span
+      :class="['w-1.5 h-1.5 rounded-full shrink-0', konfigurasi.dot]"
+      aria-hidden="true"
+    />
+    <span>{{ konfigurasi.teks }}</span>
   </span>
 </template>
