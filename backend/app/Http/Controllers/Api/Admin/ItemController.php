@@ -11,6 +11,7 @@ use App\Models\Item;
 use App\Services\BarangService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Storage;
 
 class ItemController extends Controller
 {
@@ -29,8 +30,14 @@ class ItemController extends Controller
 
     public function simpan(SimpanBarangRequest $request): JsonResponse
     {
+        $data = $request->validated();
+
+        if ($request->hasFile('foto')) {
+            $data['foto'] = $request->file('foto')->store('items', 'public');
+        }
+
         $item = $this->barangService->buat(
-            $request->validated(),
+            $data,
             $request->user()->id,
         );
 
@@ -46,9 +53,23 @@ class ItemController extends Controller
 
     public function ubah(UbahBarangRequest $request, Item $item): AdminItemResource
     {
+        $data = $request->validated();
+
+        if ($request->hasFile('foto')) {
+            if ($item->foto && Storage::disk('public')->exists($item->foto)) {
+                Storage::disk('public')->delete($item->foto);
+            }
+            $data['foto'] = $request->file('foto')->store('items', 'public');
+        } elseif ($request->boolean('hapus_foto')) {
+            if ($item->foto && Storage::disk('public')->exists($item->foto)) {
+                Storage::disk('public')->delete($item->foto);
+            }
+            $data['foto'] = null;
+        }
+
         $itemDiubah = $this->barangService->ubah(
             $item,
-            $request->validated(),
+            $data,
             $request->user()->id,
         );
 

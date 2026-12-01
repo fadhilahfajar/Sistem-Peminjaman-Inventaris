@@ -63,6 +63,8 @@ it('render HTML rekap memuat judul, waktu cetak, XSS ter-escape, dan tanpa telep
 
     expect($html)->toContain('Laporan Rekap Peminjaman')
         ->and($html)->toContain('2026-11-17 08:30:00')
+        ->and($html)->toContain('<th>Keperluan</th>')
+        ->and($html)->not->toContain('<th>Catatan</th>')
         ->and($html)->toContain('&lt;script&gt;')
         ->and($html)->not->toContain('<script>alert(1)')
         ->and($html)->not->toContain('081234567890')

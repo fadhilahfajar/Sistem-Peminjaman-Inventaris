@@ -18,15 +18,18 @@ use Illuminate\Support\Facades\Route;
 Route::get('categories', [CategoryController::class, 'index']);
 Route::post('categories', [CategoryController::class, 'simpan']);
 Route::patch('categories/{kategori}', [CategoryController::class, 'ubah']);
+Route::delete('categories/{kategori}', [CategoryController::class, 'hapus']);
 
 Route::get('divisions', [DivisionController::class, 'index']);
 Route::post('divisions', [DivisionController::class, 'simpan']);
 Route::patch('divisions/{divisi}', [DivisionController::class, 'ubah']);
+Route::delete('divisions/{divisi}', [DivisionController::class, 'hapus']);
 
 Route::get('items', [ItemController::class, 'index']);
 Route::post('items', [ItemController::class, 'simpan']);
 Route::get('items/{item}', [ItemController::class, 'tampil']);
 Route::put('items/{item}', [ItemController::class, 'ubah']);
+Route::post('items/{item}', [ItemController::class, 'ubah']);
 Route::delete('items/{item}', [ItemController::class, 'hapus']);
 
 Route::post('items/{item}/stock-adjustments', [ItemStockController::class, 'penyesuaian']);
