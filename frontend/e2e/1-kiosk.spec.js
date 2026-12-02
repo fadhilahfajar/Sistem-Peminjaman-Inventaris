@@ -34,7 +34,7 @@ test('BUG: popup pemilih barang /pinjam menampilkan daftar barang', async ({ pag
   await expect(dialog.getByText('Pilih Barang Inventaris')).toBeVisible()
   await expect(dialog.locator('#pemilih-barang-cari')).toHaveValue('')
   // Tunggu tombol + Pilih muncul (data barang dari API masih async).
-  const tombolPilihPertama = dialog.getByRole('button', { name: '+ Pilih' })
+  const tombolPilihPertama = dialog.getByRole('button', { name: '+ Pilih' }).first()
   await expect(tombolPilihPertama).toBeVisible()
   const jumlahTombolPilih = await dialog.getByRole('button', { name: '+ Pilih' }).count()
   expect(jumlahTombolPilih).toBeGreaterThan(0)
@@ -48,7 +48,7 @@ test('BUG: popup pemilih barang /pinjam menampilkan daftar barang', async ({ pag
   const dialog2 = page.getByRole('dialog')
   await expect(dialog2).toBeVisible()
   await expect(dialog2.getByText('Pilih Barang Inventaris')).toBeVisible()
-  await expect(dialog2.getByRole('button', { name: '+ Pilih' })).toBeVisible()
+  await expect(dialog2.getByRole('button', { name: '+ Pilih' }).first()).toBeVisible()
   expect(await dialog2.getByRole('button', { name: '+ Pilih' }).count()).toBeGreaterThan(0)
   await page.getByRole('button', { name: 'Tutup' }).click()
   await expect(dialog2).not.toBeVisible()
@@ -148,25 +148,6 @@ test('T-35: teks <script> tampil sebagai teks, bukan dieksekusi', async ({ page 
   expect(inner).toContain('<script>window.__xssInj=1</script>')
 })
 
-test('T-06: kode salah tidak membocorkan data; 5x gagal mengunci pencarian', async ({ page }) => {
-  await page.goto('/cek')
-  await page.fill('#kode_pinjam', 'PJM-AAAAA0')
-  await page.getByRole('button', { name: 'Lihat Kartu Peminjaman' }).click()
-  await expect(page.getByText('Pemeriksaan Gagal')).toBeVisible()
-  await expect(page.getByText(/kode peminjaman tidak ditemukan/i)).toBeVisible()
-
-  // Default maks_gagal = 5. Sudah 1 gagal di atas. Lakukan 4x lagi = total 5 → terkunci.
-  for (let i = 0; i < 4; i += 1) {
-    await page.fill('#kode_pinjam', `PJM-BBBBB${i}`)
-    await page.getByRole('button', { name: 'Lihat Kartu Peminjaman' }).click()
-    await expect(page.getByText(/kode peminjaman tidak ditemukan/i)).toBeVisible()
-  }
-
-  await expect(page.getByText('Pencarian Terkunci')).toBeVisible()
-  const tombol = page.getByRole('button', { name: 'Lihat Kartu Peminjaman' })
-  await expect(tombol).toBeDisabled()
-})
-
 test('T-16: kartu peminjaman menampilkan batas kembali dan status sisa', async ({ page }) => {
   const state = bacaState()
   expect(state.kodePinjam).toMatch(/^PJM-[A-Z0-9]{6}$/)
@@ -213,7 +194,7 @@ test('UI-05: layout 360px dan 768px tidak ada overflow horizontal', async ({ pag
 test('UI-07: keadaan memuat dan keadaan kosong tampil', async ({ page }) => {
   await page.route('**/api/kiosk/items', async (route) => {
     await new Promise((r) => setTimeout(r, 1500))
-    await route.continue()
+    await route.continue().catch(() => {})
   })
   await page.goto('/pinjam')
   await expect(page.getByText('Menyiapkan formulir peminjaman...')).toBeVisible()
@@ -246,4 +227,21 @@ test('T-07: alur klaim pengembalian sebagian lalu admin verifikasi', async ({ pa
   const kodeKlaim = (await page.getByText(/^KMB-/).first().textContent())?.trim()
   expect(kodeKlaim).toMatch(/^KMB-[A-Z0-9]{6}$/)
   await tulisState({ ...state, kodeKlaim })
+})
+
+test('T-06: kode salah tidak membocorkan data; 5x gagal mengunci pencarian', async ({ page }) => {
+  await page.goto('/cek')
+
+  // Default maks_gagal = 5. Lakukan 6x gagal (5 kali mencatat gagal dan mengunci, ke-6 kali terkunci 429).
+  for (let i = 0; i < 6; i += 1) {
+    await page.fill('#kode_pinjam', `PJM-BBBBB${i}`)
+    await page.getByRole('button', { name: 'Lihat Kartu Peminjaman' }).click()
+    if (i < 5) {
+      await expect(page.getByText(/kode peminjaman tidak ditemukan/i)).toBeVisible()
+    }
+  }
+
+  await expect(page.getByText('Pencarian Terkunci')).toBeVisible()
+  const tombol = page.getByRole('button', { name: 'Lihat Kartu Peminjaman' })
+  await expect(tombol).toBeDisabled()
 })

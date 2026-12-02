@@ -25,3 +25,15 @@ Route::middleware('throttle:kiosk-tulis')->group(function () {
     Route::post('extensions', [ExtensionKioskController::class, 'simpan']);
     Route::post('loans/cancel', [CancelKioskController::class, 'batalkan']);
 });
+
+// Test-only: clear kiosk lookup lockout for current IP (local E2E only)
+if (app()->environment('local', 'testing')) {
+    Route::post('test/clear-kiosk-lock', function () {
+        $ip = request()->ip();
+        \Illuminate\Support\Facades\RateLimiter::clear('cek:' . $ip);
+        \Illuminate\Support\Facades\RateLimiter::clear('uji-e2e|' . $ip);
+        \Illuminate\Support\Facades\Cache::forget('kiosk_lookup:lock:' . $ip);
+        \Illuminate\Support\Facades\Cache::forget('kiosk_lookup:gagal:' . $ip);
+        return response()->json(['ok' => true]);
+    });
+}
