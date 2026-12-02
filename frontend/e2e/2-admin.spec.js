@@ -64,6 +64,11 @@ test('T-33: halaman stok rusak admin render daftar tanpa crash', async ({ page }
   await expect(page.getByRole('heading', { name: 'Stok Rusak' })).toBeVisible()
 })
 
+test.beforeAll(async ({ request }) => {
+  // Clear kiosk lookup lockout left by T-06 so T-13 can do valid lookup
+  await request.post('/api/kiosk/test/clear-kiosk-lock')
+})
+
 test('T-13 + UI-04: admin verifikasi klaim lalu kartu kiosk menampilkan catatan admin', async ({
   browser,
   page,
@@ -73,11 +78,18 @@ test('T-13 + UI-04: admin verifikasi klaim lalu kartu kiosk menampilkan catatan 
 
   await loginAdmin(page)
   await page.goto('/admin/verifikasi')
-  await page.getByText(state.kodeKlaim).first().click()
+  await expect(page.getByRole('table')).toBeVisible()
+  await page.getByRole('cell', { name: state.kodeKlaim }).first().click()
 
-  await page.getByRole('button', { name: /Setujui sesuai laporan/i }).click()
+  // Buat mismatch (ubah kondisi jadi rusak) supaya field catatan muncul & Simpan aktif
+  await page.getByRole('spinbutton', { name: /Rusak/i }).first().fill('1')
+  await page.getByRole('spinbutton', { name: /Baik/i }).first().fill('0')
+  const catatan = 'Verifikasi manual uji E2E - ditemukan kerusakan ringan'
+  await page.getByRole('textbox', { name: /Catatan admin/i }).fill(catatan)
   await page.getByRole('button', { name: 'Simpan Verifikasi' }).click()
-  await expect(page.getByText('Klaim diverifikasi. Stok sudah diperbarui.')).toBeVisible()
+  await expect(page.getByText('Simpan hasil verifikasi ini? Stok langsung berubah sesuai hasil dan klaim tidak bisa diverifikasi ulang.')).toBeVisible()
+  await page.getByRole('button', { name: 'Ya, Simpan' }).click()
+  await expect(page.getByText(/Diverifikasi.*oleh/)).toBeVisible()
 
   const pageK = await browser.newPage()
   await pageK.goto('/cek')
@@ -85,6 +97,7 @@ test('T-13 + UI-04: admin verifikasi klaim lalu kartu kiosk menampilkan catatan 
   await pageK.getByRole('button', { name: 'Lihat Kartu Peminjaman' }).click()
   await expect(pageK.getByRole('heading', { name: 'Kartu Peminjaman' })).toBeVisible()
   await expect(pageK.getByText('Catatan Petugas IT')).toBeVisible()
+  await expect(pageK.getByText(catatan)).toBeVisible()
   await pageK.close()
 })
 
