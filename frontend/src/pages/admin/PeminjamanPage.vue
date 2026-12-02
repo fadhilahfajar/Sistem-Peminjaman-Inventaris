@@ -109,35 +109,35 @@ function bukaDetail(baris) {
 }
 
 function namaDivisi(b) {
-  return b.divisi?.nama ?? ''
+  return b.divisi?.nama ?? '-'
 }
 </script>
 
 <template>
   <section class="space-y-6">
-    <div>
-      <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Daftar Peminjaman</h2>
-      <p class="text-sm text-slate-600 mt-0.5">Filter lengkap, urut terbaru. Klik baris untuk detail.</p>
+    <div class="pb-4 border-b border-[#E6E0D5]">
+      <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Daftar Peminjaman</h2>
+      <p class="text-sm text-[#5E554A] mt-0.5">Pantau riwayat transaksi peminjaman dan klik baris untuk melihat detail</p>
     </div>
 
     <!-- Ringkasan singkat dari angka dasbor (satu sumber data) -->
-    <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-sm">
-      <span class="tabular-nums">
-        <span class="font-bold text-blue-950">{{ sesi.ringkasan?.dipinjam ?? '…' }}</span>
-        <span class="text-blue-800"> Dipinjam</span>
-      </span>
-      <span class="tabular-nums">
-        <span class="font-bold text-red-950">{{ sesi.ringkasan?.terlambat ?? '…' }}</span>
-        <span class="text-red-800"> Terlambat</span>
-      </span>
-      <span class="tabular-nums">
-        <span class="font-bold text-yellow-950">{{ sesi.ringkasan?.menunggu_verifikasi ?? '…' }}</span>
-        <span class="text-yellow-800"> Menunggu Verifikasi</span>
-      </span>
-      <span class="tabular-nums">
-        <span class="font-bold text-emerald-950">{{ sesi.ringkasan?.selesai ?? '…' }}</span>
-        <span class="text-emerald-800"> Selesai</span>
-      </span>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="px-3.5 py-2.5 rounded-xl bg-[#FDFBF7] border border-[#E6E0D5] text-sm flex items-baseline gap-2">
+        <span class="font-mono font-semibold text-[#1F1B16] tabular-nums">{{ sesi.ringkasan?.dipinjam ?? '...' }}</span>
+        <span class="text-xs text-[#5E554A]">Dipinjam</span>
+      </div>
+      <div class="px-3.5 py-2.5 rounded-xl bg-[#FDF1EF] border border-[#EBCAC5] text-sm flex items-baseline gap-2">
+        <span class="font-mono font-semibold text-[#B9382C] tabular-nums">{{ sesi.ringkasan?.terlambat ?? '...' }}</span>
+        <span class="text-xs text-[#8F281E]">Terlambat</span>
+      </div>
+      <div class="px-3.5 py-2.5 rounded-xl bg-[#FBF5E6] border border-[#E6D4A8] text-sm flex items-baseline gap-2">
+        <span class="font-mono font-semibold text-[#8A5A0A] tabular-nums">{{ sesi.ringkasan?.menunggu_verifikasi ?? '...' }}</span>
+        <span class="text-xs text-[#724B08]">Menunggu Verifikasi</span>
+      </div>
+      <div class="px-3.5 py-2.5 rounded-xl bg-[#EDF5F0] border border-[#CFE2D7] text-sm flex items-baseline gap-2">
+        <span class="font-mono font-semibold text-[#2E6A4E] tabular-nums">{{ sesi.ringkasan?.selesai ?? '...' }}</span>
+        <span class="text-xs text-[#23513B]">Selesai</span>
+      </div>
     </div>
 
     <FilterBar :memuat="sedangMuat" @terapkan="terapkan" @atur-ulang="aturUlang">
@@ -146,7 +146,7 @@ function namaDivisi(b) {
           id="pl-q"
           v-model="f.q"
           type="search"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
         >
       </FormField>
 
@@ -154,7 +154,7 @@ function namaDivisi(b) {
         <select
           id="pl-status"
           v-model="f.status"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
         >
           <option value="">Semua status</option>
           <option v-for="s in STATUS" :key="s" :value="s">{{ s.replace('_', ' ').replace('dipesan', 'Dipesan').replace(/^./, (c) => c.toUpperCase()) }}</option>
@@ -165,7 +165,7 @@ function namaDivisi(b) {
         <select
           id="pl-barang"
           v-model="f.barang"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
         >
           <option value="">Semua barang</option>
           <option v-for="b in barangDaftar" :key="b.id" :value="b.id">{{ b.nama }}</option>
@@ -176,7 +176,7 @@ function namaDivisi(b) {
         <select
           id="pl-kategori"
           v-model="f.kategori"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
         >
           <option value="">Semua kategori</option>
           <option v-for="k in kategoriDaftar" :key="k.id" :value="k.id">{{ k.nama }}</option>
@@ -187,7 +187,7 @@ function namaDivisi(b) {
         <select
           id="pl-divisi"
           v-model="f.divisi"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
         >
           <option value="">Semua divisi</option>
           <option v-for="d in divisiDaftar" :key="d.id" :value="d.id">{{ d.nama }}</option>
@@ -198,7 +198,7 @@ function namaDivisi(b) {
         <select
           id="pl-tipe"
           v-model="f.tipe_peminjam"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
         >
           <option value="">Semua tipe</option>
           <option value="karyawan">Karyawan</option>
@@ -211,7 +211,7 @@ function namaDivisi(b) {
           id="pl-dari"
           v-model="f.dari"
           type="date"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
         >
       </FormField>
 
@@ -220,22 +220,22 @@ function namaDivisi(b) {
           id="pl-sampai"
           v-model="f.sampai"
           type="date"
-          class="w-full min-h-[44px] px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-aksen,#1d4ed8)]"
+          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
         >
       </FormField>
 
       <div class="space-y-2 text-sm pt-2">
         <label class="flex items-center gap-2 cursor-pointer">
-          <input v-model="f.belum_kembali" type="checkbox" value="1" class="w-4 h-4 rounded border-slate-300">
-          <span class="font-medium text-slate-700">Belum dikembalikan</span>
+          <input v-model="f.belum_kembali" type="checkbox" value="1" class="w-4 h-4 rounded border-[#D4CCB8] accent-[#A35A18]">
+          <span class="font-medium text-[#5E554A]">Belum dikembalikan</span>
         </label>
         <label class="flex items-center gap-2 cursor-pointer">
-          <input v-model="f.ada_catatan" type="checkbox" value="1" class="w-4 h-4 rounded border-slate-300">
-          <span class="font-medium text-slate-700">Ada catatan</span>
+          <input v-model="f.ada_catatan" type="checkbox" value="1" class="w-4 h-4 rounded border-[#D4CCB8] accent-[#A35A18]">
+          <span class="font-medium text-[#5E554A]">Ada catatan</span>
         </label>
         <label class="flex items-center gap-2 cursor-pointer">
-          <input v-model="f.ada_kerusakan" type="checkbox" value="1" class="w-4 h-4 rounded border-slate-300">
-          <span class="font-medium text-slate-700">Ada kerusakan/kehilangan</span>
+          <input v-model="f.ada_kerusakan" type="checkbox" value="1" class="w-4 h-4 rounded border-[#D4CCB8] accent-[#A35A18]">
+          <span class="font-medium text-[#5E554A]">Ada kerusakan/kehilangan</span>
         </label>
       </div>
     </FilterBar>
@@ -252,12 +252,15 @@ function namaDivisi(b) {
       @ubah-halaman="muat($event)"
       @klik-baris="bukaDetail"
     >
+      <template #cell-kode_pinjam="{ nilai }">
+        <span class="font-mono font-medium text-[#1F1B16] whitespace-nowrap">{{ nilai }}</span>
+      </template>
       <template #cell-keperluan="{ nilai }">
         <span class="block truncate" :title="nilai || ''">{{ nilai || '-' }}</span>
       </template>
       <template #cell-divisi="{ baris: b }">{{ namaDivisi(b) }}</template>
-      <template #cell-tanggal_pinjam="{ nilai }">{{ formatTanggalIndo(nilai) }}</template>
-      <template #cell-batas_kembali="{ nilai }">{{ formatTanggalIndo(nilai) }}</template>
+      <template #cell-tanggal_pinjam="{ nilai }"><span class="tabular-nums whitespace-nowrap">{{ formatTanggalIndo(nilai) }}</span></template>
+      <template #cell-batas_kembali="{ nilai }"><span class="tabular-nums whitespace-nowrap">{{ formatTanggalIndo(nilai) }}</span></template>
       <template #cell-status="{ baris: b }">
         <BadgeStatus :status="b.status" :hari-terlambat="Number(b.hari_terlambat) || 0" ukuran="kecil" />
       </template>

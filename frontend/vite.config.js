@@ -18,6 +18,7 @@ export default defineConfig({
     proxy: {
       '/api': { target: backend },
       '/sanctum': { target: backend },
+      '/storage': { target: backend },
     },
   },
 })

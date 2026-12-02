@@ -31,21 +31,21 @@ function selesai() {
   <div v-if="dataPerpanjang" class="space-y-6 max-w-2xl mx-auto py-4">
     <!-- Header Sukses (sembunyi saat cetak) -->
     <div class="print:hidden text-center space-y-2">
-      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mx-auto mb-3">
-        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+      <div class="w-14 h-14 bg-[#EDF5F0] text-[#2E6A4E] border border-[#CFE2D7] rounded-2xl flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6 text-[#2E6A4E]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
         </svg>
       </div>
 
-      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
-        Perpanjangan Berhasil!
+      <h2 class="text-2xl md:text-3xl font-medium text-[#1F1B16]">
+        Perpanjangan Berhasil
       </h2>
-      <p class="text-slate-600 text-base">
-        Batas kembali bergeser {{ dataPerpanjang.tambahan_hari }} hari lebih lama.
+      <p class="text-[#5E554A] text-sm md:text-base">
+        Batas kembali bergeser {{ dataPerpanjang.tambahan_hari }} hari lebih lama
       </p>
     </div>
 
-    <!-- Bukti Perpanjangan (dapat dicetak) -->
+    <!-- Bukti Perpanjangan (FR-K-08, dapat dicetak) -->
     <StrukCetak
       judul="BUKTI PERPANJANGAN BATAS KEMBALI"
       :kode="dataPerpanjang.kode_pinjam"
@@ -62,7 +62,7 @@ function selesai() {
     <!-- Aksi -->
     <div class="print:hidden pt-2 flex justify-center">
       <TombolBesar
-        varian="primer"
+        varian="aksen"
         ukuran="besar"
         class="w-full sm:w-auto sm:min-w-[240px]"
         @click="selesai"

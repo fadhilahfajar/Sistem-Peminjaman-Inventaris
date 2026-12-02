@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { bentukPayloadKlaim, pesanGalatKlaim } from './klaim.js'
+import { bentukPayloadKlaim, pesanGalatKlaim } from '../src/utils/klaim.js'
 
 // Badan request sesuai SimpanKlaimRequest.php (bukan bentuk internal Service).
 const payload = bentukPayloadKlaim({

@@ -112,15 +112,15 @@ async function simpan() {
 
 <template>
   <section class="space-y-6 max-w-4xl">
-    <div class="flex items-center justify-between gap-4 pb-2 border-b border-slate-200">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
       <div>
-        <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Pengaturan Sistem</h2>
-        <p class="text-sm text-slate-600 mt-0.5">
-          Parameter operasional kiosk dan panel admin. Nilai baru langsung berlaku.
+        <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Pengaturan Sistem</h2>
+        <p class="text-sm text-[#5E554A] mt-0.5">
+          Konfigurasi batas waktu, durasi, dan parameter operasional sistem
         </p>
       </div>
       <TombolBesar
-        varian="primer"
+        varian="aksen"
         ukuran="sedang"
         :memuat="sedangKirim"
         :dinonaktifkan="sedangMuat || sedangKirim"
@@ -134,24 +134,22 @@ async function simpan() {
 
     <Memuat v-if="sedangMuat" tipe="skeleton" :baris="4" />
 
-    <StatusKosong v-else-if="!sedangMuat && daftar.length === 0" judul="Konfigurasi Kosong" deskripsi="Tidak ada pengaturan sistem yang tersedia." />
-
     <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div
         v-for="item in daftar"
         :key="item.kunci"
-        class="bg-white p-5 rounded-lg border border-slate-200 shadow-xs flex flex-col justify-between gap-3"
+        class="bg-[#FDFBF7] p-5 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] flex flex-col justify-between gap-3.5"
       >
         <div>
           <div class="flex items-start justify-between gap-2">
-            <h3 class="font-bold text-slate-900 text-sm md:text-base">
+            <h3 class="font-medium text-[#1F1B16] text-sm md:text-base">
               {{ INFO_KUNCI[item.kunci]?.label || item.kunci }}
             </h3>
-            <span class="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md">
-              {{ item.min }} – {{ item.maks }} {{ INFO_KUNCI[item.kunci]?.satuan || '' }}
+            <span class="text-xs font-mono tabular-nums font-medium px-2 py-0.5 bg-[#EFEAE1] text-[#5E554A] rounded-md border border-[#E6E0D5] whitespace-nowrap">
+              {{ item.min }}-{{ item.maks }} {{ INFO_KUNCI[item.kunci]?.satuan || '' }}
             </span>
           </div>
-          <p class="text-xs text-slate-600 mt-1">
+          <p class="text-xs text-[#5E554A] mt-1 leading-relaxed">
             {{ INFO_KUNCI[item.kunci]?.deskripsi || item.kunci }}
           </p>
         </div>

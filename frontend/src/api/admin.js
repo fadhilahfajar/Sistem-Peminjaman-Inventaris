@@ -61,9 +61,19 @@ export const adminApi = {
     return client.get(`/api/admin/items/${id}`)
   },
   createItem(payload) {
+    if (typeof FormData !== 'undefined' && payload instanceof FormData) {
+      return client.post('/api/admin/items', payload, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+    }
     return client.post('/api/admin/items', payload)
   },
   updateItem(id, payload) {
+    if (typeof FormData !== 'undefined' && payload instanceof FormData) {
+      return client.post(`/api/admin/items/${id}`, payload, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+    }
     return client.put(`/api/admin/items/${id}`, payload)
   },
   deleteItem(id) {
@@ -117,6 +127,9 @@ export const adminApi = {
   updateDivision(id, payload) {
     return client.patch(`/api/admin/divisions/${id}`, payload)
   },
+  deleteDivision(id) {
+    return client.delete(`/api/admin/divisions/${id}`)
+  },
   getCategories() {
     return client.get('/api/admin/categories')
   },
@@ -125,6 +138,9 @@ export const adminApi = {
   },
   updateCategory(id, payload) {
     return client.patch(`/api/admin/categories/${id}`, payload)
+  },
+  deleteCategory(id) {
+    return client.delete(`/api/admin/categories/${id}`)
   },
 
   // --- Klaim Pengembalian & Verifikasi ---
