@@ -36,12 +36,13 @@ class BarangService
             $item = Item::create([
                 'nama' => $data['nama'],
                 'deskripsi' => $data['deskripsi'] ?? null,
+                'foto' => $data['foto'] ?? null,
                 'kategori_id' => $data['kategori_id'],
                 'total' => 0,
                 'tersedia' => 0,
                 'rusak' => 0,
                 'boleh_diperpanjang' => array_key_exists('boleh_diperpanjang', $data)
-                    ? (bool) $data['boleh_diperpanjang']
+                    ? filter_var($data['boleh_diperpanjang'], FILTER_VALIDATE_BOOLEAN)
                     : true,
             ]);
 
@@ -75,16 +76,23 @@ class BarangService
             $sebelum = [
                 'nama' => $item->nama,
                 'deskripsi' => $item->deskripsi,
+                'foto' => $item->foto,
                 'kategori_id' => $item->kategori_id,
                 'boleh_diperpanjang' => (bool) $item->boleh_diperpanjang,
             ];
 
-            $item->update([
+            $updateData = [
                 'nama' => $data['nama'],
                 'deskripsi' => $data['deskripsi'] ?? null,
                 'kategori_id' => $data['kategori_id'],
-                'boleh_diperpanjang' => (bool) $data['boleh_diperpanjang'],
-            ]);
+                'boleh_diperpanjang' => filter_var($data['boleh_diperpanjang'], FILTER_VALIDATE_BOOLEAN),
+            ];
+
+            if (array_key_exists('foto', $data)) {
+                $updateData['foto'] = $data['foto'];
+            }
+
+            $item->update($updateData);
 
             $item->refresh();
 
@@ -98,6 +106,7 @@ class BarangService
                     'sesudah' => [
                         'nama' => $item->nama,
                         'deskripsi' => $item->deskripsi,
+                        'foto' => $item->foto,
                         'kategori_id' => $item->kategori_id,
                         'boleh_diperpanjang' => (bool) $item->boleh_diperpanjang,
                     ],

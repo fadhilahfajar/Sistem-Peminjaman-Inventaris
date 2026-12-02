@@ -19,6 +19,8 @@ class ItemKioskResource extends JsonResource
             'nama' => $this->nama,
             'tersedia' => $this->tersedia,
             'kategori_id' => $this->kategori_id,
+            'foto' => $this->foto,
+            'foto_url' => $this->foto_url,
         ];
     }
 }

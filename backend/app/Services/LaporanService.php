@@ -55,7 +55,8 @@ class LaporanService
                 $baris[] = [
                     'kode_pinjam' => $loan->kode_pinjam,
                     'nama_peminjam' => $loan->nama_peminjam,
-                    'divisi' => $loan->divisi?->nama ?? '—',
+                    'keperluan' => $loan->keperluan ?: '-',
+                    'divisi' => $loan->divisi?->nama ?? '-',
                     'tipe_peminjam' => $this->labelTipe($loan->tipe_peminjam),
                     'tanggal_pinjam' => $loan->tanggal_pinjam->format('Y-m-d'),
                     'batas_kembali' => $loan->batas_kembali->format('Y-m-d'),
@@ -96,7 +97,8 @@ class LaporanService
                     $aktif[] = [
                         'kode_pinjam' => $loan->kode_pinjam,
                         'nama_peminjam' => $loan->nama_peminjam,
-                        'divisi' => $loan->divisi?->nama ?? '—',
+                        'keperluan' => $loan->keperluan ?: '-',
+                        'divisi' => $loan->divisi?->nama ?? '-',
                         'tipe_peminjam' => $this->labelTipe($loan->tipe_peminjam),
                         'tanggal_pinjam' => $loan->tanggal_pinjam->format('Y-m-d'),
                         'batas_kembali' => $loan->batas_kembali->format('Y-m-d'),
@@ -120,6 +122,7 @@ class LaporanService
                 $pemesanan[] = [
                     'kode_pinjam' => $loan->kode_pinjam,
                     'nama_peminjam' => $loan->nama_peminjam,
+                    'keperluan' => $loan->keperluan ?: '-',
                     'tanggal_pinjam' => $loan->tanggal_pinjam->format('Y-m-d'),
                     'batas_kembali' => $loan->batas_kembali->format('Y-m-d'),
                     'barang' => $this->daftarBarang($loan, false),
@@ -236,16 +239,16 @@ class LaporanService
 
                 $baris[] = [
                     'kode_klaim' => $claim->kode_klaim,
-                    'kode_pinjam' => $claim->loan?->kode_pinjam ?? '—',
-                    'nama_peminjam' => $claim->loan?->nama_peminjam ?? '—',
-                    'diklaim_pada' => $claim->diklaim_pada?->copy()->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s') ?? '—',
+                    'kode_pinjam' => $claim->loan?->kode_pinjam ?? '-',
+                    'nama_peminjam' => $claim->loan?->nama_peminjam ?? '-',
+                    'diklaim_pada' => $claim->diklaim_pada?->copy()->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s') ?? '-',
                     'hari_terlambat' => (int) $claim->hari_terlambat,
                     'status' => $claim->status,
-                    'hasil' => $hasil === [] ? '—' : implode('; ', $hasil),
+                    'hasil' => $hasil === [] ? '-' : implode('; ', $hasil),
                     'catatan_peminjam' => $claim->catatan_peminjam,
                     'catatan_admin' => $claim->catatan_admin,
-                    'diverifikasi_oleh' => $claim->verifikator?->name ?? '—',
-                    'diverifikasi_pada' => $claim->diverifikasi_pada?->copy()->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s') ?? '—',
+                    'diverifikasi_oleh' => $claim->verifikator?->name ?? '-',
+                    'diverifikasi_pada' => $claim->diverifikasi_pada?->copy()->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s') ?? '-',
                 ];
             }
         });
@@ -411,6 +414,6 @@ class LaporanService
             $nama[] = ($baris->item?->nama ?? 'Barang').' x '.$qty;
         }
 
-        return $nama === [] ? '—' : implode(', ', $nama);
+        return $nama === [] ? '-' : implode(', ', $nama);
     }
 }

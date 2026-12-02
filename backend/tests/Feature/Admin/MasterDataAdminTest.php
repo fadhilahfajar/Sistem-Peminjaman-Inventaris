@@ -15,13 +15,15 @@ beforeEach(function () {
     $this->seed(SettingSeeder::class);
 });
 
-it('keenam rute master data menolak 401 tanpa sesi (T-01)', function () {
+it('kedelapan rute master data menolak 401 tanpa sesi (T-01)', function () {
     spa()->getJson('/api/admin/categories')->assertStatus(401);
     spa()->postJson('/api/admin/categories')->assertStatus(401);
     spa()->patchJson('/api/admin/categories/1')->assertStatus(401);
+    spa()->deleteJson('/api/admin/categories/1')->assertStatus(401);
     spa()->getJson('/api/admin/divisions')->assertStatus(401);
     spa()->postJson('/api/admin/divisions')->assertStatus(401);
     spa()->patchJson('/api/admin/divisions/1')->assertStatus(401);
+    spa()->deleteJson('/api/admin/divisions/1')->assertStatus(401);
 });
 
 it('GET menampilkan semua baris aktif dan nonaktif dengan field id, nama, aktif, urut nama', function () {
@@ -178,19 +180,51 @@ it('mengaktifkan kembali dinonaktifkan divisi dan kategori selalu boleh', functi
         ->assertOk()->assertJsonPath('data.aktif', true);
 });
 
-it('divisi dapat dinonaktifkan walau dipakai riwayat, tidak ada DELETE (T-28, BR-27)', function () {
+it('divisi dapat dinonaktifkan walau dipakai riwayat, dan hanya dapat dihapus bila belum dipakai riwayat (T-28, BR-27)', function () {
     $admin = adminUji();
     $divisi = Division::factory()->create(['nama' => 'Umum']);
 
+    // Buat peminjaman yang mengaitkan divisi ini
+    DB::table('loans')->insert([
+        'kode_pinjam' => 'PJM-ABC123',
+        'nama_peminjam' => 'Budi',
+        'division_id' => $divisi->id,
+        'tipe_peminjam' => 'karyawan',
+        'tanggal_pinjam' => '2026-10-28',
+        'batas_kembali_awal' => '2026-11-04',
+        'batas_kembali' => '2026-11-04',
+        'dibuat_pada' => now(),
+    ]);
+
+    // Menonaktifkan selalu boleh
     spa()->actingAs($admin, 'web')
         ->patchJson("/api/admin/divisions/{$divisi->id}", ['aktif' => false])
         ->assertOk()->assertJsonPath('data.aktif', false);
 
-    // DELETE tidak tersedia
-    spa()->actingAs($admin, 'web')->deleteJson("/api/admin/divisions/{$divisi->id}")->assertStatus(405);
-    spa()->actingAs($admin, 'web')->deleteJson("/api/admin/categories/{$divisi->id}")->assertStatus(405);
+    // DELETE ditolak karena sudah memiliki riwayat peminjaman
+    spa()->actingAs($admin, 'web')->deleteJson("/api/admin/divisions/{$divisi->id}")
+        ->assertStatus(409)
+        ->assertJsonPath('kode', 'divisi_masih_dipakai');
 
-    expect(Division::query()->where('id', $divisi->id)->where('aktif', false)->exists())->toBeTrue();
+    expect(Division::query()->where('id', $divisi->id)->exists())->toBeTrue();
+
+    // Divisi yang belum pernah dipakai riwayat dapat dihapus
+    $divisiBaru = Division::factory()->create(['nama' => 'Divisi Percobaan']);
+    spa()->actingAs($admin, 'web')->deleteJson("/api/admin/divisions/{$divisiBaru->id}")
+        ->assertOk();
+    expect(Division::query()->where('id', $divisiBaru->id)->exists())->toBeFalse();
+
+    // Begitu juga kategori: ditolak bila dipakai barang, berhasil bila kosong
+    $kategori = Category::factory()->create(['nama' => 'Kategori Punya Barang']);
+    Item::factory()->create(['kategori_id' => $kategori->id]);
+    spa()->actingAs($admin, 'web')->deleteJson("/api/admin/categories/{$kategori->id}")
+        ->assertStatus(409)
+        ->assertJsonPath('kode', 'kategori_masih_dipakai');
+
+    $kategoriKosong = Category::factory()->create(['nama' => 'Kategori Percobaan']);
+    spa()->actingAs($admin, 'web')->deleteJson("/api/admin/categories/{$kategoriKosong->id}")
+        ->assertOk();
+    expect(Category::query()->where('id', $kategoriKosong->id)->exists())->toBeFalse();
 });
 
 it('kategori nonaktif hilang dari kiosk dan divisi nonaktif hilang dari kiosk (T-28, T-30)', function () {

@@ -37,13 +37,13 @@
             <tr>
                 <th>Kode pinjam</th>
                 <th>Peminjam</th>
+                <th>Keperluan</th>
                 <th>Divisi</th>
                 <th>Tipe</th>
                 <th>Tanggal pinjam</th>
                 <th>Batas kembali</th>
                 <th>Status</th>
                 <th>Barang</th>
-                <th>Catatan</th>
             </tr>
         </thead>
         <tbody>
@@ -51,6 +51,7 @@
                 <tr>
                     <td>{{ $b['kode_pinjam'] }}</td>
                     <td>{{ $b['nama_peminjam'] }}</td>
+                    <td>{{ $b['keperluan'] }}</td>
                     <td>{{ $b['divisi'] }}</td>
                     <td>{{ $b['tipe_peminjam'] }}</td>
                     <td>{{ $b['tanggal_pinjam'] }}</td>
@@ -62,7 +63,6 @@
                         @endif
                     </td>
                     <td>{{ $b['barang'] }}</td>
-                    <td>{{ $b['ada_catatan'] ? 'Ya' : 'Tidak' }}</td>
                 </tr>
             @endforeach
         </tbody>

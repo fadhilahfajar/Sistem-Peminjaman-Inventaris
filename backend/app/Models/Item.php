@@ -16,8 +16,21 @@ class Item extends ModelDomain
     public const DELETED_AT = 'dihapus_pada';
 
     protected $fillable = [
-        'nama', 'deskripsi', 'kategori_id', 'total', 'tersedia', 'rusak', 'boleh_diperpanjang',
+        'nama', 'deskripsi', 'foto', 'kategori_id', 'total', 'tersedia', 'rusak', 'boleh_diperpanjang',
     ];
+
+    public function getFotoUrlAttribute(): ?string
+    {
+        if (! $this->foto) {
+            return null;
+        }
+
+        if (str_starts_with($this->foto, 'http://') || str_starts_with($this->foto, 'https://')) {
+            return $this->foto;
+        }
+
+        return asset('storage/'.$this->foto);
+    }
 
     protected $casts = [
         'total' => 'integer',

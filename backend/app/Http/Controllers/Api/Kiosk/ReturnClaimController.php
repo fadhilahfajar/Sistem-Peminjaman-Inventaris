@@ -30,7 +30,7 @@ class ReturnClaimController extends Controller
         $kode = strtoupper(trim((string) $request->validated('kode')));
 
         // Periksa keberadaan loan sebelum Service agar bisa catat gagal pembatas kode.
-        // KlaimService::simpan pakai firstOrFail() yang melempar ModelNotFoundException —
+        // KlaimService::simpan pakai firstOrFail() yang melempar ModelNotFoundException:
         // tidak membedakan "kode tidak ditemukan" dari galat lain, jadi pemeriksaan di sini.
         $formatValid = (bool) preg_match('/^PJM-['.KodeAcak::ALFABET.']{6}$/', $kode);
 
