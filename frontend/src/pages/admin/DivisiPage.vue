@@ -139,10 +139,10 @@ async function jalankanHapus() {
 
 <template>
   <section class="space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
       <div>
-        <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Divisi</h2>
-        <p class="text-sm text-[#5E554A] mt-0.5">Kelola data divisi tim: tambah baru, ubah nama, atau nonaktifkan divisi</p>
+        <h2 class="text-xl md:text-2xl font-semibold tracking-[-0.025em] text-[#0B0C0E]">Divisi</h2>
+        <p class="text-sm text-[#565B64] mt-0.5">Kelola data divisi tim: tambah baru, ubah nama, atau nonaktifkan divisi</p>
       </div>
       <TombolBesar varian="aksen" ukuran="sedang" @click="bukaTambah">Tambah Divisi</TombolBesar>
     </div>
@@ -152,20 +152,20 @@ async function jalankanHapus() {
     <Memuat v-if="sedangMuat" tipe="skeleton" :baris="3" />
     <StatusKosong v-else-if="daftar.length === 0" judul="Belum ada divisi" />
 
-    <div v-else class="bg-[#FDFBF7] rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] divide-y divide-[#E6E0D5]">
+    <div v-else class="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(11,12,14,0.04)] divide-y divide-[#E5E7EB]">
       <div
         v-for="d in daftar"
         :key="d.id"
         class="flex flex-wrap items-center gap-3 px-5 py-3.5"
       >
         <div class="flex-1 min-w-0">
-          <p class="font-medium text-[#1F1B16] truncate">{{ d.nama }}</p>
+          <p class="font-semibold text-[#0B0C0E] truncate">{{ d.nama }}</p>
         </div>
 
         <span
           :class="[
             'inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium border whitespace-nowrap',
-            d.aktif ? 'bg-[#EDF5F0] text-[#2E6A4E] border-[#CFE2D7]' : 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
+            d.aktif ? 'bg-[#ECFDF3] text-[#166534] border-[#BBF7D0]' : 'bg-[#F3F4F6] text-[#565B64] border-[#E5E7EB]',
           ]"
         >
           {{ d.aktif ? 'Aktif' : 'Nonaktif' }}
@@ -189,12 +189,14 @@ async function jalankanHapus() {
     <!-- Form tambah/ubah nama -->
     <div
       v-if="modeForm !== 'tutup'"
-      class="fixed inset-0 z-50 bg-[#191613]/60 backdrop-blur-xs flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 bg-[#0B0C0E]/60 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
+      @click.self="modeForm = 'tutup'"
+      @keydown.esc="modeForm = 'tutup'"
     >
-      <div class="bg-[#FDFBF7] rounded-2xl p-6 max-w-md w-full shadow-[0_16px_48px_rgba(25,22,19,0.2)] border border-[#E6E0D5] space-y-4">
-        <h3 class="text-lg font-medium text-[#1F1B16]">
+      <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-[0_1px_2px_rgba(11,12,14,0.12),0_16px_48px_-12px_rgba(11,12,14,0.28)] border border-[#E5E7EB] space-y-4">
+        <h3 class="text-lg font-semibold text-[#0B0C0E]">
           {{ modeForm === 'tambah' ? 'Tambah Divisi' : 'Ubah Divisi' }}
         </h3>
 
@@ -204,11 +206,11 @@ async function jalankanHapus() {
             v-model="nama"
             type="text"
             maxlength="100"
-            class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
+            class="w-full min-h-[44px] px-3.5 bg-[#F8F8F9] border border-[#E5E7EB] rounded-xl text-sm text-[#0B0C0E] focus:bg-white focus:border-[#1F4FE0] focus:outline-none focus:ring-2 focus:ring-[#1F4FE0]/15"
           >
         </FormField>
 
-        <div class="flex justify-end gap-2 pt-3 border-t border-[#E6E0D5]">
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#E5E7EB]">
           <TombolBesar varian="sekunder" ukuran="sedang" @click="modeForm = 'tutup'">Batal</TombolBesar>
           <TombolBesar varian="aksen" ukuran="sedang" :memuat="sedangKirim" @click="simpan">
             {{ modeForm === 'tambah' ? 'Tambah' : 'Simpan' }}

@@ -54,27 +54,27 @@ function selesai() {
   <div v-if="dataKlaim" class="space-y-6 max-w-2xl mx-auto py-4">
     <!-- Header Sukses (sembunyi saat cetak) -->
     <div class="print:hidden text-center space-y-2">
-      <div class="w-14 h-14 bg-[#EDF5F0] text-[#2E6A4E] border border-[#CFE2D7] rounded-2xl flex items-center justify-center mx-auto mb-3">
-        <svg class="w-6 h-6 text-[#2E6A4E]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <div class="w-14 h-14 bg-[#ECFDF3] text-[#166534] border border-[#BBF7D0] rounded-2xl flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6 text-[#166534]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7" />
         </svg>
       </div>
 
-      <h2 class="text-2xl md:text-3xl font-medium text-[#1F1B16]">
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-[-0.025em] text-[#0B0C0E]">
         Klaim Pengembalian Diajukan
       </h2>
-      <p class="text-[#5E554A] text-sm md:text-base font-mono tabular-nums">
+      <p class="text-[#565B64] text-sm md:text-base font-mono tabular-nums">
         Diajukan pada {{ formatWaktuIndo(dataKlaim.diklaim_pada) }}
       </p>
-      <p class="inline-flex items-center px-3 py-1 rounded-lg bg-[#FBF5E6] border border-[#E6D4A8] text-[#8A5A0A] text-xs font-medium font-mono">
+      <p class="inline-flex items-center px-3 py-1 rounded-full bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs font-semibold font-mono">
         Menunggu Verifikasi
       </p>
     </div>
 
     <!-- Pengingat Menyerahkan Barang Fisik (FR-K-06) -->
-    <div class="print:hidden p-4 rounded-xl bg-[#FBF5E6] border border-[#E6D4A8] text-[#5E4212] text-xs md:text-sm text-center leading-relaxed">
-      <strong class="font-medium text-[#1F1B16]">Langkah selanjutnya:</strong> Serahkan barang fisik ke petugas IT untuk diverifikasi.
-      Status klaim masih <strong class="font-medium text-[#1F1B16]">Menunggu Verifikasi</strong> sampai petugas memeriksa barang.
+    <div class="print:hidden p-4 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#9A3412] text-xs md:text-sm text-center leading-relaxed">
+      <strong class="font-semibold text-[#0B0C0E]">Langkah selanjutnya:</strong> Serahkan barang fisik ke petugas IT untuk diverifikasi.
+      Status klaim masih <strong class="font-semibold text-[#0B0C0E]">Menunggu Verifikasi</strong> sampai petugas memeriksa barang.
     </div>
 
     <!-- Bukti Klaim (FR-K-06, tata letak cetak) -->

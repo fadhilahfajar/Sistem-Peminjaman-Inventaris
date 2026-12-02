@@ -118,9 +118,9 @@ async function jalankanAksi() {
 
 <template>
   <section class="space-y-6">
-    <div class="pb-4 border-b border-[#E6E0D5]">
-      <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Stok Rusak</h2>
-      <p class="text-sm text-[#5E554A] mt-0.5">
+    <div class="pb-4 border-b border-[#E5E7EB]">
+      <h2 class="text-xl md:text-2xl font-semibold tracking-[-0.025em] text-[#0B0C0E]">Stok Rusak</h2>
+      <p class="text-sm text-[#565B64] mt-0.5">
         Daftar inventaris dengan unit rusak untuk dicatat selesai diperbaiki atau rusak
       </p>
     </div>
@@ -136,15 +136,15 @@ async function jalankanAksi() {
       <TombolBesar varian="sekunder" ukuran="sedang" @click="router.push('/admin/barang')">Lihat Daftar Barang</TombolBesar>
     </StatusKosong>
 
-    <div v-else class="bg-[#FDFBF7] rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] divide-y divide-[#E6E0D5]">
+    <div v-else class="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(11,12,14,0.04)] divide-y divide-[#E5E7EB]">
       <div
         v-for="b in baris"
         :key="b.id"
         class="flex flex-wrap items-center gap-3 px-5 py-4"
       >
         <div class="flex-1 min-w-[180px]">
-          <p class="font-medium text-[#1F1B16]">{{ b.nama }}</p>
-          <p class="text-xs text-[#5E554A] font-mono tabular-nums mt-0.5">
+          <p class="font-semibold text-[#0B0C0E]">{{ b.nama }}</p>
+          <p class="text-xs text-[#565B64] font-mono tabular-nums mt-0.5">
             {{ namaKategori(b) }} &middot; rusak {{ b.rusak }} dari total {{ b.total }} (tersedia {{ b.tersedia }})
           </p>
         </div>
@@ -183,7 +183,7 @@ async function jalankanAksi() {
           v-model="teks"
           type="text"
           maxlength="500"
-          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
+          class="w-full min-h-[44px] px-3.5 bg-[#F8F8F9] border border-[#E5E7EB] rounded-xl text-sm text-[#0B0C0E] focus:bg-white focus:border-[#1F4FE0] focus:outline-none focus:ring-2 focus:ring-[#1F4FE0]/15"
         >
       </FormField>
     </ModalKonfirmasi>

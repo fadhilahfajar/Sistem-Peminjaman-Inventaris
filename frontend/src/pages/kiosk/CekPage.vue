@@ -75,28 +75,28 @@ async function periksaKode() {
 <template>
   <div class="space-y-6 max-w-2xl mx-auto py-2 md:py-4">
     <!-- Header Halaman -->
-    <div class="pb-4 border-b border-[#E6E0D5]">
-      <h1 class="text-2xl md:text-3xl font-medium text-[#1F1B16]">
+    <div class="pb-4 border-b border-[#E5E7EB]">
+      <h1 class="text-2xl md:text-3xl font-semibold tracking-[-0.025em] text-[#0B0C0E]">
         Cek Peminjaman &amp; Pengembalian
       </h1>
-      <p class="text-sm text-[#5E554A] mt-1">
+      <p class="text-sm text-[#565B64] mt-1">
         Periksa status peminjaman, ajukan pengembalian, perpanjang, atau batalkan pemesanan
       </p>
     </div>
 
     <!-- Formulir Pencarian Kode -->
-    <div class="bg-[#FDFBF7] p-6 md:p-8 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] space-y-6">
+    <div class="bg-white p-6 md:p-8 rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(11,12,14,0.04)] space-y-6">
       <div class="text-center space-y-2 max-w-md mx-auto">
-        <div class="w-12 h-12 bg-[#EFEAE1] text-[#5E554A] rounded-xl border border-[#E6E0D5] flex items-center justify-center mx-auto mb-3">
+        <div class="w-12 h-12 bg-[#E9EEFD] text-[#1F4FE0] rounded-2xl border border-[#C7D6FA] flex items-center justify-center mx-auto mb-3">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
           </svg>
         </div>
-        <h2 class="text-lg md:text-xl font-medium text-[#1F1B16]">
+        <h2 class="text-lg md:text-xl font-semibold tracking-[-0.015em] text-[#0B0C0E]">
           Masukkan Kode Peminjaman
         </h2>
-        <p class="text-xs md:text-sm text-[#5E554A] leading-relaxed">
-          Kode tercantum pada struk bukti peminjaman dengan format <strong class="font-mono font-medium text-[#1F1B16] bg-[#EFEAE1] px-1.5 py-0.5 rounded border border-[#E6E0D5]">PJM-XXXXXX</strong>
+        <p class="text-xs md:text-sm text-[#565B64] leading-relaxed">
+          Kode tercantum pada struk bukti peminjaman dengan format <strong class="font-mono font-semibold text-[#0B0C0E] bg-[#F3F4F6] px-1.5 py-0.5 rounded-md border border-[#E5E7EB]">PJM-XXXXXX</strong>
         </p>
       </div>
 
@@ -139,8 +139,8 @@ async function periksaKode() {
     </div>
 
     <!-- Bantuan / Petunjuk SOP -->
-    <div class="bg-[#FDFBF7] p-5 rounded-2xl border border-[#E6E0D5] text-xs md:text-sm text-[#5E554A] space-y-1">
-      <strong class="font-medium text-[#1F1B16] block">Lupa atau kehilangan kode peminjaman?</strong>
+    <div class="bg-white p-5 rounded-2xl border border-[#E5E7EB] text-xs md:text-sm text-[#565B64] space-y-1">
+      <strong class="font-semibold text-[#0B0C0E] block">Lupa atau kehilangan kode peminjaman?</strong>
       <p class="leading-relaxed">
         Silakan hubungi petugas IT yang bertugas di ruangan untuk bantuan pencarian kartu peminjaman berdasarkan identitas Anda.
       </p>

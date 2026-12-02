@@ -30,14 +30,14 @@ const IKON = {
       <!-- Garis penghubung -->
       <span
         v-if="i < entri.length - 1"
-        class="absolute left-[13px] top-7 h-[calc(100%-4px)] w-px bg-[#E6E0D5]"
+        class="absolute left-[13px] top-7 h-[calc(100%-4px)] w-px bg-[#E5E7EB]"
         aria-hidden="true"
       ></span>
 
-      <span class="absolute left-0 top-0.5 w-7 h-7 rounded-lg bg-[#EFEAE1] border border-[#E6E0D5] flex items-center justify-center">
+      <span class="absolute left-0 top-0.5 w-7 h-7 rounded-lg bg-[#F3F4F6] border border-[#E5E7EB] flex items-center justify-center">
         <svg
           class="w-3.5 h-3.5"
-          :class="e.jenis === 'pembatalan' ? 'text-[#B9382C]' : e.jenis === 'verifikasi' ? 'text-[#2E6A4E]' : 'text-[#5E554A]'"
+          :class="e.jenis === 'pembatalan' ? 'text-[#B91C1C]' : e.jenis === 'verifikasi' ? 'text-[#166534]' : 'text-[#1F4FE0]'"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -48,15 +48,15 @@ const IKON = {
       </span>
 
       <div class="space-y-1">
-        <p class="text-xs md:text-sm font-medium text-[#1F1B16]">{{ e.ringkasan }}</p>
-        <p class="text-[11px] font-mono tabular-nums text-[#7B7266]">{{ formatWaktuIndo(e.waktu) }}</p>
-        <p v-if="e.keperluan" class="text-xs text-[#5E554A]">
-          Keperluan: <span class="font-medium text-[#1F1B16]">{{ e.keperluan }}</span>
+        <p class="text-xs md:text-sm font-semibold text-[#0B0C0E]">{{ e.ringkasan }}</p>
+        <p class="text-[11px] font-mono tabular-nums text-[#636973]">{{ formatWaktuIndo(e.waktu) }}</p>
+        <p v-if="e.keperluan" class="text-xs text-[#565B64]">
+          Keperluan: <span class="font-medium text-[#0B0C0E]">{{ e.keperluan }}</span>
         </p>
-        <p v-if="e.catatan_peminjam" class="text-xs text-[#5E4212] bg-[#FBF5E6] border border-[#E6D4A8] rounded-lg px-3 py-2 leading-relaxed">
+        <p v-if="e.catatan_peminjam" class="text-xs text-[#9A3412] bg-[#FFF7ED] border border-[#FED7AA] rounded-lg px-3 py-2 leading-relaxed">
           Catatan peminjam: {{ e.catatan_peminjam }}
         </p>
-        <p v-if="e.catatan_admin" class="text-xs text-[#5E554A] bg-[#F7F4EE] border border-[#E6E0D5] rounded-lg px-3 py-2 leading-relaxed">
+        <p v-if="e.catatan_admin" class="text-xs text-[#565B64] bg-[#F8F8F9] border border-[#E5E7EB] rounded-lg px-3 py-2 leading-relaxed">
           Catatan admin: {{ e.catatan_admin }}
         </p>
       </div>

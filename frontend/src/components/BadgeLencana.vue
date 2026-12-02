@@ -24,31 +24,31 @@ const konfigurasi = computed(() => {
     case 'sebagian':
       return {
         teks: 'Sebagian',
-        kelas: 'bg-[#FBF5E6] text-[#8A5A0A] border-[#E6D4A8]',
+        kelas: 'bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA]',
       }
     case 'ada_klaim_menunggu':
     case 'klaim_menunggu':
       return {
         teks: 'Ada klaim menunggu',
-        kelas: 'bg-[#FBF5E6] text-[#8A5A0A] border-[#E6D4A8]',
+        kelas: 'bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA]',
       }
     case 'diperpanjang': {
       const info = props.diperpanjangKali > 0 ? ` ${props.diperpanjangKali}×` : ''
       return {
         teks: `Diperpanjang${info}`,
-        kelas: 'bg-[#EFF4F8] text-[#2E5A7D] border-[#CDDCE8]',
+        kelas: 'bg-[#E9EEFD] text-[#1840BD] border-[#C7D6FA]',
       }
     }
     case 'ada_catatan':
     case 'catatan':
       return {
         teks: 'Ada catatan',
-        kelas: 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
+        kelas: 'bg-[#F3F4F6] text-[#565B64] border-[#E5E7EB]',
       }
     default:
       return {
         teks: props.lencana,
-        kelas: 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
+        kelas: 'bg-[#F3F4F6] text-[#565B64] border-[#E5E7EB]',
       }
   }
 })

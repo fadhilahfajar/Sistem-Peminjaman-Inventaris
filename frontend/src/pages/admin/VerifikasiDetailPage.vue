@@ -130,9 +130,9 @@ async function simpan() {
 
 <template>
   <section class="space-y-6 max-w-4xl">
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E6E0D5]">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
       <div class="flex flex-wrap items-center gap-2.5">
-        <h2 class="text-xl md:text-2xl font-mono font-semibold text-[#1F1B16] tracking-tight">
+        <h2 class="text-xl md:text-2xl font-mono font-semibold text-[#0B0C0E] tracking-tight">
           {{ data?.kode_klaim }}
         </h2>
         <BadgeStatus
@@ -151,53 +151,53 @@ async function simpan() {
 
     <template v-if="data">
       <!-- Konteks klaim -->
-      <section class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)]">
-        <h3 class="text-base font-medium text-[#1F1B16] pb-3 mb-4 border-b border-[#E6E0D5]">Konteks Klaim</h3>
+      <section class="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(11,12,14,0.04)]">
+        <h3 class="text-base font-semibold text-[#0B0C0E] pb-3 mb-4 border-b border-[#E5E7EB]">Konteks Klaim</h3>
         <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 text-sm">
-          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Peminjam</dt><dd class="font-medium text-[#1F1B16] mt-0.5">{{ data.peminjaman?.nama_peminjam }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Kode Pinjam</dt><dd class="font-mono font-medium text-[#1F1B16] mt-0.5">{{ data.peminjaman?.kode_pinjam }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Telepon</dt><dd class="font-mono font-medium text-[#1F1B16] mt-0.5">{{ data.peminjaman?.telepon || '-' }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Divisi</dt><dd class="font-medium text-[#1F1B16] mt-0.5">{{ data.peminjaman?.divisi?.nama ?? '-' }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Tanggal Pinjam</dt><dd class="font-medium text-[#1F1B16] tabular-nums mt-0.5">{{ formatTanggalIndo(data.peminjaman?.tanggal_pinjam) }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Batas Kembali</dt><dd class="font-medium text-[#1F1B16] tabular-nums mt-0.5">{{ formatTanggalIndo(data.peminjaman?.batas_kembali) }}</dd></div>
-          <div class="flex justify-between sm:block"><dt class="text-xs text-[#7B7266] font-medium">Diklaim</dt><dd class="font-medium text-[#1F1B16] tabular-nums mt-0.5">{{ formatWaktuIndo(data.diklaim_pada) }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#636973] font-medium">Peminjam</dt><dd class="font-semibold text-[#0B0C0E] mt-0.5">{{ data.peminjaman?.nama_peminjam }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#636973] font-medium">Kode Pinjam</dt><dd class="font-mono font-medium text-[#0B0C0E] mt-0.5">{{ data.peminjaman?.kode_pinjam }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#636973] font-medium">Telepon</dt><dd class="font-mono font-medium text-[#0B0C0E] mt-0.5">{{ data.peminjaman?.telepon || '-' }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#636973] font-medium">Divisi</dt><dd class="font-medium text-[#0B0C0E] mt-0.5">{{ data.peminjaman?.divisi?.nama ?? '-' }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#636973] font-medium">Tanggal Pinjam</dt><dd class="font-medium text-[#0B0C0E] tabular-nums mt-0.5">{{ formatTanggalIndo(data.peminjaman?.tanggal_pinjam) }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#636973] font-medium">Batas Kembali</dt><dd class="font-medium text-[#0B0C0E] tabular-nums mt-0.5">{{ formatTanggalIndo(data.peminjaman?.batas_kembali) }}</dd></div>
+          <div class="flex justify-between sm:block"><dt class="text-xs text-[#636973] font-medium">Diklaim</dt><dd class="font-medium text-[#0B0C0E] tabular-nums mt-0.5">{{ formatWaktuIndo(data.diklaim_pada) }}</dd></div>
           <div class="flex justify-between sm:block">
-            <dt class="text-xs text-[#7B7266] font-medium">Terlambat saat klaim</dt>
-            <dd class="font-medium mt-0.5" :class="Number(data.hari_terlambat) > 0 ? 'text-[#B9382C] font-mono tabular-nums' : 'text-[#1F1B16]'">
+            <dt class="text-xs text-[#636973] font-medium">Terlambat saat klaim</dt>
+            <dd class="font-medium mt-0.5" :class="Number(data.hari_terlambat) > 0 ? 'text-[#B91C1C] font-mono tabular-nums' : 'text-[#0B0C0E]'">
               {{ Number(data.hari_terlambat) > 0 ? `${data.hari_terlambat} hari` : 'Tidak' }}
             </dd>
           </div>
         </dl>
 
-        <p v-if="data.catatan_peminjam" class="text-sm text-[#5E554A] bg-[#FBF5E6] border border-[#E6D4A8] rounded-xl px-4 py-3 mt-4">
-          <span class="font-medium text-[#8A5A0A]">Catatan peminjam (disorot):</span> {{ data.catatan_peminjam }}
+        <p v-if="data.catatan_peminjam" class="text-sm text-[#565B64] bg-[#FFF7ED] border border-[#FED7AA] rounded-xl px-4 py-3 mt-4">
+          <span class="font-semibold text-[#C2410C]">Catatan peminjam (disorot):</span> {{ data.catatan_peminjam }}
         </p>
       </section>
 
       <!-- Isi klaim -->
-      <section class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.03)] space-y-4">
-        <div class="pb-3 border-b border-[#E6E0D5]">
-          <h3 class="text-base font-medium text-[#1F1B16]">
+      <section class="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(11,12,14,0.04)] space-y-4">
+        <div class="pb-3 border-b border-[#E5E7EB]">
+          <h3 class="text-base font-semibold text-[#0B0C0E]">
             Isi Klaim (<span class="font-mono tabular-nums">{{ data.jumlah_unit }}</span> unit)
           </h3>
-          <p class="text-xs text-[#5E554A] mt-0.5">
+          <p class="text-xs text-[#565B64] mt-0.5">
             <template v-if="menunggu">Tentukan kondisi fisik unit (Baik, Rusak, Hilang, Ditolak). Total unit harus sesuai dengan jumlah yang dilaporkan.</template>
             <template v-else>Hasil verifikasi (baca saja).</template>
           </p>
         </div>
 
-        <p v-if="errors.lines?.[0]" class="text-sm font-medium text-[#B9382C]">{{ errors.lines[0] }}</p>
+        <p v-if="errors.lines?.[0]" class="text-sm font-medium text-[#B91C1C]">{{ errors.lines[0] }}</p>
 
         <div
           v-for="l in data.lines"
           :key="l.line_id"
-          class="rounded-xl bg-[#F7F4EE] border border-[#E6E0D5] p-4 space-y-3"
+          class="rounded-xl bg-[#F8F8F9] border border-[#E5E7EB] p-4 space-y-3"
         >
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="font-medium text-[#1F1B16]">{{ l.nama }}</p>
-            <p class="text-xs text-[#5E554A]">
-              Dilaporkan <span class="font-medium capitalize text-[#1F1B16]">{{ l.kondisi_dilaporkan }}</span> &middot;
-              <span class="font-mono tabular-nums font-medium text-[#1F1B16]">{{ l.qty }} unit</span>
+            <p class="font-semibold text-[#0B0C0E]">{{ l.nama }}</p>
+            <p class="text-xs text-[#565B64]">
+              Dilaporkan <span class="font-semibold capitalize text-[#0B0C0E]">{{ l.kondisi_dilaporkan }}</span> &middot;
+              <span class="font-mono tabular-nums font-semibold text-[#0B0C0E]">{{ l.qty }} unit</span>
             </p>
           </div>
 
@@ -213,30 +213,30 @@ async function simpan() {
           </div>
 
           <div v-else class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-            <div class="px-3 py-2.5 rounded-xl bg-[#FDFBF7] border border-[#E6E0D5]">
-              <p class="text-[11px] font-medium text-[#7B7266]">Baik</p>
-              <p class="font-mono font-semibold tabular-nums text-[#2E6A4E] mt-0.5">{{ l.hasil?.qty_baik ?? 0 }}</p>
+            <div class="px-3 py-2.5 rounded-xl bg-white border border-[#E5E7EB]">
+              <p class="text-[11px] font-medium text-[#636973]">Baik</p>
+              <p class="font-mono font-semibold tabular-nums text-[#166534] mt-0.5">{{ l.hasil?.qty_baik ?? 0 }}</p>
             </div>
-            <div class="px-3 py-2.5 rounded-xl bg-[#FDFBF7] border border-[#E6E0D5]">
-              <p class="text-[11px] font-medium text-[#7B7266]">Rusak</p>
-              <p class="font-mono font-semibold tabular-nums text-[#8A5A0A] mt-0.5">{{ l.hasil?.qty_rusak ?? 0 }}</p>
+            <div class="px-3 py-2.5 rounded-xl bg-white border border-[#E5E7EB]">
+              <p class="text-[11px] font-medium text-[#636973]">Rusak</p>
+              <p class="font-mono font-semibold tabular-nums text-[#C2410C] mt-0.5">{{ l.hasil?.qty_rusak ?? 0 }}</p>
             </div>
-            <div class="px-3 py-2.5 rounded-xl bg-[#FDFBF7] border border-[#E6E0D5]">
-              <p class="text-[11px] font-medium text-[#7B7266]">Hilang</p>
-              <p class="font-mono font-semibold tabular-nums text-[#B9382C] mt-0.5">{{ l.hasil?.qty_hilang ?? 0 }}</p>
+            <div class="px-3 py-2.5 rounded-xl bg-white border border-[#E5E7EB]">
+              <p class="text-[11px] font-medium text-[#636973]">Hilang</p>
+              <p class="font-mono font-semibold tabular-nums text-[#B91C1C] mt-0.5">{{ l.hasil?.qty_hilang ?? 0 }}</p>
             </div>
-            <div class="px-3 py-2.5 rounded-xl bg-[#FDFBF7] border border-[#E6E0D5]">
-              <p class="text-[11px] font-medium text-[#7B7266]">Ditolak</p>
-              <p class="font-mono font-semibold tabular-nums text-[#5E554A] mt-0.5">{{ l.hasil?.qty_ditolak ?? 0 }}</p>
+            <div class="px-3 py-2.5 rounded-xl bg-white border border-[#E5E7EB]">
+              <p class="text-[11px] font-medium text-[#636973]">Ditolak</p>
+              <p class="font-mono font-semibold tabular-nums text-[#565B64] mt-0.5">{{ l.hasil?.qty_ditolak ?? 0 }}</p>
             </div>
           </div>
 
           <template v-if="menunggu">
             <p class="text-xs">
-              <span v-if="selisih(l) === 0" class="font-medium text-[#2E6A4E]">Jumlah pas.</span>
-              <span v-else class="font-medium text-[#B9382C]">Selisih {{ selisih(l) > 0 ? `${selisih(l)} belum dibagi` : `${-selisih(l)} kelebihan` }}.</span>
+              <span v-if="selisih(l) === 0" class="font-semibold text-[#166534]">Jumlah pas.</span>
+              <span v-else class="font-semibold text-[#B91C1C]">Selisih {{ selisih(l) > 0 ? `${selisih(l)} belum dibagi` : `${-selisih(l)} kelebihan` }}.</span>
             </p>
-            <p v-if="hasilBedaLaporan(l) && !catatanAdmin.trim()" class="text-xs font-medium text-[#8A5A0A]">
+            <p v-if="hasilBedaLaporan(l) && !catatanAdmin.trim()" class="text-xs font-medium text-[#C2410C]">
               Hasil berbeda dari laporan: catatan admin wajib diisi.
             </p>
           </template>
@@ -256,14 +256,14 @@ async function simpan() {
             v-model="catatanAdmin"
             rows="3"
             maxlength="500"
-            class="w-full px-3.5 py-2.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
+            class="w-full px-3.5 py-2.5 bg-[#F8F8F9] border border-[#E5E7EB] rounded-xl text-sm text-[#0B0C0E] focus:bg-white focus:border-[#1F4FE0] focus:outline-none focus:ring-2 focus:ring-[#1F4FE0]/15"
           ></textarea>
         </FormField>
-        <p v-else-if="data.catatan_admin" class="text-sm text-[#1F1B16] bg-[#EFEAE1] border border-[#E6E0D5] rounded-xl px-4 py-3">
-          <span class="font-medium text-[#5E554A]">Catatan admin:</span> {{ data.catatan_admin }}
+        <p v-else-if="data.catatan_admin" class="text-sm text-[#0B0C0E] bg-[#F3F4F6] border border-[#E5E7EB] rounded-xl px-4 py-3">
+          <span class="font-semibold text-[#565B64]">Catatan admin:</span> {{ data.catatan_admin }}
         </p>
 
-        <p v-if="!menunggu" class="text-xs text-[#7B7266]">
+        <p v-if="!menunggu" class="text-xs text-[#636973]">
           Diverifikasi {{ formatWaktuIndo(data.diverifikasi_pada) }} oleh {{ data.verifikator?.nama ?? '-' }}
         </p>
       </section>
@@ -276,7 +276,7 @@ async function simpan() {
         <TombolBesar varian="aksen" ukuran="sedang" :memuat="sedangKirim" :dinonaktifkan="!semuaPas" @click="mintaSimpan">
           Simpan Verifikasi
         </TombolBesar>
-        <p class="w-full text-xs text-[#7B7266]">
+        <p class="w-full text-xs text-[#636973]">
           Simpan aktif setelah semua baris dibagi pas. Stok berubah sesuai hasil (Baik, Rusak, Hilang); Ditolak tidak mengubah stok.
         </p>
       </section>
