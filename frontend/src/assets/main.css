@@ -1,40 +1,60 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --text-kiosk: 1.0625rem;
   --text-admin: 0.9375rem;
   --spacing-sentuh: 2.75rem;
   --ease-halus: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --color-aksen: #a35a18;
-  --color-aksen-hover: #8c4b12;
-  --color-aksen-lembut: #f6e9d8;
-  --color-aksen-terang: #e6a962;
+  /* Electvora Precision Palette: Electric Cobalt + Deep Obsidian + Cool Architectural Neutrals */
+  --color-aksen: #1f4fe0;
+  --color-aksen-hover: #1840bd;
+  --color-aksen-aktif: #14359e;
+  --color-aksen-lembut: #e9eefd;
+  --color-aksen-terang: #8daeff;
+  --color-sinyal: #ff6b1a;
 
-  --color-lime-verdantora: #a35a18;
-  --color-lime-verdantora-hover: #8c4b12;
-  --color-forest-dark: #191613;
-  --color-forest-card: #24201c;
-  --color-forest-border: #302b25;
-  --color-sage-light: #f7f4ee;
-  --color-sage-muted: #efeae1;
-  --color-sage-border: #e6e0d5;
-  --color-sage-text: #5e554a;
+  /* Permukaan & Tinta */
+  --color-canvas: #f8f8f9;
+  --color-permukaan: #ffffff;
+  --color-permukaan-redup: #f3f4f6;
+  --color-garis: #e5e7eb;
+  --color-garis-hover: #d1d5db;
+  --color-tinta: #0b0c0e;
+  --color-tinta-sekunder: #565b64;
+  --color-tinta-redup: #636973;
 
-  --color-status-dipesan: #f5f1f8;
-  --color-status-dipesan-teks: #66487d;
-  --color-status-dipinjam: #eff4f8;
-  --color-status-dipinjam-teks: #2e5a7d;
-  --color-status-terlambat: #fdf1ef;
-  --color-status-terlambat-teks: #b9382c;
-  --color-status-menunggu: #fbf5e6;
-  --color-status-menunggu-teks: #925e12;
-  --color-status-selesai: #eef6f1;
-  --color-status-selesai-teks: #2f6f4e;
-  --color-status-batal: #efeae1;
-  --color-status-batal-teks: #5e554a;
+  /* Jangkar Gelap (Obsidian) */
+  --color-obsidian: #0b0c0e;
+  --color-obsidian-kartu: #14161a;
+  --color-obsidian-garis: #23262d;
+
+  /* Alias kompatibilitas token lama -> dipetakan ke palet Electvora */
+  --color-lime-verdantora: #1f4fe0;
+  --color-lime-verdantora-hover: #1840bd;
+  --color-forest-dark: #0b0c0e;
+  --color-forest-card: #14161a;
+  --color-forest-border: #23262d;
+  --color-sage-light: #f8f8f9;
+  --color-sage-muted: #f3f4f6;
+  --color-sage-border: #e5e7eb;
+  --color-sage-text: #565b64;
+
+  /* Status Semantik (WCAG AA >= 4.5:1) */
+  --color-status-dipesan: #f5f3ff;
+  --color-status-dipesan-teks: #5b21b6;
+  --color-status-dipinjam: #e9eefd;
+  --color-status-dipinjam-teks: #1840bd;
+  --color-status-terlambat: #fef2f2;
+  --color-status-terlambat-teks: #b91c1c;
+  --color-status-menunggu: #fff7ed;
+  --color-status-menunggu-teks: #c2410c;
+  --color-status-selesai: #ecfdf3;
+  --color-status-selesai-teks: #166534;
+  --color-status-batal: #f3f4f6;
+  --color-status-batal-teks: #565b64;
 }
 
 @layer base {
@@ -63,5 +83,16 @@
   input:disabled,
   [aria-disabled="true"] {
     cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

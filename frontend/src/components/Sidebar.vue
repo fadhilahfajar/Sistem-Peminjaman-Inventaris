@@ -195,17 +195,17 @@ const jumlahLencana = computed(() => {
         v-if="menu.tipe === 'link'"
         :to="menu.path"
         :class="[
-          'flex items-center justify-between gap-3 rounded-xl px-3 py-2 min-h-[40px] text-xs md:text-sm font-medium transition-[background-color,color,border-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group select-none border focus-visible:outline-2 focus-visible:outline-[#E6A962]',
+          'flex items-center justify-between gap-3 rounded-xl px-3 py-2 min-h-[40px] text-xs md:text-sm font-medium transition-[background-color,color,border-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group select-none border focus-visible:outline-2 focus-visible:outline-[#8DAEFF]',
           apakahAktif(menu.path, menu.tepat)
-            ? 'bg-[#26221D] text-[#FDFBF7] border-[#38322B]'
-            : 'text-[#AFA79C] border-transparent hover:bg-[#24201C] hover:text-[#FDFBF7]',
+            ? 'bg-[#1F4FE0] text-white border-[#1F4FE0]'
+            : 'text-[#9CA3AF] border-transparent hover:bg-[#14161A] hover:text-white',
         ]"
         @click="emit('navigasi')"
       >
         <div class="flex items-center gap-3 min-w-0">
           <span
             class="shrink-0 transition-colors duration-150"
-            :class="apakahAktif(menu.path, menu.tepat) ? 'text-[#E6A962]' : 'text-[#8C8479] group-hover:text-[#DDD6CB]'"
+            :class="apakahAktif(menu.path, menu.tepat) ? 'text-white' : 'text-[#6B7280] group-hover:text-[#E5E7EB]'"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -222,15 +222,15 @@ const jumlahLencana = computed(() => {
           type="button"
           :aria-expanded="grupTerbuka[menu.judul]"
           :aria-controls="'submenu-' + menu.id"
-          class="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2 min-h-[40px] text-xs md:text-sm font-medium transition-[background-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group cursor-pointer hover:bg-[#24201C] hover:text-[#FDFBF7] focus-visible:outline-2 focus-visible:outline-[#E6A962]"
-          :class="apakahGrupMemilikiRuteAktif(menu) ? 'text-[#FDFBF7]' : 'text-[#DDD6CB]'"
+          class="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2 min-h-[40px] text-xs md:text-sm font-medium transition-[background-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group cursor-pointer hover:bg-[#14161A] hover:text-white focus-visible:outline-2 focus-visible:outline-[#8DAEFF]"
+          :class="apakahGrupMemilikiRuteAktif(menu) ? 'text-white' : 'text-[#D1D5DB]'"
           @click="toggleGrup(menu.judul)"
         >
           <div class="flex items-center gap-3 min-w-0">
             <!-- Ikon Grup Tingkat Atas -->
             <span
               class="shrink-0 transition-colors duration-150"
-              :class="apakahGrupMemilikiRuteAktif(menu) ? 'text-[#E6A962]' : 'text-[#8C8479] group-hover:text-[#DDD6CB]'"
+              :class="apakahGrupMemilikiRuteAktif(menu) ? 'text-[#8DAEFF]' : 'text-[#6B7280] group-hover:text-[#E5E7EB]'"
             >
               <svg v-if="menu.ikon === 'peminjaman'" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -250,10 +250,10 @@ const jumlahLencana = computed(() => {
           </div>
 
           <div class="flex items-center gap-2">
-            <!-- Smart Aggregate Counter: tenang dalam monospaced hangat -->
+            <!-- Smart Aggregate Counter: sinyal oranye presisi -->
             <span
               v-if="!grupTerbuka[menu.judul] && menu.kunciLencanaAgregat && jumlahLencana[menu.kunciLencanaAgregat] > 0"
-              class="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 rounded text-xs font-mono font-medium bg-[#2E2720] text-[#E6A962] border border-[#473828] tabular-nums shrink-0 leading-none"
+              class="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#FF6B1A]/18 text-[#FF9457] border border-[#FF6B1A]/35 tabular-nums shrink-0 leading-none"
               :aria-label="`Terdapat ${jumlahLencana[menu.kunciLencanaAgregat]} antrean menunggu verifikasi atau perbaikan`"
             >
               {{ jumlahLencana[menu.kunciLencanaAgregat] > 99 ? '99+' : jumlahLencana[menu.kunciLencanaAgregat] }}
@@ -261,8 +261,8 @@ const jumlahLencana = computed(() => {
 
             <!-- Indikator Chevron Akordeon -->
             <svg
-              class="w-4 h-4 text-[#8C8479] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0"
-              :class="{ 'rotate-180 text-[#DDD6CB]': grupTerbuka[menu.judul] }"
+              class="w-4 h-4 text-[#6B7280] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0"
+              :class="{ 'rotate-180 text-[#E5E7EB]': grupTerbuka[menu.judul] }"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -277,17 +277,17 @@ const jumlahLencana = computed(() => {
         <div
           v-show="grupTerbuka[menu.judul]"
           :id="'submenu-' + menu.id"
-          class="border-l border-[#2E2923] ml-4 pl-3 space-y-1 py-0.5"
+          class="border-l border-[#23262D] ml-4 pl-3 space-y-1 py-0.5"
         >
           <RouterLink
             v-for="item in menu.item"
             :key="item.path"
             :to="item.path"
             :class="[
-              'flex items-center justify-between gap-3 rounded-lg px-3 py-2 min-h-[36px] text-xs font-medium transition-[background-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group select-none focus-visible:outline-2 focus-visible:outline-[#E6A962]',
+              'flex items-center justify-between gap-3 rounded-lg px-3 py-2 min-h-[36px] text-xs font-medium transition-[background-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group select-none focus-visible:outline-2 focus-visible:outline-[#8DAEFF]',
               apakahAktif(item.path, item.tepat)
-                ? 'bg-[#26221D] text-[#FDFBF7]'
-                : 'text-[#AFA79C] hover:bg-[#24201C] hover:text-[#FDFBF7]',
+                ? 'bg-[#1F4FE0] text-white'
+                : 'text-[#9CA3AF] hover:bg-[#14161A] hover:text-white',
             ]"
             @click="emit('navigasi')"
           >
@@ -295,7 +295,7 @@ const jumlahLencana = computed(() => {
               <!-- Ikon Submenu Detail -->
               <span
                 class="shrink-0 transition-colors duration-150"
-                :class="apakahAktif(item.path, item.tepat) ? 'text-[#E6A962]' : 'text-[#8C8479] group-hover:text-[#DDD6CB]'"
+                :class="apakahAktif(item.path, item.tepat) ? 'text-white' : 'text-[#6B7280] group-hover:text-[#E5E7EB]'"
               >
                 <svg v-if="item.ikon === 'peminjaman'" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -339,7 +339,8 @@ const jumlahLencana = computed(() => {
             <!-- Lencana antrean per item (FR-A-15, FR-A-19) -->
             <span
               v-if="item.lencana && jumlahLencana[item.lencana] > 0"
-              class="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 rounded text-xs font-mono font-medium bg-[#2E2720] text-[#E6A962] border border-[#473828] tabular-nums shrink-0 leading-none"
+              class="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 rounded-full text-xs font-mono font-semibold tabular-nums shrink-0 leading-none"
+              :class="apakahAktif(item.path, item.tepat) ? 'bg-white/20 text-white border border-white/30' : 'bg-[#FF6B1A]/18 text-[#FF9457] border border-[#FF6B1A]/35'"
               :aria-label="`${jumlahLencana[item.lencana]} antrean menunggu verifikasi atau perbaikan`"
             >
               {{ jumlahLencana[item.lencana] > 99 ? '99+' : jumlahLencana[item.lencana] }}

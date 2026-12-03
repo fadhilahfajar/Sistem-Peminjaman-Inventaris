@@ -70,27 +70,27 @@ function kodePinjam(b) {
 
 <template>
   <section class="space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E6E0D5]">
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E7EB]">
       <div>
-        <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Antrean Verifikasi</h2>
-        <p class="text-sm text-[#5E554A] mt-0.5">
+        <h2 class="text-xl md:text-2xl font-semibold tracking-[-0.025em] text-[#0B0C0E]">Antrean Verifikasi</h2>
+        <p class="text-sm text-[#565B64] mt-0.5">
           Klaim pengembalian menunggu, terlama di atas. Antrean sekarang:
-          <span class="font-mono font-semibold text-[#1F1B16] tabular-nums">{{ sesi.ringkasan?.antrean_verifikasi ?? '...' }}</span>
+          <span class="font-mono font-semibold text-[#0B0C0E] tabular-nums">{{ sesi.ringkasan?.antrean_verifikasi ?? '...' }}</span>
         </p>
       </div>
     </div>
 
     <!-- Tab Menunggu / Riwayat -->
-    <div class="inline-flex p-1 rounded-xl bg-[#EFEAE1] border border-[#E6E0D5] gap-1" role="tablist" aria-label="Tab antrean verifikasi">
+    <div class="inline-flex p-1 rounded-full bg-[#F3F4F6] border border-[#E5E7EB] gap-1" role="tablist" aria-label="Tab antrean verifikasi">
       <button
         type="button"
         role="tab"
         :aria-selected="tab === 'menunggu'"
         :class="[
-          'min-h-[40px] px-4 rounded-lg text-sm font-medium transition-colors duration-150 cursor-pointer',
+          'min-h-[40px] px-5 rounded-full text-sm font-medium transition-colors duration-150 cursor-pointer',
           tab === 'menunggu'
-            ? 'bg-[#FDFBF7] text-[#1F1B16] shadow-2xs'
-            : 'text-[#5E554A] hover:text-[#1F1B16]',
+            ? 'bg-white text-[#0B0C0E] shadow-[0_1px_2px_rgba(11,12,14,0.08)]'
+            : 'text-[#565B64] hover:text-[#0B0C0E]',
         ]"
         @click="pilihTab('menunggu')"
       >
@@ -101,10 +101,10 @@ function kodePinjam(b) {
         role="tab"
         :aria-selected="tab === 'riwayat'"
         :class="[
-          'min-h-[40px] px-4 rounded-lg text-sm font-medium transition-colors duration-150 cursor-pointer',
+          'min-h-[40px] px-5 rounded-full text-sm font-medium transition-colors duration-150 cursor-pointer',
           tab === 'riwayat'
-            ? 'bg-[#FDFBF7] text-[#1F1B16] shadow-2xs'
-            : 'text-[#5E554A] hover:text-[#1F1B16]',
+            ? 'bg-white text-[#0B0C0E] shadow-[0_1px_2px_rgba(11,12,14,0.08)]'
+            : 'text-[#565B64] hover:text-[#0B0C0E]',
         ]"
         @click="pilihTab('riwayat')"
       >
@@ -125,21 +125,21 @@ function kodePinjam(b) {
       @klik-baris="bukaDetail"
     >
       <template #cell-kode_klaim="{ nilai }">
-        <span class="font-mono font-medium text-[#1F1B16] whitespace-nowrap">{{ nilai }}</span>
+        <span class="font-mono font-semibold text-[#0B0C0E] whitespace-nowrap">{{ nilai }}</span>
       </template>
       <template #cell-peminjam="{ baris: b }">
-        <p class="font-medium text-[#1F1B16]">{{ namaPeminjam(b) }}</p>
-        <p class="text-xs text-[#7B7266] font-mono">{{ kodePinjam(b) }}</p>
+        <p class="font-semibold text-[#0B0C0E]">{{ namaPeminjam(b) }}</p>
+        <p class="text-xs text-[#636973] font-mono">{{ kodePinjam(b) }}</p>
       </template>
       <template #cell-batas_kembali="{ baris: b }">
         <span class="tabular-nums whitespace-nowrap">{{ b.peminjaman?.batas_kembali ? formatTanggalIndo(b.peminjaman.batas_kembali) : '-' }}</span>
       </template>
       <template #cell-hari_terlambat="{ nilai }">
-        <span :class="Number(nilai) > 0 ? 'font-medium text-[#B9382C]' : 'text-[#7B7266]'" class="font-mono tabular-nums whitespace-nowrap">
+        <span :class="Number(nilai) > 0 ? 'font-semibold text-[#B91C1C]' : 'text-[#636973]'" class="font-mono tabular-nums whitespace-nowrap">
           {{ Number(nilai) > 0 ? `${nilai} hari` : '-' }}
         </span>
       </template>
-      <template #cell-diklaim_pada="{ nilai }"><span class="tabular-nums text-xs text-[#5E554A] whitespace-nowrap">{{ formatWaktuIndo(nilai) }}</span></template>
+      <template #cell-diklaim_pada="{ nilai }"><span class="tabular-nums text-xs text-[#565B64] whitespace-nowrap">{{ formatWaktuIndo(nilai) }}</span></template>
     </TabelData>
   </section>
 </template>

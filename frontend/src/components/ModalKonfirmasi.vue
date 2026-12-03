@@ -85,31 +85,31 @@ onUnmounted(() => {
     <Transition name="modal">
       <div
         v-if="terbuka"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#191613]/60 backdrop-blur-xs"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0C0E]/60 backdrop-blur-xs"
         role="dialog"
         aria-modal="true"
         :aria-labelledby="`${modalId}-title`"
         @click.self="tutup"
       >
         <div
-          class="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto bg-[#FDFBF7] rounded-2xl shadow-[0_16px_48px_rgba(25,22,19,0.2)] border border-[#E6E0D5] p-6 flex flex-col gap-4 transform transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          class="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white rounded-3xl shadow-[0_1px_2px_rgba(11,12,14,0.12),0_16px_48px_-12px_rgba(11,12,14,0.28)] border border-[#E5E7EB] p-6 flex flex-col gap-4 transform transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
         >
           <div class="space-y-1.5">
             <h2
               :id="`${modalId}-title`"
-              class="text-base md:text-lg font-medium text-[#1F1B16]"
+              class="text-base md:text-lg font-semibold tracking-[-0.015em] text-[#0B0C0E]"
             >
               {{ judul }}
             </h2>
 
-            <p v-if="pesan" class="text-sm text-[#5E554A] leading-relaxed">
+            <p v-if="pesan" class="text-sm text-[#565B64] leading-relaxed">
               {{ pesan }}
             </p>
           </div>
 
           <slot />
 
-          <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-2 pt-4 border-t border-[#E6E0D5]">
+          <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-2 pt-4 border-t border-[#E5E7EB]">
             <TombolBesar
               varian="sekunder"
               ukuran="sedang"

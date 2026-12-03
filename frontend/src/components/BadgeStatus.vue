@@ -24,48 +24,48 @@ const konfigurasi = computed(() => {
     case 'dipesan':
       return {
         teks: 'Dipesan',
-        kelas: 'bg-[#F5F1F8] text-[#66487D] border-[#DDD1E6]',
-        dot: 'bg-[#7A5994]',
+        kelas: 'bg-[#F5F3FF] text-[#5B21B6] border-[#DDD6FE]',
+        dot: 'bg-[#6D28D9]',
       }
     case 'dipinjam':
       return {
         teks: 'Dipinjam',
-        kelas: 'bg-[#EFF4F8] text-[#2E5A7D] border-[#CBDCE8]',
-        dot: 'bg-[#3C729C]',
+        kelas: 'bg-[#E9EEFD] text-[#1840BD] border-[#C7D6FA]',
+        dot: 'bg-[#1F4FE0]',
       }
     case 'terlambat': {
       const infoHari = props.hariTerlambat > 0 ? ` (${props.hariTerlambat} hr)` : ''
       return {
         teks: `Terlambat${infoHari}`,
-        kelas: 'bg-[#FDF1EF] text-[#B9382C] border-[#F2CFCB]',
-        dot: 'bg-[#B9382C]',
+        kelas: 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]',
+        dot: 'bg-[#DC2626]',
       }
     }
     case 'menunggu_verifikasi':
     case 'menunggu verifikasi':
       return {
         teks: 'Menunggu Verifikasi',
-        kelas: 'bg-[#FBF5E6] text-[#925E12] border-[#EBD9B2]',
-        dot: 'bg-[#B4771B]',
+        kelas: 'bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA]',
+        dot: 'bg-[#FF6B1A]',
       }
     case 'selesai':
       return {
         teks: 'Selesai',
-        kelas: 'bg-[#EEF6F1] text-[#2F6F4E] border-[#C7E0D1]',
-        dot: 'bg-[#2F6F4E]',
+        kelas: 'bg-[#ECFDF3] text-[#166534] border-[#BBF7D0]',
+        dot: 'bg-[#16A34A]',
       }
     case 'dibatalkan':
     case 'batal':
       return {
         teks: 'Dibatalkan',
-        kelas: 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
-        dot: 'bg-[#7B7266]',
+        kelas: 'bg-[#F3F4F6] text-[#565B64] border-[#E5E7EB]',
+        dot: 'bg-[#636973]',
       }
     default:
       return {
         teks: props.status,
-        kelas: 'bg-[#EFEAE1] text-[#5E554A] border-[#E6E0D5]',
-        dot: 'bg-[#7B7266]',
+        kelas: 'bg-[#F3F4F6] text-[#565B64] border-[#E5E7EB]',
+        dot: 'bg-[#636973]',
       }
   }
 })

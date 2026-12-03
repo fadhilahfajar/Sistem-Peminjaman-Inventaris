@@ -18,7 +18,7 @@ defineProps({
 
 <template>
   <div
-    class="w-full flex flex-col items-center justify-center p-6 text-[#7B7266]"
+    class="w-full flex flex-col items-center justify-center p-6 text-[#636973]"
     role="status"
     aria-live="polite"
   >
@@ -26,7 +26,7 @@ defineProps({
     <template v-if="tipe === 'spinner'">
       <div class="flex items-center gap-3">
         <svg
-          class="animate-spin h-5 w-5 text-[#A35A18]"
+          class="animate-spin h-5 w-5 text-[#1F4FE0]"
           fill="none"
           viewBox="0 0 24 24"
           aria-hidden="true"
@@ -34,7 +34,7 @@ defineProps({
           <circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" />
           <path class="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
         </svg>
-        <span class="text-xs font-mono font-medium text-[#5E554A]">{{ teks }}</span>
+        <span class="text-xs font-mono font-medium text-[#565B64]">{{ teks }}</span>
       </div>
     </template>
 
@@ -44,7 +44,7 @@ defineProps({
         <div
           v-for="i in baris"
           :key="i"
-          class="h-10 bg-[#EFEAE1] rounded-xl border border-[#E6E0D5] w-full"
+          class="h-10 bg-[#F3F4F6] rounded-xl border border-[#E5E7EB] w-full"
         />
         <span class="sr-only">{{ teks }}</span>
       </div>

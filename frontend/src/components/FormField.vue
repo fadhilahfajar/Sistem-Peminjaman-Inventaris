@@ -28,11 +28,11 @@ defineProps({
     <label
       v-if="label"
       :for="id || undefined"
-      class="text-xs font-medium text-[#1F1B16] flex items-center justify-between"
+      class="text-xs font-medium text-[#0B0C0E] flex items-center justify-between"
     >
       <span>
         {{ label }}
-        <span v-if="wajib" class="text-[#B9382C] font-medium ml-0.5" aria-hidden="true">*</span>
+        <span v-if="wajib" class="text-[#B91C1C] font-medium ml-0.5" aria-hidden="true">*</span>
       </span>
     </label>
 
@@ -43,7 +43,7 @@ defineProps({
     <p
       v-if="bantuan && !galat"
       :id="id ? `${id}-help` : undefined"
-      class="text-xs text-[#7B7266] font-normal leading-relaxed"
+      class="text-xs text-[#636973] font-normal leading-relaxed"
     >
       {{ bantuan }}
     </p>
@@ -51,7 +51,7 @@ defineProps({
     <p
       v-if="galat"
       :id="id ? `${id}-error` : undefined"
-      class="text-xs font-medium text-[#B9382C] flex items-center gap-1.5 mt-0.5"
+      class="text-xs font-medium text-[#B91C1C] flex items-center gap-1.5 mt-0.5"
       role="alert"
     >
       <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">

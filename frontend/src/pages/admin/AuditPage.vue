@@ -84,9 +84,9 @@ function bukaDetail(baris) {
 
 <template>
   <section class="space-y-6">
-    <div class="pb-4 border-b border-[#E6E0D5]">
-      <h2 class="text-xl md:text-2xl font-medium text-[#1F1B16]">Jejak Audit</h2>
-      <p class="text-sm text-[#5E554A] mt-0.5">
+    <div class="pb-4 border-b border-[#E5E7EB]">
+      <h2 class="text-xl md:text-2xl font-semibold tracking-[-0.025em] text-[#0B0C0E]">Jejak Audit</h2>
+      <p class="text-sm text-[#565B64] mt-0.5">
         Catatan riwayat aktivitas administratif dan keamanan sistem inventaris
       </p>
     </div>
@@ -98,7 +98,7 @@ function bukaDetail(baris) {
           v-model="f.aksi"
           type="search"
           placeholder="Contoh: login, ubah_stok"
-          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] placeholder:text-[#7B7266] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
+          class="w-full min-h-[44px] px-3.5 bg-[#F8F8F9] border border-[#E5E7EB] rounded-xl text-sm text-[#0B0C0E] placeholder:text-[#636973] focus:bg-white focus:border-[#1F4FE0] focus:outline-none focus:ring-2 focus:ring-[#1F4FE0]/15"
         >
       </FormField>
 
@@ -106,7 +106,7 @@ function bukaDetail(baris) {
         <select
           id="fa-entitas"
           v-model="f.entitas"
-          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
+          class="w-full min-h-[44px] px-3.5 bg-[#F8F8F9] border border-[#E5E7EB] rounded-xl text-sm text-[#0B0C0E] focus:bg-white focus:border-[#1F4FE0] focus:outline-none focus:ring-2 focus:ring-[#1F4FE0]/15"
         >
           <option value="">Semua entitas</option>
           <option value="items">items</option>
@@ -123,7 +123,7 @@ function bukaDetail(baris) {
         <select
           id="fa-user"
           v-model="f.user_id"
-          class="w-full min-h-[44px] px-3.5 bg-[#F7F4EE] border border-[#E6E0D5] rounded-xl text-sm text-[#1F1B16] focus:bg-[#FDFBF7] focus:border-[#A35A18] focus:outline-none focus:ring-2 focus:ring-[#A35A18]/15"
+          class="w-full min-h-[44px] px-3.5 bg-[#F8F8F9] border border-[#E5E7EB] rounded-xl text-sm text-[#0B0C0E] focus:bg-white focus:border-[#1F4FE0] focus:outline-none focus:ring-2 focus:ring-[#1F4FE0]/15"
         >
           <option value="">Semua admin / sistem</option>
           <option v-for="u in adminDaftar" :key="u.id" :value="u.id">{{ u.name }}</option>
@@ -142,21 +142,21 @@ function bukaDetail(baris) {
       @ubah-halaman="muat($event)"
     >
       <template #cell-dibuat_pada="{ nilai }">
-        <span class="text-xs font-mono tabular-nums text-[#5E554A] whitespace-nowrap">{{ formatWaktuIndo(nilai) }}</span>
+        <span class="text-xs font-mono tabular-nums text-[#565B64] whitespace-nowrap">{{ formatWaktuIndo(nilai) }}</span>
       </template>
 
       <template #cell-user="{ baris: b }">
-        <span class="font-medium text-[#1F1B16]">{{ b.user?.name || 'Sistem' }}</span>
+        <span class="font-semibold text-[#0B0C0E]">{{ b.user?.name || 'Sistem' }}</span>
       </template>
 
       <template #cell-aksi="{ nilai }">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono font-medium bg-[#EFEAE1] text-[#1F1B16] border border-[#E6E0D5]">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono font-medium bg-[#F3F4F6] text-[#0B0C0E] border border-[#E5E7EB]">
           {{ nilai }}
         </span>
       </template>
 
       <template #cell-entitas="{ baris: b }">
-        <span class="text-xs font-mono text-[#5E554A]">
+        <span class="text-xs font-mono text-[#565B64]">
           {{ b.entitas }}{{ b.entitas_id ? ` #${b.entitas_id}` : '' }}
         </span>
       </template>
@@ -170,7 +170,7 @@ function bukaDetail(baris) {
         >
           Rincian
         </TombolBesar>
-        <span v-else class="text-xs text-[#7B7266]">-</span>
+        <span v-else class="text-xs text-[#636973]">-</span>
       </template>
     </TabelData>
 
@@ -185,7 +185,7 @@ function bukaDetail(baris) {
     >
       <pre
         v-if="detailTerpilih"
-        class="bg-[#191613] text-[#F7F4EE] p-4 rounded-xl text-xs font-mono overflow-x-auto max-h-72 border border-[#2C2620]"
+        class="bg-[#0B0C0E] text-[#F8F8F9] p-4 rounded-xl text-xs font-mono overflow-x-auto max-h-72 border border-[#23262D]"
       >{{ JSON.stringify(detailTerpilih.detail, null, 2) }}</pre>
     </ModalKonfirmasi>
   </section>

@@ -22,14 +22,14 @@ defineProps({
 
 <template>
   <div
-    class="bg-[#FDFBF7] rounded-2xl p-5 border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.04)] flex flex-col justify-between gap-4 select-none"
+    class="bg-white rounded-2xl p-5 border border-[#E5E7EB] shadow-[0_1px_2px_rgba(11,12,14,0.04)] flex flex-col justify-between gap-4 select-none"
   >
     <div class="flex items-center justify-between gap-2">
-      <span class="text-xs font-medium text-[#5E554A]">{{ label }}</span>
+      <span class="text-xs font-medium text-[#565B64]">{{ label }}</span>
       <span
         v-if="keterangan"
         class="text-xs font-normal"
-        :class="varian === 'merah' && nilai > 0 ? 'text-[#B9382C] font-medium' : 'text-[#7B7266]'"
+        :class="varian === 'merah' && nilai > 0 ? 'text-[#B91C1C] font-medium' : 'text-[#636973]'"
       >
         {{ keterangan }}
       </span>
@@ -37,12 +37,12 @@ defineProps({
 
     <div class="flex items-baseline justify-between">
       <div
-        class="text-3xl font-medium font-mono tabular-nums leading-none"
-        :class="varian === 'merah' && nilai > 0 ? 'text-[#B9382C]' : 'text-[#1F1B16]'"
+        class="text-3xl font-semibold tracking-[-0.02em] font-mono tabular-nums leading-none"
+        :class="varian === 'merah' && nilai > 0 ? 'text-[#B91C1C]' : 'text-[#0B0C0E]'"
       >
         {{ nilai }}
       </div>
-      <div v-if="$slots.ikon" class="text-[#7B7266]">
+      <div v-if="$slots.ikon" class="text-[#636973]">
         <slot name="ikon" />
       </div>
     </div>

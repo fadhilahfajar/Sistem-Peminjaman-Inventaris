@@ -61,11 +61,11 @@ async function keluar() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#F7F4EE] font-sans text-admin text-[#1F1B16] flex">
+  <div class="min-h-screen bg-[#F8F8F9] font-sans text-admin text-[#0B0C0E] flex">
     <!-- Overlay menu geser di layar kecil -->
     <div
       v-if="ui.sidebarTerbuka"
-      class="fixed inset-0 z-30 bg-[#191613]/65 backdrop-blur-xs md:hidden"
+      class="fixed inset-0 z-30 bg-[#0B0C0E]/65 backdrop-blur-xs md:hidden"
       aria-hidden="true"
       @click="ui.sidebarTerbuka = false"
     ></div>
@@ -73,20 +73,21 @@ async function keluar() {
     <!-- Sidebar kiri (layar lebar) / menu geser (layar sempit) -->
     <aside
       id="sidebar-admin"
-      class="fixed inset-y-0 left-0 z-40 w-64 bg-[#191613] text-[#F7F4EE] p-4 overflow-y-auto transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] md:sticky md:top-0 md:h-screen md:translate-x-0 border-r border-[#2E2923] flex flex-col justify-between shrink-0"
+      class="fixed inset-y-0 left-0 z-40 w-64 bg-[#0B0C0E] text-[#F8F8F9] p-4 overflow-y-auto transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] md:sticky md:top-0 md:h-screen md:translate-x-0 border-r border-[#23262D] flex flex-col justify-between shrink-0"
       :class="ui.sidebarTerbuka ? 'translate-x-0' : '-translate-x-full'"
     >
       <div>
         <!-- Brand Header Sidebar -->
-        <div class="flex items-center gap-3 px-3 py-3 mb-4 border-b border-[#2E2923]">
-          <div class="w-9 h-9 rounded-lg bg-[#24201C] border border-[#352F28] text-[#E6A962] font-medium flex items-center justify-center text-xs shrink-0 font-mono">
+        <div class="flex items-center gap-3 px-3 py-3 mb-4 border-b border-[#23262D]">
+          <div class="relative w-9 h-9 rounded-xl bg-[#1F4FE0] text-white font-mono font-semibold flex items-center justify-center text-xs shrink-0">
             IT
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#FF6B1A] ring-2 ring-[#0B0C0E]" aria-hidden="true"></span>
           </div>
           <div>
-            <div class="text-sm font-medium text-[#FDFBF7] leading-tight">
+            <div class="text-sm font-semibold tracking-[-0.01em] text-white leading-tight">
               Inventaris IT
             </div>
-            <div class="text-xs text-[#9C9488]">
+            <div class="text-xs text-[#9CA3AF]">
               Panel Pengelola
             </div>
           </div>
@@ -96,7 +97,7 @@ async function keluar() {
       </div>
 
       <!-- Footer Info Versi Mini -->
-      <div class="px-3 pt-4 border-t border-[#2E2923] text-xs text-[#9C9488] font-mono">
+      <div class="px-3 pt-4 border-t border-[#23262D] text-xs text-[#9CA3AF] font-mono">
         Solopos IT &bull; v1.0
       </div>
     </aside>

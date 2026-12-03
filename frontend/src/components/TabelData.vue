@@ -47,8 +47,8 @@ function klikUrut(kolom) {
 function kelasUrut(kolom) {
   if (!kolom.urut) return ''
   return props.urutan?.kunci === kolom.kunci
-    ? 'text-[#1F1B16] bg-[#EFEAE1] font-medium'
-    : 'hover:bg-[#EFEAE1]/70 text-[#5E554A]'
+    ? 'text-[#0B0C0E] bg-[#E5E7EB]/60 font-semibold'
+    : 'hover:bg-[#E5E7EB]/40 text-[#565B64]'
 }
 
 function simbolUrut(kolom) {
@@ -90,7 +90,7 @@ function kunciBaris(baris, i) {
       <div
         v-for="i in 5"
         :key="i"
-        class="h-10 bg-[#EFEAE1] border border-[#E6E0D5] rounded-xl animate-pulse w-full"
+        class="h-10 bg-[#F3F4F6] border border-[#E5E7EB] rounded-xl animate-pulse w-full"
       />
       <span class="sr-only">Memuat data...</span>
     </div>
@@ -104,18 +104,18 @@ function kunciBaris(baris, i) {
         <div
           v-for="(barisItem, i) in baris"
           :key="kunciBaris(barisItem, i)"
-          class="bg-[#FDFBF7] rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.04)] p-4 transition-[border-color,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          :class="barisDiklik ? 'cursor-pointer hover:border-[#D6CEC1] active:bg-[#F3EFE7]' : ''"
+          class="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(11,12,14,0.04)] p-4 transition-[border-color,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          :class="barisDiklik ? 'cursor-pointer hover:border-[#D1D5DB] active:bg-[#F3F4F6]' : ''"
           @click="$emit('klik-baris', barisItem)"
         >
-          <dl class="divide-y divide-[#E6E0D5] text-xs">
+          <dl class="divide-y divide-[#E5E7EB] text-xs">
             <div
               v-for="k in kolom"
               :key="k.kunci"
               class="flex items-center justify-between py-2 gap-3"
             >
-              <dt class="text-xs font-medium text-[#5E554A]">{{ k.label }}</dt>
-              <dd class="text-[#1F1B16] font-normal text-right">
+              <dt class="text-xs font-medium text-[#565B64]">{{ k.label }}</dt>
+              <dd class="text-[#0B0C0E] font-normal text-right">
                 <slot
                   :name="`cell-${k.kunci}`"
                   :nilai="barisItem[k.kunci]"
@@ -128,17 +128,17 @@ function kunciBaris(baris, i) {
       </div>
 
       <!-- Tabel di layar lebar -->
-      <div class="hidden md:block bg-[#FDFBF7] rounded-2xl border border-[#E6E0D5] shadow-[0_1px_2px_rgba(31,27,22,0.04)] overflow-x-auto">
+      <div class="hidden md:block bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(11,12,14,0.04)] overflow-x-auto">
         <table class="w-full text-xs text-left">
           <thead>
-            <tr class="border-b border-[#E6E0D5] bg-[#F3EFE7]">
+            <tr class="border-b border-[#E5E7EB] bg-[#F8F8F9]">
               <th
                 v-for="k in kolom"
                 :key="k.kunci"
                 scope="col"
                 :aria-sort="teksAriaSort(k)"
                 :class="[
-                  'px-4 py-3 text-xs font-medium text-[#5E554A] whitespace-nowrap',
+                  'px-4 py-3 text-xs font-semibold text-[#565B64] whitespace-nowrap',
                   k.urut ? 'cursor-pointer select-none transition-colors duration-150' : '',
                   kelasUrut(k),
                   k.kelasTh || '',
@@ -149,20 +149,20 @@ function kunciBaris(baris, i) {
               </th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#E6E0D5] font-sans">
+          <tbody class="divide-y divide-[#E5E7EB] font-sans">
             <tr
               v-for="(barisItem, i) in baris"
               :key="kunciBaris(barisItem, i)"
               :tabindex="barisDiklik ? 0 : undefined"
-              class="transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#A35A18]"
-              :class="barisDiklik ? 'hover:bg-[#F7F4EE] cursor-pointer' : 'hover:bg-[#F7F4EE]/60'"
+              class="transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#1F4FE0]"
+              :class="barisDiklik ? 'hover:bg-[#F8F8F9] cursor-pointer' : 'hover:bg-[#F8F8F9]/60'"
               @click="$emit('klik-baris', barisItem)"
               @keydown.enter="barisDiklik ? $emit('klik-baris', barisItem) : null"
             >
               <td
                 v-for="k in kolom"
                 :key="k.kunci"
-                :class="['px-4 py-3.5 align-middle text-[#1F1B16] font-normal', k.kelas || '']"
+                :class="['px-4 py-3.5 align-middle text-[#0B0C0E] font-normal', k.kelas || '']"
               >
                 <slot
                   :name="`cell-${k.kunci}`"
@@ -181,23 +181,23 @@ function kunciBaris(baris, i) {
         class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1"
         aria-label="Navigasi halaman"
       >
-        <span class="text-xs font-mono text-[#5E554A] tabular-nums">{{ rentangTampil() }}</span>
+        <span class="text-xs font-mono text-[#565B64] tabular-nums">{{ rentangTampil() }}</span>
         <div class="flex items-center gap-2">
           <button
             type="button"
             :disabled="Number(meta.current_page) <= 1"
-            class="min-h-[32px] px-3 rounded-lg border border-[#E6E0D5] text-xs font-mono text-[#1F1B16] bg-[#FDFBF7] hover:bg-[#F3EFE7] hover:border-[#D6CEC1] active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none cursor-pointer"
+            class="min-h-[32px] px-3 rounded-full border border-[#E5E7EB] text-xs font-mono text-[#0B0C0E] bg-white hover:bg-[#F3F4F6] hover:border-[#D1D5DB] active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none cursor-pointer"
             @click="goto(Number(meta.current_page) - 1)"
           >
             &larr; Sebelumnya
           </button>
-          <span class="text-xs font-mono font-medium px-2 text-[#5E554A] tabular-nums">
+          <span class="text-xs font-mono font-medium px-2 text-[#565B64] tabular-nums">
             {{ meta.current_page }} / {{ meta.last_page }}
           </span>
           <button
             type="button"
             :disabled="Number(meta.current_page) >= Number(meta.last_page)"
-            class="min-h-[32px] px-3 rounded-lg border border-[#E6E0D5] text-xs font-mono text-[#1F1B16] bg-[#FDFBF7] hover:bg-[#F3EFE7] hover:border-[#D6CEC1] active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none cursor-pointer"
+            class="min-h-[32px] px-3 rounded-full border border-[#E5E7EB] text-xs font-mono text-[#0B0C0E] bg-white hover:bg-[#F3F4F6] hover:border-[#D1D5DB] active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none cursor-pointer"
             @click="goto(Number(meta.current_page) + 1)"
           >
             Berikutnya &rarr;
